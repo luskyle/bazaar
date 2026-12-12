@@ -170,6 +170,13 @@ remove_repository_fiber (BzWeakRef    *wr,
                          GCancellable *cancellable);
 
 static DexFuture *
+set_remote_url_fiber (BzWeakRef    *wr,
+                      const char   *name,
+                      gboolean      is_user,
+                      const char   *url,
+                      GCancellable *cancellable);
+
+static DexFuture *
 ensure_runtime_remote_fiber (BzFlatpakInstance   *self,
                              FlatpakInstallation *installation,
                              const char          *bundle_path,
@@ -559,6 +566,31 @@ bz_flatpak_instance_remove_repository (BzBackend    *backend,
       BZ_TYPE_WEAK_REF, wr,
       G_TYPE_STRING, name,
       G_TYPE_BOOLEAN, is_user,
+      G_TYPE_CANCELLABLE, cancellable);
+}
+
+DexFuture *
+bz_flatpak_instance_set_remote_url (BzFlatpakInstance *self,
+                                   const char        *name,
+                                   gboolean           is_user,
+                                   const char        *url,
+                                   GCancellable      *cancellable)
+{
+  g_autoptr (BzWeakRef) wr = NULL;
+
+  dex_return_error_if_fail (BZ_IS_FLATPAK_INSTANCE (self));
+  dex_return_error_if_fail (name != NULL && url != NULL);
+
+  wr = bz_weak_ref_new (self);
+  return dex_scheduler_spawnv (
+      self->scheduler,
+      bz_get_dex_stack_size (),
+      G_CALLBACK (set_remote_url_fiber),
+      5,
+      BZ_TYPE_WEAK_REF, wr,
+      G_TYPE_STRING, name,
+      G_TYPE_BOOLEAN, is_user,
+      G_TYPE_STRING, url,
       G_TYPE_CANCELLABLE, cancellable);
 }
 
@@ -2254,6 +2286,61 @@ list_repositories_fiber (ListReposData *data)
         local_error->message);
 
   return dex_future_new_for_object (repos);
+}
+
+static DexFuture *
+set_remote_url_fiber (BzWeakRef    *wr,
+                      const char   *name,
+                      gboolean      is_user,
+                      const char   *url,
+                      GCancellable *cancellable)
+{
+  g_autoptr (BzFlatpakInstance) self      = NULL;
+  FlatpakInstallation *installation       = NULL;
+  g_autoptr (FlatpakRemote) remote        = NULL;
+  g_autoptr (GUri) uri                    = NULL;
+  g_autoptr (GError) local_error          = NULL;
+  g_autoptr (BzBackendNotification) notif = NULL;
+  const char *scheme                      = NULL;
+
+  bz_weak_get_or_return_reject (self, &wr->ref);
+
+  uri = g_uri_parse (url, G_URI_FLAGS_NONE, &local_error);
+  if (uri == NULL)
+    return dex_future_new_for_error (g_steal_pointer (&local_error));
+
+  scheme = g_uri_get_scheme (uri);
+  if ((g_strcmp0 (scheme, "https") != 0 && g_strcmp0 (scheme, "http") != 0) ||
+      g_uri_get_host (uri) == NULL || *g_uri_get_host (uri) == '\0' ||
+      g_uri_get_userinfo (uri) != NULL || g_uri_get_query (uri) != NULL ||
+      g_uri_get_fragment (uri) != NULL)
+    return dex_future_new_reject (G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+                                  "Enter a valid HTTP or HTTPS repository URL without credentials, a query, or a fragment");
+
+  installation = is_user ? self->user_interactive : self->system_interactive;
+  if (installation == NULL)
+    return dex_future_new_reject (BZ_FLATPAK_ERROR, BZ_FLATPAK_ERROR_TRANSACTION_FAILURE,
+                                  "The %s installation is not available", is_user ? "user" : "system");
+
+  remote = flatpak_installation_get_remote_by_name (installation, name, cancellable, &local_error);
+  if (remote == NULL)
+    return dex_future_new_for_error (g_steal_pointer (&local_error));
+
+  flatpak_remote_set_url (remote, url);
+  if (!flatpak_installation_modify_remote (installation, remote, cancellable, &local_error))
+    return dex_future_new_for_error (g_steal_pointer (&local_error));
+
+  installation = is_user ? self->user : self->system;
+  if (installation != NULL && !flatpak_installation_drop_caches (installation, NULL, &local_error))
+    {
+      g_warning ("Failed to refresh remote cache after changing %s: %s", name, local_error->message);
+      g_clear_error (&local_error);
+    }
+
+  notif = bz_backend_notification_new ();
+  bz_backend_notification_set_kind (notif, BZ_BACKEND_NOTIFICATION_KIND_INVALIDATE_REMOTES);
+  send_notif_all (self, notif, TRUE);
+  return dex_future_new_true ();
 }
 
 static DexFuture *

@@ -57,6 +57,11 @@ directly supported but should work fine. If you encounter a bug on any package
 of Bazaar other than the flatpak, ensure the bug also exists on the flatpak
 before reporting it here.
 
+To view or change a Flatpak repository address, open the main menu and choose
+**Manage Remotes**. System repositories may require authentication. Changing
+the repository URL affects Flatpak downloads, but not separately hosted
+screenshots or Flathub services.
+
 ### Supporting
 
 If you would like to support me and the development of this app (Thank you!), I

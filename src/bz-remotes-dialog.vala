@@ -23,19 +23,16 @@ public class Bz.RemoteRow : Adw.ActionRow {
     public GLib.GenericArray<string>? apps { get; private set; }
 
     public signal void remove_requested ();
+    public signal void edit_requested ();
 
-    public RemoteRow (Bz.Repository repository, GLib.GenericArray<string>? apps, bool removable) {
+    public RemoteRow (Bz.Repository repository, GLib.GenericArray<string>? apps, bool removable, bool editable) {
         this.repository = repository;
         this.apps = apps;
 
         var remove_label = _("Remove %s").printf (repository.title);
 
         title = GLib.Markup.escape_text (repository.title);
-        MatchInfo match_info;
-        var domain = repository.url ?? "";
-        if (/^(?:[a-zA-Z][a-zA-Z0-9+.-]*:\/\/)?([^?#]+?)(?:\/repo)?\/?$/.match (domain, 0, out match_info))
-            domain = match_info.fetch (1);
-        subtitle = GLib.Markup.escape_text (domain);
+        subtitle = GLib.Markup.escape_text (repository.url ?? "");
         subtitle_lines = 1;
 
         var count_label = new Gtk.Label (
@@ -54,15 +51,24 @@ public class Bz.RemoteRow : Adw.ActionRow {
         remove_button.add_css_class ("flat");
         remove_button.clicked.connect (() => remove_requested ());
 
+        var edit_button = new Gtk.Button.from_icon_name ("document-edit-symbolic") {
+            valign = Gtk.Align.CENTER,
+            tooltip_text = _("Edit Remote Address"),
+            sensitive = editable,
+        };
+        edit_button.add_css_class ("flat");
+        edit_button.clicked.connect (() => edit_requested ());
+
         var suffix_box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 12) {
             valign = Gtk.Align.CENTER,
         };
         suffix_box.append (count_label);
+        suffix_box.append (edit_button);
         suffix_box.append (remove_button);
         add_suffix (suffix_box);
 
-        activatable = removable;
-        activated.connect (() => remove_requested ());
+        activatable = editable;
+        activated.connect (() => edit_requested ());
     }
 }
 
@@ -102,8 +108,13 @@ public class Bz.RemotesDialog : Bz.Dialog {
     private unowned Adw.PreferencesGroup apps_group;
     [GtkChild]
     private unowned Gtk.Box apps_box;
+    [GtkChild]
+    private unowned Adw.EntryRow remote_url;
+    [GtkChild]
+    private unowned Gtk.Label remote_url_error;
 
     private Bz.Repository? confirm_repo = null;
+    private Bz.Repository? edit_repo = null;
 
     public RemotesDialog () {
         map.connect (() => update_size (true));
@@ -150,16 +161,60 @@ public class Bz.RemotesDialog : Bz.Dialog {
             if (!((Bz.Repository) repositories.get_item (i)).noenumerate)
                 n_shown++;
         }
-        return n_shown > 1;
+        return n_shown > 0;
     }
 
     private Gtk.Widget create_row (Bz.Repository repo, GLib.GenericArray<string>? apps) {
         var state = Bz.StateInfo.get_default ();
         bool removable = (repo.is_user || repo.name != "flathub") && !state.busy && !state.syncing;
 
-        var row = new Bz.RemoteRow (repo, apps, removable);
+        var row = new Bz.RemoteRow (repo, apps, removable, !state.busy && !state.syncing);
         row.remove_requested.connect (on_remove_requested);
+        row.edit_requested.connect (() => {
+            edit_repo = repo;
+            remote_url.text = repo.url ?? "";
+            remote_url_error.visible = false;
+            navigation_view.push_by_tag ("edit");
+        });
         return row;
+    }
+
+    [GtkCallback]
+    private void on_save_url_clicked () {
+        var state = Bz.StateInfo.get_default ();
+        if (state.busy || state.syncing) {
+            var alert = new Adw.AlertDialog (_("Could not change remote address"),
+                                             _("Wait until the current operation finishes and try again."));
+            alert.add_response ("close", _("_Close"));
+            alert.present (this);
+            return;
+        }
+
+        var url = remote_url.text.strip ();
+        if (!is_valid_remote_url (url)) {
+            remote_url_error.visible = true;
+            return;
+        }
+
+        if (edit_repo == null)
+            return;
+
+        if (url != edit_repo.url) {
+            GLib.Application.get_default ().activate_action ("set-remote-url",
+                                                             new Variant ("(sbs)", edit_repo.name, edit_repo.is_user, url));
+        }
+        close ();
+    }
+
+    internal static bool is_valid_remote_url (string url) {
+        try {
+            var uri = GLib.Uri.parse (url, GLib.UriFlags.NONE);
+            return (uri.get_scheme () == "https" || uri.get_scheme () == "http") &&
+                   uri.get_host () != null && uri.get_host () != "" &&
+                   uri.get_userinfo () == null && uri.get_query () == null && uri.get_fragment () == null;
+        } catch (GLib.Error e) {
+            return false;
+        }
     }
 
     private void on_remove_requested (Bz.RemoteRow row) {

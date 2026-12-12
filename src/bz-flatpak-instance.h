@@ -52,4 +52,11 @@ DexFuture *
 bz_flatpak_instance_ensure_has_flathub (BzFlatpakInstance *self,
                                         GCancellable      *cancellable);
 
+DexFuture *
+bz_flatpak_instance_set_remote_url (BzFlatpakInstance *self,
+                                    const char        *name,
+                                    gboolean           is_user,
+                                    const char        *url,
+                                    GCancellable      *cancellable);
+
 G_END_DECLS

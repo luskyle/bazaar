@@ -155,6 +155,12 @@ remove_repository_fiber (BzWeakRef  *wr,
                          const char *name,
                          gboolean    is_user);
 
+static DexFuture *
+set_remote_url_fiber (BzWeakRef  *wr,
+                      const char *name,
+                      gboolean    is_user,
+                      const char *url);
+
 static void
 fiber_forget_remote (BzApplication *self,
                      const char    *key);
@@ -817,6 +823,30 @@ bz_application_remove_repository_action (GSimpleAction *action,
 }
 
 static void
+bz_application_set_remote_url_action (GSimpleAction *action,
+                                      GVariant      *parameter,
+                                      gpointer       user_data)
+{
+  BzApplication *self      = user_data;
+  g_autoptr (BzWeakRef) wr = NULL;
+  const char *name         = NULL;
+  const char *url          = NULL;
+  gboolean    is_user      = FALSE;
+
+  g_variant_get (parameter, "(&sb&s)", &name, &is_user, &url);
+  wr = bz_weak_ref_new (self);
+  dex_future_disown (dex_scheduler_spawnv (
+      dex_scheduler_get_default (),
+      bz_get_dex_stack_size (),
+      G_CALLBACK (set_remote_url_fiber),
+      4,
+      BZ_TYPE_WEAK_REF, wr,
+      G_TYPE_STRING, name,
+      G_TYPE_BOOLEAN, is_user,
+      G_TYPE_STRING, url));
+}
+
+static void
 bz_application_check_for_updates_action (GSimpleAction *action,
                                          GVariant      *parameter,
                                          gpointer       user_data)
@@ -1061,6 +1091,7 @@ static const GActionEntry app_actions[] = {
   {   "toggle-debug-mode",   bz_application_toggle_debug_mode_action,     NULL },
   {       "open-location",       bz_application_open_location_action,      "s" },
   {   "remove-repository",   bz_application_remove_repository_action,   "(sb)" },
+  {   "set-remote-url",      bz_application_set_remote_url_action,      "(sbs)" },
 };
 
 static void
@@ -4525,6 +4556,40 @@ state_info_set_icon_themes (BzStateInfo *state)
   system_theme = gtk_icon_theme_new ();
   gtk_icon_theme_add_search_path (system_theme, "/var/lib/flatpak/exports/share/icons");
   bz_state_info_set_system_icon_theme (state, system_theme);
+}
+
+static DexFuture *
+set_remote_url_fiber (BzWeakRef  *wr,
+                      const char *name,
+                      gboolean    is_user,
+                      const char *url)
+{
+  g_autoptr (BzApplication) self = NULL;
+  g_autoptr (GError) local_error = NULL;
+  gboolean result                = FALSE;
+
+  bz_weak_get_or_return_reject (self, &wr->ref);
+  bz_state_info_set_busy (self->state, TRUE);
+  bz_state_info_set_background_task_label (self->state, _ ("Changing remote address…"));
+
+  result = dex_await (
+      bz_flatpak_instance_set_remote_url (self->flatpak, name, is_user, url, NULL),
+      &local_error);
+
+  bz_state_info_set_busy (self->state, FALSE);
+  finish_with_background_task_label (self);
+
+  if (!result)
+    {
+      GtkWindow *window = gtk_application_get_active_window (GTK_APPLICATION (self));
+
+      g_warning ("Failed to change remote %s: %s", name, local_error->message);
+      if (window != NULL)
+        bz_show_error_for_widget (GTK_WIDGET (window), _ ("Could not change remote address"), local_error->message);
+      return dex_future_new_for_error (g_steal_pointer (&local_error));
+    }
+
+  return dex_future_new_true ();
 }
 
 static DexFuture *

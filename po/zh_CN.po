@@ -2392,6 +2392,30 @@ msgstr "用户级安装"
 msgid "Only available to you"
 msgstr "仅对您可用"
 
+msgid "Edit Remote Address"
+msgstr "编辑远程仓库地址"
+
+msgid "Use the repository URL, not a .flatpakrepo file. Images and Flathub services may use separate servers and are not changed by this setting."
+msgstr "请填写仓库地址，而不是 .flatpakrepo 文件地址。图片和 Flathub 服务可能使用独立服务器，此设置不会改变这些地址。"
+
+msgid "Repository URL"
+msgstr "仓库地址"
+
+msgid "Enter a valid HTTP or HTTPS URL without credentials, a query, or a fragment."
+msgstr "请输入有效的 HTTP 或 HTTPS 地址，不要包含凭据、查询参数或片段。"
+
+msgid "_Save"
+msgstr "保存(_S)"
+
+msgid "Changing remote address…"
+msgstr "正在修改远程仓库地址…"
+
+msgid "Could not change remote address"
+msgstr "无法修改远程仓库地址"
+
+msgid "Wait until the current operation finishes and try again."
+msgstr "请等待当前操作完成后重试。"
+
 #: src/bz-remotes-dialog.blp:65
 msgid "Remove Remote"
 msgstr "移除远程仓库"

@@ -17,9 +17,9 @@ case "$INSTR" in
             echo "${VERSION}"
         fi
         ;;
-    get-gitlab-release)
+    get-release)
         TAG="v${VERSION}"
-        echo "https://gitlab.gnome.org/World/bazaar/-/releases/${TAG}"
+        echo "https://github.com/luskyle/bazaar/releases/tag/${TAG}"
         ;;
     get-cache)
         echo "${CACHE_VERSION}"

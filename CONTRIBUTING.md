@@ -29,6 +29,11 @@ sudo ninja -C build install
 bazaar
 ```
 
+GitHub Actions builds and tests Flatpak bundles for x86_64 and aarch64 and checks
+translations on pushes and pull requests. Pushing a `v*` tag also publishes
+both bundles to a GitHub Release after the checks succeed. The bundles use
+the development Flatpak manifest and retain its application ID and branch.
+
 You will need the following dependencies installed, along with a C compiler, meson, and ninja:
 | Dep Name                                                          | `pkg-config` Name | Min Version | Justification                                       |
 |-------------------------------------------------------------------|-------------------|-------------|-----------------------------------------------------|
