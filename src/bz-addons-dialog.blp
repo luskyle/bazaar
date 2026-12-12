@@ -1,7 +1,7 @@
 using Gtk 4.0;
 using Adw 1;
 
-template $BzAddonsDialog: Adw.Dialog {
+template $BzAddonsDialog: $BzDialog {
   content-width: 500;
   content-height: 550;
   title: _("Add-on");
@@ -159,31 +159,47 @@ template $BzAddonsDialog: Adw.Dialog {
 
                   styles ["app-context-bar"]
 
-                  $BzContextTile {
-                    label: bind $get_size_label($is_zero(template.selected-group as <$BzEntryGroup>.removable) as <bool>) as <string>;
-                    clicked => $size_cb(template);
-                    has-tooltip: true;
-                    tooltip-text: bind $format_size_tooltip(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>.size) as <string>;
-                    lozenge-style: "grey";
-                    sensitive: bind $invert_boolean($is_zero($get_size_type(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>, $is_zero(template.selected-group as <$BzEntryGroup>.removable) as <bool>) as <uint64>) as <bool>) as <bool>;
+                  Stack size_tile_stack {
+                    visible-child-name: bind $get_size_tile_child_name(template.selected-group as <$BzEntryGroup>.removable) as <string>;
+                    transition-type: crossfade;
 
-                    lozenge-child: Label {
-                      justify: center;
-                      label: bind $format_size($get_size_type(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>, $is_zero(template.selected-group as <$BzEntryGroup>.removable) as <bool>) as <uint64>) as <string>;
-                      lines: 3;
-                      ellipsize: end;
-                      halign: center;
-                      wrap: true;
-                      xalign: 0.5;
-                      use-markup: true;
-                    };
+                    StackPage {
+                      name: "download";
+                      child: $BzContextTile download_size_tile {
+                        label: bind try {$get_download_size_label(
+                          template.selected-group as <$BzEntryGroup>.ui-entry as <$BzResult>.object as <$BzFlatpakEntry>.runtime as <$BzResult>.object as <$BzEntry>.installed,
+                          template.selected-group as <$BzEntryGroup>.ui-entry as <$BzResult>.object as <$BzFlatpakEntry>.runtime as <$BzResult>.object as <$BzEntry>.size,
+                        ) as <string>, _("Download")};
+                        tooltip-text: bind $format_download_size_tooltip(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>.size) as <string>;
+                        lozenge-style: "grey";
+                        clicked => $size_cb(template);
+
+                        lozenge-child: Label {
+                          label: bind $format_size(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>.size) as <string>;
+                          use-markup: true;
+                        };
+                      };
+                    }
+
+                    StackPage {
+                      name: "installed";
+                      child: $BzContextTile installed_size_tile {
+                        label: _("Installed");
+                        tooltip-text: bind $format_installed_size_tooltip(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>.installed-size) as <string>;
+                        lozenge-style: "grey";
+                        clicked => $size_cb(template);
+                        lozenge-child: Label {
+                          label: bind $format_size(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>.installed-size) as <string>;
+                          use-markup: true;
+                        };
+                      };
+                    }
                   }
 
                   $BzContextTile {
                     label: bind $get_license_label(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>) as <string>;
                     clicked => $license_cb(template);
                     lozenge-style: bind $bool_to_string(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>.is-floss, "grey", "warning") as <string>;
-                    has-tooltip: true;
                     tooltip-text: bind $format_license_tooltip(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>) as <string>;
 
                     lozenge-child: Box {
@@ -201,10 +217,9 @@ template $BzAddonsDialog: Adw.Dialog {
 
                   $BzContextTile {
                     can-target: bind $invert_boolean($is_null(template.selected-ui-entry) as <bool>) as <bool>;
-                    sensitive: bind $invert_boolean($is_null(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>.recent-downloads) as <bool>) as <bool>;
+                    sensitive: bind $is_longer(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>.download-stats, 4) as <bool>;
                     label: _("Downloads/Month");
                     clicked => $dl_stats_cb(template);
-                    has-tooltip: bind $invert_boolean($is_null(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>.recent-downloads) as <bool>) as <bool>;
                     tooltip-text: bind $format_recent_downloads_tooltip(template.selected-ui-entry as <$BzResult>.object as <$BzEntry>.recent-downloads) as <string>;
                     lozenge-style: "grey";
 
@@ -266,14 +281,12 @@ template $BzAddonsDialog: Adw.Dialog {
                   styles ["dimmed"]
                 }
 
-                $BzInstallControls {
+                $BzInstallControls install_controls {
                   halign: center;
                   margin-top: 6;
                   margin-bottom: 8;
                   wide: false;
                   entry-group: bind template.selected-group;
-                  state: bind template.state;
-                  settings: bind template.state as <$BzStateInfo>.settings;
                 }
 
                 Label {
@@ -311,6 +324,40 @@ template $BzAddonsDialog: Adw.Dialog {
                     margin-end: 16;
                   };
                   margin-bottom: 12;
+                }
+
+                Revealer {
+                  transition-type: swing_up;
+                  reveal-child: bind $logical_and(
+                      $logical_and(
+                        $is_le(template.selected-group as <$BzEntryGroup>.removable, 0) as <bool>,
+                        $is_gt(template.selected-group as <$BzEntryGroup>.installable, 0) as <bool>
+                      ) as <bool>,
+                      $not(install_controls.in-progress) as <bool>
+                    ) as <bool>;
+
+                  child: Box {
+                    orientation: vertical;
+
+                    Label {
+                      halign: start;
+                      label: _("Other Sources");
+                      margin-top: 5;
+                      margin-bottom: 8;
+                      margin-start: 3;
+                      visible: bind other_sources.visible;
+
+                      styles [
+                        "heading",
+                      ]
+                    }
+
+                    $BzOtherSourcesList other_sources {
+                      entry-group: bind template.selected-group as <$BzEntryGroup>;
+                      download => $other_source_download_cb(template);
+                      margin-bottom: 8;
+                    }
+                  };
                 }
 
                 $BzShareList {

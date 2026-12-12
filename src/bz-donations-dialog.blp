@@ -4,6 +4,7 @@ using Adw 1;
 template $BzDonationsDialog: Adw.Dialog {
   width-request: 450;
   follows-content-size: true;
+  // Translators: Please treat "Bazaar" as a brand name and avoid translating.
   title: _("Bazaar Release");
 
   child: Adw.ToolbarView {
@@ -65,7 +66,6 @@ template $BzDonationsDialog: Adw.Dialog {
             margin-end: 20;
             margin-bottom: 15;
             halign: center;
-            has-tooltip: true;
 
             clicked => $release_page_clicked(template);
 
@@ -118,6 +118,7 @@ template $BzDonationsDialog: Adw.Dialog {
               justify: center;
               use-markup: true;
               selectable: true;
+              // Translators: Please treat "Bazaar" as a brand name and avoid translating.
               label: _("I love making Bazaar, but I cannot do it alone. Help support further development by donating on Ko-Fi.");
             }
 
@@ -130,9 +131,9 @@ template $BzDonationsDialog: Adw.Dialog {
               margin-end: 20;
               margin-bottom: 20;
               halign: center;
-              has-tooltip: true;
 
               child: Adw.ButtonContent {
+                // Translators: Please treat "Bazaar" as a brand name and avoid translating.
                 label: _("Donate to Bazaar");
                 icon-name: "heart-filled-symbolic";
               };

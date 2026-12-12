@@ -30,13 +30,14 @@
 #include "config.h"
 
 #include <glib/gi18n.h>
+#include <gmodule.h>
 #include <malloc.h>
 
 #include "bz-application-map-factory.h"
 #include "bz-application.h"
 #include "bz-appstream-parser.h"
 #include "bz-auth-state.h"
-#include "bz-backend-notification.h"
+#include <bzvala.h>
 #include "bz-bundle-install-dialog.h"
 #include "bz-content-provider.h"
 #include "bz-donations-dialog.h"
@@ -45,23 +46,16 @@
 #include "bz-entry-group.h"
 #include "bz-favorites-page.h"
 #include "bz-flathub-state.h"
-#include "bz-flatpak-bundle-result.h"
 #include "bz-flatpak-entry.h"
 #include "bz-flatpak-instance.h"
-#include "bz-hash-table-object.h"
 #include "bz-inspector.h"
-#include "bz-internal-config.h"
-#include "bz-login-page.h"
 #include "bz-malcontent-service.h"
 #include "bz-metainfo-preview.h"
 #include "bz-newline-parser.h"
 #include "bz-parser.h"
 #include "bz-preferences-dialog.h"
 #include "bz-result.h"
-#include "bz-root-blocklist.h"
-#include "bz-root-curated-config.h"
 #include "bz-serializable.h"
-#include "bz-state-info.h"
 #include "bz-transaction-manager.h"
 #include "bz-window.h"
 #include "bz-yaml-parser.h"
@@ -98,7 +92,9 @@ struct _BzApplication
   DexChannel              *flatpak_notifs;
   DexFuture               *notif_watch;
   DexFuture               *sync;
+  gboolean                 sync_again;
   DexPromise              *first_window_opened;
+  DexFuture               *search_index_write;
   DexPromise              *ready_to_open_files;
   GHashTable              *eol_runtimes;
   GHashTable              *ids_to_groups;
@@ -129,7 +125,13 @@ struct _BzApplication
   GtkStringList           *txt_blocklists;
   gboolean                 flathub_remote_initialized;
   gboolean                 had_cache_on_init;
+  gboolean                 has_unsynced_remotes;
+  GStrv                    syncing_remotes;
+  GHashTable              *synced_remotes;
+  gboolean                 no_window_refresh;
+  gboolean                 holding_for_no_window_refresh;
   gboolean                 running;
+  guint                    defer_window_present_source;
   guint                    periodic_timeout_source;
   int                      n_entries_incoming;
   int                      n_remotes_syncing;
@@ -149,10 +151,55 @@ BZ_DEFINE_DATA (
     BZ_RELEASE_DATA (allow, g_regex_unref))
 
 static DexFuture *
-init_fiber (BzWeakRef *wr);
+remove_repository_fiber (BzWeakRef  *wr,
+                         const char *name,
+                         gboolean    is_user);
+
+static void
+fiber_forget_remote (BzApplication *self,
+                     const char    *key);
+
+static gboolean
+fiber_reconcile_remotes (BzApplication *self,
+                         GListModel    *repos,
+                         gboolean       own_change);
+
+static void
+fiber_load_synced_remotes (BzApplication *self);
+
+static void
+save_synced_remotes (BzApplication *self);
+
+static GStrv
+dup_remote_keys (GListModel *repos);
+
+typedef enum
+{
+  CACHE_STATE_NEW              = 1 << 0,
+  CACHE_STATE_PACKAGE_UPGRADED = 1 << 1,
+  CACHE_STATE_WIPED            = 1 << 2,
+} CacheState;
 
 static DexFuture *
-enumerate_disk_groups_fiber (BzWeakRef *wr);
+init_fiber (BzWeakRef *wr,
+            DexFuture *cache_check,
+            DexFuture *groups,
+            DexFuture *flatpak,
+            DexFuture *installed_set);
+
+static DexFuture *
+cache_check_fiber (void);
+
+static DexFuture *
+load_groups_cache_fiber (DexFuture               *cache_check,
+                         BzApplicationMapFactory *factory);
+
+static DexFuture *
+retrieve_install_ids_fiber (DexFuture *flatpak);
+
+static DexFuture *
+enumerate_disk_groups_fiber (BzWeakRef *wr,
+                             DexFuture *groups);
 
 static DexFuture *
 enumerate_disk_io_fiber (BzEntryCacheManager *cache);
@@ -169,6 +216,9 @@ cache_flathub_fiber (BzWeakRef *wr);
 static DexFuture *
 cache_groups_fiber (BzWeakRef *wr);
 
+static void
+write_search_index (BzApplication *self);
+
 static DexFuture *
 respond_to_flatpak_fiber (BzWeakRef             *wr,
                           BzBackendNotification *notif);
@@ -184,6 +234,10 @@ open_flatpakref_fiber (BzWeakRef *wr,
 static DexFuture *
 open_metainfo_fiber (BzWeakRef *wr,
                      GFile     *file);
+
+static DexFuture *
+show_update_history_fiber (BzWeakRef *wr,
+                           GVariant  *history);
 
 static void
 open_metainfo_take (BzApplication *self,
@@ -305,6 +359,9 @@ static GtkWindow *
 new_window (BzApplication *self);
 
 static void
+present_deferred_windows (BzApplication *self);
+
+static void
 open_appstream_take (BzApplication *self,
                      char          *appstream);
 
@@ -319,7 +376,8 @@ command_line_open_location (BzApplication           *self,
 
 static void
 open_generic_id (BzApplication *self,
-                 const char    *generic_id);
+                 const char    *generic_id,
+                 gboolean       animate);
 
 static gpointer
 map_strings_to_files (GtkStringObject *string,
@@ -354,6 +412,12 @@ static DexFuture *
 make_sync_future (BzApplication *self);
 
 static void
+sync_again_idle (BzWeakRef *wr);
+
+static void
+request_sync (BzApplication *self);
+
+static void
 finish_with_background_task_label (BzApplication *self);
 
 static void
@@ -369,7 +433,11 @@ bz_application_dispose (GObject *object)
   dex_clear (&self->notif_watch);
   dex_clear (&self->ready_to_open_files);
   dex_clear (&self->sync);
+  dex_clear (&self->search_index_write);
+  g_clear_pointer (&self->syncing_remotes, g_strfreev);
+  g_clear_pointer (&self->synced_remotes, g_hash_table_unref);
   g_clear_handle_id (&self->periodic_timeout_source, g_source_remove);
+  g_clear_handle_id (&self->defer_window_present_source, g_source_remove);
   g_clear_object (&self->appid_filter);
   g_clear_object (&self->application_factory);
   g_clear_object (&self->blocklist_parser);
@@ -436,6 +504,7 @@ bz_application_command_line (GApplication            *app,
   g_auto (GStrv) argv                 = NULL;
   gboolean help                       = FALSE;
   gboolean no_window                  = FALSE;
+  gboolean no_window_refresh          = FALSE;
   g_auto (GStrv) blocklists_strv      = NULL;
   g_auto (GStrv) content_configs_strv = NULL;
   g_auto (GStrv) locations            = NULL;
@@ -444,6 +513,7 @@ bz_application_command_line (GApplication            *app,
   GOptionEntry main_entries[] = {
     { "help", 0, 0, G_OPTION_ARG_NONE, &help, "Print help" },
     { "no-window", 0, 0, G_OPTION_ARG_NONE, &no_window, "Ensure the service is running without creating a new window (daemon)" },
+    { "no-window-refresh", 0, 0, G_OPTION_ARG_NONE, &no_window_refresh, "Refresh remotes in the background, and quits if no windows are open at the end." },
     { "extra-blocklist", 0, 0, G_OPTION_ARG_FILENAME_ARRAY, &blocklists_strv, "Add an extra blocklist to read from" },
     { "extra-curated-config", 0, 0, G_OPTION_ARG_FILENAME_ARRAY, &content_configs_strv, "Add an extra yaml file with which to configure the app browser" },
     /* Here for backwards compat */
@@ -499,9 +569,21 @@ bz_application_command_line (GApplication            *app,
       g_autoptr (GtkStringList) blocklists      = NULL;
       g_autoptr (GtkStringList) txt_blocklists  = NULL;
       g_autoptr (GtkStringList) content_configs = NULL;
+      g_autoptr (BzWeakRef) wr                  = NULL;
+      g_autoptr (DexFuture) cache_check         = NULL;
+      g_autoptr (DexFuture) groups              = NULL;
+      g_autoptr (DexFuture) flatpak             = NULL;
+      g_autoptr (DexFuture) installed_set       = NULL;
       g_autoptr (DexFuture) init                = NULL;
 
-      self->running = TRUE;
+      self->running           = TRUE;
+      self->no_window_refresh = no_window_refresh;
+
+      if (self->no_window_refresh)
+        {
+          self->holding_for_no_window_refresh = TRUE;
+          g_application_hold (G_APPLICATION (self));
+        }
 
       blocklists      = gtk_string_list_new (NULL);
       txt_blocklists  = gtk_string_list_new (NULL);
@@ -533,12 +615,41 @@ bz_application_command_line (GApplication            *app,
             (const char *const *) content_configs_strv);
 
       g_timer_start (self->init_timer);
-      init = dex_scheduler_spawn (
+
+      self->defer_window_present_source = g_timeout_add_once (
+          1000, (GSourceOnceFunc) present_deferred_windows, self);
+
+      cache_check = dex_scheduler_spawn (
+          dex_thread_pool_scheduler_get_default (),
+          bz_get_dex_stack_size (),
+          (DexFiberFunc) cache_check_fiber,
+          NULL, NULL);
+      groups = dex_scheduler_spawnv (
+          dex_thread_pool_scheduler_get_default (),
+          bz_get_dex_stack_size (),
+          G_CALLBACK (load_groups_cache_fiber),
+          2,
+          DEX_TYPE_FUTURE, cache_check,
+          BZ_TYPE_APPLICATION_MAP_FACTORY, self->entry_factory);
+      flatpak       = bz_flatpak_instance_new ();
+      installed_set = dex_scheduler_spawnv (
+          dex_thread_pool_scheduler_get_default (),
+          bz_get_dex_stack_size (),
+          G_CALLBACK (retrieve_install_ids_fiber),
+          1,
+          DEX_TYPE_FUTURE, flatpak);
+
+      wr   = bz_weak_ref_new (self);
+      init = dex_scheduler_spawnv (
           dex_scheduler_get_default (),
           bz_get_dex_stack_size (),
-          (DexFiberFunc) init_fiber,
-          bz_weak_ref_new (self),
-          (GDestroyNotify) bz_weak_ref_unref);
+          G_CALLBACK (init_fiber),
+          5,
+          BZ_TYPE_WEAK_REF, wr,
+          DEX_TYPE_FUTURE, cache_check,
+          DEX_TYPE_FUTURE, groups,
+          DEX_TYPE_FUTURE, flatpak,
+          DEX_TYPE_FUTURE, installed_set);
       init = dex_future_finally (
           init,
           (DexFutureCallback) init_fiber_finally,
@@ -547,24 +658,16 @@ bz_application_command_line (GApplication            *app,
       dex_future_disown (g_steal_pointer (&init));
     }
 
-  if ((locations == NULL || *locations == NULL) && search_term == NULL)
+  if ((locations == NULL || *locations == NULL) && search_term == NULL && !no_window_refresh)
     new_window (self);
-  else
+  else if (!no_window_refresh)
     get_or_create_window (self);
 
   if (locations != NULL && *locations != NULL)
     command_line_open_location (self, cmdline, locations[0]);
 
   if (search_term != NULL)
-    {
-      GtkWindow *window = NULL;
-
-      window = get_or_create_window (self);
-      if (adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (window)) != NULL)
-        window = new_window (self);
-
-      bz_window_search (BZ_WINDOW (window), search_term);
-    }
+    bz_window_search (BZ_WINDOW (get_or_create_window (self)), search_term);
 
   return EXIT_SUCCESS;
 }
@@ -578,6 +681,14 @@ bz_application_local_command_line (GApplication *application,
 }
 
 static void
+bz_application_startup (GApplication *app)
+{
+  G_APPLICATION_CLASS (bz_application_parent_class)->startup (app);
+
+  bz_inspector_page_register ();
+}
+
+static void
 bz_application_class_init (BzApplicationClass *klass)
 {
   GObjectClass      *object_class = G_OBJECT_CLASS (klass);
@@ -585,6 +696,7 @@ bz_application_class_init (BzApplicationClass *klass)
 
   object_class->dispose = bz_application_dispose;
 
+  app_class->startup            = bz_application_startup;
   app_class->activate           = bz_application_activate;
   app_class->command_line       = bz_application_command_line;
   app_class->local_command_line = bz_application_local_command_line;
@@ -602,23 +714,6 @@ bz_application_toggle_debug_mode_action (GSimpleAction *action,
 
   debug_mode = bz_state_info_get_debug_mode (self->state);
   bz_state_info_set_debug_mode (self->state, !debug_mode);
-}
-
-static void
-bz_application_bazaar_inspector_action (GSimpleAction *action,
-                                        GVariant      *parameter,
-                                        gpointer       user_data)
-{
-  BzApplication *self      = user_data;
-  BzInspector   *inspector = NULL;
-
-  g_assert (BZ_IS_APPLICATION (self));
-
-  inspector = bz_inspector_new ();
-  bz_inspector_set_state (inspector, self->state);
-
-  gtk_application_add_window (GTK_APPLICATION (self), GTK_WINDOW (inspector));
-  gtk_window_present (GTK_WINDOW (inspector));
 }
 
 static void
@@ -665,17 +760,13 @@ bz_application_show_app_id_action (GSimpleAction *action,
 {
   BzApplication *self   = user_data;
   GtkWindow     *window = NULL;
-  const char    *app_id = NULL;
 
   g_assert (BZ_IS_APPLICATION (self));
 
   window = get_or_create_window (self);
 
   if (parameter != NULL)
-    {
-      app_id = g_variant_get_string (parameter, NULL);
-      bz_window_show_app_id (BZ_WINDOW (window), app_id);
-    }
+    gtk_widget_activate_action (GTK_WIDGET (window), "window.show-group", "(sb)", g_variant_get_string (parameter, NULL), TRUE);
 }
 
 static void
@@ -683,10 +774,10 @@ bz_application_open_location_action (GSimpleAction *action,
                                      GVariant      *parameter,
                                      gpointer       user_data)
 {
-  BzApplication *self         = user_data;
-  const char    *uri          = NULL;
-  g_autoptr (GFile) file      = NULL;
-  g_autofree char *basename   = NULL;
+  BzApplication *self       = user_data;
+  const char    *uri        = NULL;
+  g_autoptr (GFile) file    = NULL;
+  g_autofree char *basename = NULL;
 
   g_assert (BZ_IS_APPLICATION (self));
 
@@ -701,6 +792,48 @@ bz_application_open_location_action (GSimpleAction *action,
 }
 
 static void
+bz_application_remove_repository_action (GSimpleAction *action,
+                                         GVariant      *parameter,
+                                         gpointer       user_data)
+{
+  BzApplication *self      = user_data;
+  g_autoptr (BzWeakRef) wr = NULL;
+  const char *name         = NULL;
+  gboolean    is_user      = FALSE;
+
+  g_assert (BZ_IS_APPLICATION (self));
+
+  g_variant_get (parameter, "(&sb)", &name, &is_user);
+  wr = bz_weak_ref_new (self);
+
+  dex_future_disown (dex_scheduler_spawnv (
+      dex_scheduler_get_default (),
+      bz_get_dex_stack_size (),
+      G_CALLBACK (remove_repository_fiber),
+      3,
+      BZ_TYPE_WEAK_REF, wr,
+      G_TYPE_STRING, name,
+      G_TYPE_BOOLEAN, is_user));
+}
+
+static void
+bz_application_check_for_updates_action (GSimpleAction *action,
+                                         GVariant      *parameter,
+                                         gpointer       user_data)
+{
+  BzApplication *self = user_data;
+
+  g_assert (BZ_IS_APPLICATION (self));
+
+  dex_future_disown (dex_scheduler_spawn (
+      dex_scheduler_get_default (),
+      bz_get_dex_stack_size (),
+      (DexFiberFunc) check_for_updates_fiber,
+      bz_weak_ref_new (self),
+      (GDestroyNotify) bz_weak_ref_unref));
+}
+
+static void
 bz_application_sync_remotes_action (GSimpleAction *action,
                                     GVariant      *parameter,
                                     gpointer       user_data)
@@ -712,6 +845,20 @@ bz_application_sync_remotes_action (GSimpleAction *action,
   if (self->sync != NULL &&
       dex_future_is_pending (self->sync))
     return;
+
+  dex_clear (&self->sync);
+  self->sync = make_sync_future (self);
+}
+
+static void
+request_sync (BzApplication *self)
+{
+  if (self->sync != NULL &&
+      dex_future_is_pending (self->sync))
+    {
+      self->sync_again = TRUE;
+      return;
+    }
 
   dex_clear (&self->sync);
   self->sync = make_sync_future (self);
@@ -755,7 +902,7 @@ bz_application_about_action (GSimpleAction *action,
       "copyright", "© 2025-2026 The Bazaar Contributors",
       "license-type", GTK_LICENSE_GPL_3_0,
       "website", "https://usebazaar.org",
-      "issue-url", "https://github.com/bazaar-org/bazaar/issues",
+      "issue-url", "https://gitlab.gnome.org/World/bazaar/-/work_items",
       NULL);
 
   adw_about_dialog_add_acknowledgement_section (
@@ -788,17 +935,29 @@ bz_application_flathub_login_action (GSimpleAction *action,
                                      GVariant      *parameter,
                                      gpointer       user_data)
 {
-  BzApplication     *self       = user_data;
-  GtkWindow         *window     = NULL;
-  BzAuthState       *auth_state = NULL;
-  AdwNavigationPage *login_page = NULL;
+  static AdwNavigationPage *(*login_page_new) (BzAuthState *) = NULL;
+  BzApplication     *self                                     = user_data;
+  GtkWindow         *window                                   = NULL;
+  BzAuthState       *auth_state                               = NULL;
+  AdwNavigationPage *login_page                               = NULL;
+  GModule           *module                                   = NULL;
 
   g_assert (BZ_IS_APPLICATION (self));
+
+  if (login_page_new == NULL)
+    {
+      module = g_module_open (LOGIN_PAGE_MODULE_PATH, 0);
+      if (module == NULL || !g_module_symbol (module, "bz_login_page_new", (gpointer *) &login_page_new))
+        {
+          g_warning ("Could not load login page module: %s", g_module_error ());
+          return;
+        }
+    }
 
   window = gtk_application_get_active_window (GTK_APPLICATION (self));
 
   auth_state = bz_state_info_get_auth_state (self->state);
-  login_page = bz_login_page_new (auth_state);
+  login_page = login_page_new (auth_state);
 
   bz_window_push_page (BZ_WINDOW (window), login_page);
 }
@@ -839,6 +998,30 @@ bz_application_flathub_favorites_action (GSimpleAction *action,
 }
 
 static void
+bz_application_show_update_history_action (GSimpleAction *action,
+                                           GVariant      *parameter,
+                                           gpointer       user_data)
+{
+  BzApplication *self      = user_data;
+  g_autoptr (BzWeakRef) wr = NULL;
+
+  g_assert (BZ_IS_APPLICATION (self));
+
+  if (parameter == NULL)
+    return;
+
+  wr = bz_weak_ref_new (self);
+
+  dex_future_disown (dex_scheduler_spawnv (
+      dex_scheduler_get_default (),
+      bz_get_dex_stack_size (),
+      G_CALLBACK (show_update_history_fiber),
+      2,
+      BZ_TYPE_WEAK_REF, wr,
+      G_TYPE_VARIANT, parameter));
+}
+
+static void
 bz_application_quit_action (GSimpleAction *action,
                             GVariant      *parameter,
                             gpointer       user_data)
@@ -863,19 +1046,21 @@ bz_application_quit_action (GSimpleAction *action,
 }
 
 static const GActionEntry app_actions[] = {
-  {     "flathub-login",     bz_application_flathub_login_action, NULL },
-  {    "flathub-logout",    bz_application_flathub_logout_action, NULL },
-  { "flathub-favorites", bz_application_flathub_favorites_action, NULL },
-  {              "quit",              bz_application_quit_action, NULL },
-  {       "preferences",       bz_application_preferences_action, NULL },
-  {             "about",             bz_application_about_action, NULL },
-  {      "sync-remotes",      bz_application_sync_remotes_action, NULL },
-  {            "search",            bz_application_search_action,  "s" },
-  {       "show-app-id",       bz_application_show_app_id_action,  "s" },
-  {            "donate",            bz_application_donate_action, NULL },
-  {  "bazaar-inspector",  bz_application_bazaar_inspector_action, NULL },
-  { "toggle-debug-mode", bz_application_toggle_debug_mode_action, NULL },
-  {     "open-location",     bz_application_open_location_action,  "s" },
+  {       "flathub-login",       bz_application_flathub_login_action,     NULL },
+  {      "flathub-logout",      bz_application_flathub_logout_action,     NULL },
+  {   "flathub-favorites",   bz_application_flathub_favorites_action,     NULL },
+  { "show-update-history", bz_application_show_update_history_action, "a(sss)" },
+  {                "quit",                bz_application_quit_action,     NULL },
+  {         "preferences",         bz_application_preferences_action,     NULL },
+  {               "about",               bz_application_about_action,     NULL },
+  {        "sync-remotes",        bz_application_sync_remotes_action,     NULL },
+  {   "check-for-updates",   bz_application_check_for_updates_action,     NULL },
+  {              "search",              bz_application_search_action,      "s" },
+  {         "show-app-id",         bz_application_show_app_id_action,      "s" },
+  {              "donate",              bz_application_donate_action,     NULL },
+  {   "toggle-debug-mode",   bz_application_toggle_debug_mode_action,     NULL },
+  {       "open-location",       bz_application_open_location_action,      "s" },
+  {   "remove-repository",   bz_application_remove_repository_action,   "(sb)" },
 };
 
 static void
@@ -905,10 +1090,6 @@ bz_application_init (BzApplication *self)
       GTK_APPLICATION (self),
       "app.search('')",
       (const char *[]){ "<primary>f", NULL });
-  gtk_application_set_accels_for_action (
-      GTK_APPLICATION (self),
-      "app.bazaar-inspector",
-      (const char *[]){ "<primary><alt><shift>i", NULL });
   gtk_application_set_accels_for_action (
       GTK_APPLICATION (self),
       "app.toggle-debug-mode",
@@ -948,179 +1129,41 @@ bz_state_info_get_default (void)
 }
 
 static DexFuture *
-init_fiber (BzWeakRef *wr)
+init_fiber (BzWeakRef *wr,
+            DexFuture *cache_check,
+            DexFuture *groups,
+            DexFuture *flatpak,
+            DexFuture *installed_set)
 {
-  g_autoptr (BzApplication) self        = NULL;
-  g_autoptr (GError) local_error        = NULL;
-  g_autofree char *root_cache_dir       = NULL;
-  g_autoptr (GFile) root_cache_dir_file = NULL;
-  g_autoptr (GListModel) repos          = NULL;
-  gboolean has_flathub                  = FALSE;
-  gboolean cache_has_flathub            = FALSE;
-  gboolean result                       = FALSE;
-  g_autoptr (BzAuthState) auth_state    = NULL;
-  g_autofree char *flathub_cache        = NULL;
-  g_autoptr (GFile) flathub_cache_file  = NULL;
-  g_autofree char *cache_version_path   = NULL;
-  g_autoptr (GFile) cache_version_file  = NULL;
+  g_autoptr (BzApplication) self       = NULL;
+  g_autoptr (GError) local_error       = NULL;
+  CacheState cache_state               = 0;
+  g_autoptr (GListModel) repos         = NULL;
+  gboolean has_flathub                 = FALSE;
+  gboolean cache_has_flathub           = FALSE;
+  gboolean result                      = FALSE;
+  g_autoptr (BzAuthState) auth_state   = NULL;
+  g_autofree char *flathub_cache       = NULL;
+  g_autoptr (GFile) flathub_cache_file = NULL;
 
   bz_weak_get_or_return_reject (self, &wr->ref);
-
-/* Here until Ubuntu fixes its apparmor crap. */
-#ifdef SANDBOXED_LIBFLATPAK
-  if (g_settings_get_boolean (self->settings, "check-for-ubuntu"))
-    {
-      g_autoptr (GSubprocessLauncher) os_check_launcher = NULL;
-      g_autoptr (GSubprocess) os_check                  = NULL;
-      g_autoptr (GError) os_check_error                 = NULL;
-      gboolean      os_check_result                     = FALSE;
-      GInputStream *os_check_stdout_pipe                = NULL;
-      g_autoptr (GBytes) os_out                         = NULL;
-      gboolean affected_ubuntu                          = FALSE;
-
-      os_check_launcher = g_subprocess_launcher_new (G_SUBPROCESS_FLAGS_STDOUT_PIPE);
-      os_check          = g_subprocess_launcher_spawn (os_check_launcher, &os_check_error,
-                                                       "flatpak-spawn", "--host", "cat", "/usr/lib/os-release", NULL);
-
-      if (os_check != NULL)
-        {
-          os_check_result = dex_await (dex_subprocess_wait_check (os_check), &os_check_error);
-          if (os_check_result)
-            {
-              os_check_stdout_pipe = g_subprocess_get_stdout_pipe (os_check);
-              os_out               = g_input_stream_read_bytes (os_check_stdout_pipe, 4096, NULL, &os_check_error);
-            }
-          else
-            g_warning ("Ubuntu check subprocess failed: %s", os_check_error->message);
-        }
-      else
-        g_warning ("Failed to spawn ubuntu check subprocess: %s", os_check_error->message);
-
-      if (os_out != NULL)
-        {
-          const char *data  = NULL;
-          const char *ver   = NULL;
-          int         major = 0;
-          int         minor = 0;
-
-          data = g_bytes_get_data (os_out, NULL);
-          ver  = strstr (data, "VERSION_ID=\"");
-
-          if (strstr (data, "ID=ubuntu") != NULL &&
-              ver != NULL &&
-              sscanf (ver + strlen ("VERSION_ID=\""), "%d.%d", &major, &minor) == 2)
-            affected_ubuntu = major > 25 || (major == 25 && minor >= 10);
-        }
-
-      if (affected_ubuntu)
-        {
-          GtkWindow       *window   = NULL;
-          AdwDialog       *alert    = NULL;
-          g_autofree char *response = NULL;
-
-          dex_await (dex_ref (DEX_FUTURE (self->first_window_opened)), NULL);
-
-          window = gtk_application_get_active_window (GTK_APPLICATION (self));
-          if (window == NULL)
-            window = new_window (self);
-
-          alert = adw_alert_dialog_new (NULL, NULL);
-          adw_alert_dialog_format_heading (ADW_ALERT_DIALOG (alert), _ ("Ubuntu Troubles!"));
-          adw_alert_dialog_format_body_markup (
-              ADW_ALERT_DIALOG (alert),
-              _ ("Ubuntu 25.10 and newer have messed up default security rules, "
-                 "making it <b>impossible to install apps</b> from the Flatpak version "
-                 "of Bazaar, please just use the normal package for now by using\n\n"
-                 "<tt>sudo apt install bazaar</tt>\n\n"
-                 "You can then remove this Flatpak version with\n\n"
-                 "<tt>flatpak uninstall io.github.kolunmi.Bazaar</tt>"));
-          adw_alert_dialog_add_response (ADW_ALERT_DIALOG (alert), "ok", _ ("Continue Anyway"));
-          adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (alert), "ok");
-          adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (alert), "ok");
-
-          adw_dialog_present (alert, GTK_WIDGET (window));
-          response = dex_await_string (bz_make_alert_dialog_future (ADW_ALERT_DIALOG (alert)), NULL);
-
-          g_settings_set_boolean (self->settings, "check-for-ubuntu", FALSE);
-        }
-      else
-        g_settings_set_boolean (self->settings, "check-for-ubuntu", FALSE);
-    }
-#endif
 
   bz_state_info_set_online (self->state, TRUE);
   bz_state_info_set_busy (self->state, TRUE);
   bz_state_info_set_background_task_label (self->state, _ ("Performing setup…"));
 
-  root_cache_dir      = bz_dup_root_cache_dir ();
-  root_cache_dir_file = g_file_new_for_path (root_cache_dir);
-  cache_version_path  = g_build_filename (root_cache_dir, "cache-version", NULL);
-  cache_version_file  = g_file_new_for_path (cache_version_path);
-
-  if (dex_await (dex_file_query_exists (root_cache_dir_file), NULL))
-    {
-      gboolean wipe_cache       = TRUE;
-      gboolean package_upgraded = TRUE;
-
-      if (dex_await (dex_file_query_exists (cache_version_file), NULL))
-        {
-          g_autoptr (GBytes) bytes = NULL;
-
-          bytes = dex_await_boxed (dex_file_load_contents_bytes (cache_version_file), NULL);
-          if (bytes != NULL)
-            {
-              g_autoptr (GVariant) variant = NULL;
-
-              variant = g_variant_new_from_bytes (G_VARIANT_TYPE ("(ss)"), bytes, FALSE);
-              if (variant != NULL)
-                {
-                  const char *stored_package_version = NULL;
-                  const char *stored_cache_version   = NULL;
-
-                  g_variant_get (variant, "(&s&s)", &stored_package_version, &stored_cache_version);
-
-                  wipe_cache       = g_strcmp0 (stored_cache_version, CACHE_VERSION) != 0;
-                  package_upgraded = g_strcmp0 (stored_package_version, PACKAGE_VERSION) != 0;
-                }
-            }
-        }
-
-      if (package_upgraded)
-        bz_state_info_set_donation_prompt_dismissed (self->state, FALSE);
-
-      if (wipe_cache)
-        {
-          g_settings_set_int64 (self->settings, "last-refresh-time", 0);
-
-          g_info ("Version incompatibility detected: clearing cache");
-          dex_await (bz_reap_file_dex (root_cache_dir_file), NULL);
-        }
-    }
-  else
+  cache_state = dex_await_int (dex_ref (cache_check), NULL);
+  if (cache_state & CACHE_STATE_WIPED)
+    g_settings_set_int64 (self->settings, "last-refresh-time", 0);
+  if (cache_state & CACHE_STATE_NEW)
     bz_state_info_set_donation_prompt_dismissed (self->state, TRUE);
-
-  {
-    g_autoptr (GError) mkdir_error = NULL;
-
-    dex_await (dex_file_make_directory_with_parents (root_cache_dir_file), &mkdir_error);
-    if (mkdir_error == NULL || mkdir_error->code == G_IO_ERROR_EXISTS)
-      {
-        g_autoptr (GVariant) variant = NULL;
-        g_autoptr (GBytes) bytes     = NULL;
-
-        variant = g_variant_new ("(ss)", PACKAGE_VERSION, CACHE_VERSION);
-        bytes   = g_variant_get_data_as_bytes (variant);
-        dex_await (dex_file_replace_contents_bytes (
-                       cache_version_file, bytes, NULL, FALSE,
-                       G_FILE_CREATE_REPLACE_DESTINATION),
-                   NULL);
-      }
-    else
-      g_warning ("Unable to ensure cache directory: %s", mkdir_error->message);
-  }
+  else if (cache_state & CACHE_STATE_PACKAGE_UPGRADED)
+    bz_state_info_set_donation_prompt_dismissed (self->state, FALSE);
+  if (cache_state & (CACHE_STATE_NEW | CACHE_STATE_WIPED))
+    present_deferred_windows (self);
 
   g_clear_object (&self->flatpak);
-  self->flatpak = dex_await_object (bz_flatpak_instance_new (), &local_error);
+  self->flatpak = dex_await_object (dex_ref (flatpak), &local_error);
   if (self->flatpak == NULL)
     return dex_future_new_for_error (g_steal_pointer (&local_error));
   bz_transaction_manager_set_backend (self->transactions, BZ_BACKEND (self->flatpak));
@@ -1139,6 +1182,7 @@ init_fiber (BzWeakRef *wr)
       AdwDialog       *alert    = NULL;
 
       dex_await (dex_ref (DEX_FUTURE (self->first_window_opened)), NULL);
+      present_deferred_windows (self);
 
       window = gtk_application_get_active_window (GTK_APPLICATION (self));
       if (window == NULL)
@@ -1146,17 +1190,6 @@ init_fiber (BzWeakRef *wr)
 
       alert = adw_alert_dialog_new (NULL, NULL);
 
-#ifdef SANDBOXED_LIBFLATPAK
-      adw_alert_dialog_format_heading (
-          ADW_ALERT_DIALOG (alert),
-          _ ("Set Up System Flathub?"));
-      adw_alert_dialog_format_body (
-          ADW_ALERT_DIALOG (alert),
-          _ ("The system Flathub remote is not set up. Bazaar requires "
-             "Flathub to be configured on the system Flatpak installation "
-             "to browse and install applications.\n\n"
-             "You can still use Bazaar to browse and remove already installed apps."));
-#else
       adw_alert_dialog_format_heading (
           ADW_ALERT_DIALOG (alert),
           _ ("Set Up Flathub?"));
@@ -1165,7 +1198,6 @@ init_fiber (BzWeakRef *wr)
           _ ("Flathub is not set up on this system. "
              "You will not be able to browse and install applications in Bazaar if its unavailable.\n\n"
              "You can still use Bazaar to browse and remove already installed apps."));
-#endif
       adw_alert_dialog_add_responses (
           ADW_ALERT_DIALOG (alert),
           "later", _ ("Later"),
@@ -1199,10 +1231,7 @@ init_fiber (BzWeakRef *wr)
     }
   bz_state_info_set_has_flathub (self->state, has_flathub);
 
-  self->installed_set = dex_await_boxed (
-      bz_backend_retrieve_install_ids (
-          BZ_BACKEND (self->flatpak), NULL),
-      &local_error);
+  self->installed_set = dex_await_boxed (dex_ref (installed_set), &local_error);
   if (self->installed_set == NULL)
     {
       g_warning ("Unable to enumerate installed entries from flatpak backend; "
@@ -1213,6 +1242,7 @@ init_fiber (BzWeakRef *wr)
       self->installed_set = g_hash_table_new_full (
           g_str_hash, g_str_equal, g_free, g_free);
     }
+  bz_state_info_set_installed_set (self->state, self->installed_set);
 
   repos = dex_await_object (
       bz_backend_list_repositories (BZ_BACKEND (self->flatpak), NULL),
@@ -1228,13 +1258,18 @@ init_fiber (BzWeakRef *wr)
 
   /* Revive old cache from previous Bazaar process */
   cache_has_flathub = dex_await_boolean (
-      dex_scheduler_spawn (
+      dex_scheduler_spawnv (
           dex_scheduler_get_default (),
           bz_get_dex_stack_size (),
-          (DexFiberFunc) enumerate_disk_groups_fiber,
-          bz_weak_ref_ref (wr),
-          (GDestroyNotify) bz_weak_ref_unref),
+          G_CALLBACK (enumerate_disk_groups_fiber),
+          2,
+          BZ_TYPE_WEAK_REF, wr,
+          DEX_TYPE_FUTURE, groups),
       NULL);
+
+  fiber_load_synced_remotes (self);
+  if (repos != NULL)
+    self->has_unsynced_remotes = fiber_reconcile_remotes (self, repos, FALSE);
 
   self->had_cache_on_init = g_list_model_get_n_items (G_LIST_MODEL (self->groups)) > 0;
 
@@ -1304,45 +1339,110 @@ init_fiber (BzWeakRef *wr)
 }
 
 static DexFuture *
-enumerate_disk_groups_fiber (BzWeakRef *wr)
+cache_check_fiber (void)
 {
-  g_autoptr (BzApplication) self      = NULL;
+  g_autofree char *root_cache_dir       = NULL;
+  g_autoptr (GFile) root_cache_dir_file = NULL;
+  g_autofree char *cache_version_path   = NULL;
+  g_autoptr (GFile) cache_version_file  = NULL;
+  CacheState state                      = 0;
+
+  root_cache_dir      = bz_dup_root_cache_dir ();
+  root_cache_dir_file = g_file_new_for_path (root_cache_dir);
+  cache_version_path  = g_build_filename (root_cache_dir, "cache-version", NULL);
+  cache_version_file  = g_file_new_for_path (cache_version_path);
+
+  if (dex_await (dex_file_query_exists (root_cache_dir_file), NULL))
+    {
+      gboolean wipe_cache       = TRUE;
+      gboolean package_upgraded = TRUE;
+
+      if (dex_await (dex_file_query_exists (cache_version_file), NULL))
+        {
+          g_autoptr (GBytes) bytes = NULL;
+
+          bytes = dex_await_boxed (dex_file_load_contents_bytes (cache_version_file), NULL);
+          if (bytes != NULL)
+            {
+              g_autoptr (GVariant) variant = NULL;
+
+              variant = g_variant_new_from_bytes (G_VARIANT_TYPE ("(ss)"), bytes, FALSE);
+              if (variant != NULL)
+                {
+                  const char *stored_package_version = NULL;
+                  const char *stored_cache_version   = NULL;
+
+                  g_variant_get (variant, "(&s&s)", &stored_package_version, &stored_cache_version);
+
+                  wipe_cache       = g_strcmp0 (stored_cache_version, CACHE_VERSION) != 0;
+                  package_upgraded = g_strcmp0 (stored_package_version, PACKAGE_VERSION) != 0;
+                }
+            }
+        }
+
+      if (package_upgraded)
+        state |= CACHE_STATE_PACKAGE_UPGRADED;
+
+      if (wipe_cache)
+        {
+          state |= CACHE_STATE_WIPED;
+
+          g_info ("Version incompatibility detected: clearing cache");
+          dex_await (bz_reap_file_dex (root_cache_dir_file), NULL);
+        }
+    }
+  else
+    state |= CACHE_STATE_NEW;
+
+  {
+    g_autoptr (GError) mkdir_error = NULL;
+
+    dex_await (dex_file_make_directory_with_parents (root_cache_dir_file), &mkdir_error);
+    if (mkdir_error == NULL || mkdir_error->code == G_IO_ERROR_EXISTS)
+      {
+        g_autoptr (GVariant) variant = NULL;
+        g_autoptr (GBytes) bytes     = NULL;
+
+        variant = g_variant_new ("(ss)", PACKAGE_VERSION, CACHE_VERSION);
+        bytes   = g_variant_get_data_as_bytes (variant);
+        dex_await (dex_file_replace_contents_bytes (
+                       cache_version_file, bytes, NULL, FALSE,
+                       G_FILE_CREATE_REPLACE_DESTINATION),
+                   NULL);
+      }
+    else
+      g_warning ("Unable to ensure cache directory: %s", mkdir_error->message);
+  }
+
+  return dex_future_new_for_int (state);
+}
+
+static DexFuture *
+load_groups_cache_fiber (DexFuture               *cache_check,
+                         BzApplicationMapFactory *factory)
+{
   g_autoptr (GError) local_error      = NULL;
   g_autofree char *groups_cache       = NULL;
   g_autoptr (GFile) groups_cache_file = NULL;
   g_autoptr (GBytes) bytes            = NULL;
   g_autoptr (GVariant) variant        = NULL;
   g_autoptr (GVariantIter) iter       = NULL;
-  gboolean has_flathub_group          = FALSE;
+  g_autoptr (GPtrArray) groups        = NULL;
 
-  bz_weak_get_or_return_reject (self, &wr->ref);
+  dex_await (dex_ref (cache_check), NULL);
 
   groups_cache_file = fiber_dup_cache_file ("groups-cache", &groups_cache, &local_error);
   if (groups_cache_file == NULL)
-    {
-      g_warning ("Unable to ensure groups cache directory: %s", local_error->message);
-      return dex_future_new_for_boolean (FALSE);
-    }
-
-  if (!dex_await (dex_file_query_exists (groups_cache_file), NULL))
-    return dex_future_new_for_boolean (FALSE);
+    return dex_future_new_for_error (g_steal_pointer (&local_error));
 
   bytes = dex_await_boxed (
       dex_file_load_contents_bytes (groups_cache_file),
       &local_error);
   if (bytes == NULL)
-    {
-      g_warning ("Failed to load groups cache from %s: %s",
-                 groups_cache, local_error->message);
-      return dex_future_new_for_boolean (FALSE);
-    }
+    return dex_future_new_for_error (g_steal_pointer (&local_error));
 
   variant = g_variant_new_from_bytes (G_VARIANT_TYPE ("aa{sv}"), bytes, FALSE);
-  if (variant == NULL)
-    {
-      g_warning ("Failed to parse groups cache from %s", groups_cache);
-      return dex_future_new_for_boolean (FALSE);
-    }
+  groups  = g_ptr_array_new_with_free_func (g_object_unref);
 
   iter = g_variant_iter_new (variant);
   for (;;)
@@ -1354,36 +1454,76 @@ enumerate_disk_groups_fiber (BzWeakRef *wr)
       if (group_variant == NULL)
         break;
 
-      group = bz_entry_group_new (self->entry_factory);
+      group = bz_entry_group_new (factory);
       if (bz_entry_group_deserialize (group, group_variant))
-        {
-          const char *id           = NULL;
-          gboolean    is_installed = FALSE;
+        g_ptr_array_add (groups, g_steal_pointer (&group));
+    }
 
-          is_installed = bz_entry_group_reconcile_with_installed_set (group, self->installed_set);
+  return dex_future_new_take_boxed (G_TYPE_PTR_ARRAY, g_steal_pointer (&groups));
+}
 
-          if (!has_flathub_group &&
-              bz_entry_group_get_is_flathub (group))
-            has_flathub_group = TRUE;
+static DexFuture *
+retrieve_install_ids_fiber (DexFuture *flatpak)
+{
+  g_autoptr (GError) local_error = NULL;
+  g_autoptr (BzBackend) backend  = NULL;
 
-          g_list_store_append (self->groups, group);
+  backend = dex_await_object (dex_ref (flatpak), &local_error);
+  if (backend == NULL)
+    return dex_future_new_for_error (g_steal_pointer (&local_error));
 
-          id = bz_entry_group_get_id (group);
-          if (id != NULL)
-            g_hash_table_replace (
-                self->ids_to_groups,
-                g_strdup (id),
-                g_object_ref (group));
+  return bz_backend_retrieve_install_ids (backend, NULL);
+}
 
-          if (is_installed)
-            g_list_store_insert_sorted (
-                self->installed_apps, group,
-                (GCompareDataFunc) cmp_group, NULL);
-        }
+static DexFuture *
+enumerate_disk_groups_fiber (BzWeakRef *wr,
+                             DexFuture *groups)
+{
+  g_autoptr (BzApplication) self = NULL;
+  g_autoptr (GError) local_error = NULL;
+  g_autoptr (GPtrArray) loaded   = NULL;
+  gboolean has_flathub_group     = FALSE;
+
+  bz_weak_get_or_return_reject (self, &wr->ref);
+
+  loaded = dex_await_boxed (dex_ref (groups), &local_error);
+  if (loaded == NULL)
+    {
+      if (!g_error_matches (local_error, G_IO_ERROR, G_IO_ERROR_NOT_FOUND))
+        g_warning ("Failed to load groups cache: %s", local_error->message);
+      return dex_future_new_for_boolean (FALSE);
+    }
+
+  for (guint i = 0; i < loaded->len; i++)
+    {
+      BzEntryGroup *group        = g_ptr_array_index (loaded, i);
+      const char   *id           = NULL;
+      gboolean      is_installed = FALSE;
+
+      is_installed = bz_entry_group_reconcile_with_installed_set (group, self->installed_set);
+
+      if (!has_flathub_group &&
+          bz_entry_group_get_is_flathub (group))
+        has_flathub_group = TRUE;
+
+      g_list_store_append (self->groups, group);
+
+      id = bz_entry_group_get_id (group);
+      if (id != NULL)
+        g_hash_table_replace (
+            self->ids_to_groups,
+            g_strdup (id),
+            g_object_ref (group));
+
+      if (is_installed)
+        g_list_store_insert_sorted (
+            self->installed_apps, group,
+            (GCompareDataFunc) cmp_group, NULL);
     }
 
   gtk_filter_changed (GTK_FILTER (self->group_filter), GTK_FILTER_CHANGE_LESS_STRICT);
   gtk_filter_changed (GTK_FILTER (self->appid_filter), GTK_FILTER_CHANGE_LESS_STRICT);
+  write_search_index (self);
 
   dex_future_disown (dex_scheduler_spawn (
       dex_scheduler_get_default (),
@@ -1583,9 +1723,6 @@ cache_groups_fiber (BzWeakRef *wr)
   g_autoptr (GVariant) variant        = NULL;
   g_autoptr (GBytes) bytes            = NULL;
   guint n_groups                      = 0;
-  g_autoptr (GError) index_error      = NULL;
-  g_autofree char *module_dir         = NULL;
-  g_autofree char *index_path         = NULL;
 
   bz_weak_get_or_return_reject (self, &wr->ref);
 
@@ -1623,13 +1760,28 @@ cache_groups_fiber (BzWeakRef *wr)
   if (!result)
     g_warning ("Failed to cache groups to %s: %s", groups_cache, local_error->message);
 
+  write_search_index (self);
+
+  return dex_future_new_true ();
+}
+
+static void
+write_search_index (BzApplication *self)
+{
+  g_autofree char *module_dir = NULL;
+  g_autofree char *index_path = NULL;
+
+  if (g_list_model_get_n_items (G_LIST_MODEL (self->groups)) == 0)
+    return;
+
   module_dir = bz_dup_module_dir ();
   index_path = g_build_filename (module_dir, "search-index", NULL);
 
-  if (!bz_write_search_index (G_LIST_MODEL (self->groups), index_path, &index_error))
-    g_warning ("Failed to write search index to %s: %s", index_path, index_error->message);
-
-  return dex_future_new_true ();
+  dex_clear (&self->search_index_write);
+  self->search_index_write = bz_write_search_index (
+      G_LIST_MODEL (self->group_filter_model),
+      index_path,
+      DEX_FUTURE (self->first_window_opened));
 }
 
 static DexFuture *
@@ -1676,17 +1828,6 @@ respond_to_flatpak_fiber (BzWeakRef             *wr,
       kind  = bz_backend_notification_get_kind (notif);
       switch (kind)
         {
-        case BZ_BACKEND_NOTIFICATION_KIND_PRESENT_ID:
-          {
-            const char *id = NULL;
-
-            id = bz_backend_notification_get_generic_id (notif);
-            if (id == NULL)
-              break;
-
-            open_generic_id (self, id);
-          }
-          break;
         case BZ_BACKEND_NOTIFICATION_KIND_ERROR:
           {
             const char *error  = NULL;
@@ -1876,7 +2017,6 @@ respond_to_flatpak_fiber (BzWeakRef             *wr,
               case BZ_BACKEND_NOTIFICATION_KIND_ERROR:
               case BZ_BACKEND_NOTIFICATION_KIND_EXTERNAL_CHANGE:
               case BZ_BACKEND_NOTIFICATION_KIND_INVALIDATE_REMOTES:
-              case BZ_BACKEND_NOTIFICATION_KIND_PRESENT_ID:
               case BZ_BACKEND_NOTIFICATION_KIND_REMOTE_SYNC_FINISH:
               case BZ_BACKEND_NOTIFICATION_KIND_REMOTE_SYNC_START:
               case BZ_BACKEND_NOTIFICATION_KIND_REPLACE_ENTRY:
@@ -2030,6 +2170,11 @@ respond_to_flatpak_fiber (BzWeakRef             *wr,
               }
             g_clear_pointer (&self->installed_set, g_hash_table_unref);
             self->installed_set = g_steal_pointer (&installed_set);
+            bz_state_info_set_installed_set (self->state, self->installed_set);
+
+            if (repos != NULL &&
+                fiber_reconcile_remotes (self, repos, kind == BZ_BACKEND_NOTIFICATION_KIND_INVALIDATE_REMOTES))
+              request_sync (self);
 
             fiber_check_for_updates (self);
             finish_with_background_task_label (self);
@@ -2066,8 +2211,12 @@ respond_to_flatpak_fiber (BzWeakRef             *wr,
   if (update_labels)
     {
       if (self->n_entries_incoming > 0)
-        bz_state_info_set_background_task_label_take_printf (
-            self->state, _ ("Loading %d apps…"), self->n_entries_incoming);
+        {
+          g_autofree char *label = NULL;
+
+          label = g_strdup_printf (_ ("Loading %d apps…"), self->n_entries_incoming);
+          bz_state_info_set_background_task_label (self->state, label);
+        }
       else
         {
           fiber_check_for_updates (self);
@@ -2090,11 +2239,14 @@ open_appstream_fiber (BzWeakRef  *wr,
                       const char *id)
 {
   g_autoptr (BzApplication) self = NULL;
+  gboolean had_to_wait           = FALSE;
 
   bz_weak_get_or_return_reject (self, &wr->ref);
+
+  had_to_wait = !dex_future_is_resolved (DEX_FUTURE (self->ready_to_open_files));
   dex_await (dex_ref (self->ready_to_open_files), NULL);
 
-  open_generic_id (self, id);
+  open_generic_id (self, id, !had_to_wait);
   return dex_future_new_true ();
 }
 
@@ -2106,8 +2258,11 @@ open_flatpakref_fiber (BzWeakRef *wr,
   g_autoptr (GError) local_error = NULL;
   g_autoptr (DexFuture) future   = NULL;
   const GValue *value            = NULL;
+  gboolean      had_to_wait      = FALSE;
 
   bz_weak_get_or_return_reject (self, &wr->ref);
+
+  had_to_wait = !dex_future_is_resolved (DEX_FUTURE (self->ready_to_open_files));
   dex_await (dex_ref (self->ready_to_open_files), NULL);
 
   future = bz_backend_load_local_package (BZ_BACKEND (self->flatpak), file, NULL);
@@ -2137,9 +2292,6 @@ open_flatpakref_fiber (BzWeakRef *wr,
 
       window = get_or_create_window (self);
 
-      if (adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (window)) != NULL)
-        window = new_window (self);
-
       bundle_result = BZ_FLATPAK_BUNDLE_RESULT (g_value_get_object (value));
       entry         = BZ_ENTRY (bz_flatpak_bundle_result_get_entry (bundle_result));
       repo          = bz_flatpak_bundle_result_get_runtime_repo (bundle_result);
@@ -2163,6 +2315,14 @@ open_flatpakref_fiber (BzWeakRef *wr,
           NULL);
       adw_dialog_present (ADW_DIALOG (dialog), GTK_WIDGET (window));
     }
+  else if (G_VALUE_HOLDS_STRING (value))
+    {
+      const char *id = NULL;
+
+      id = g_value_get_string (value);
+      if (id != NULL)
+        open_generic_id (self, id, !had_to_wait);
+    }
 
   return dex_future_new_true ();
 }
@@ -2183,8 +2343,6 @@ open_metainfo_fiber (BzWeakRef *wr,
   dex_await (dex_ref (self->ready_to_open_files), NULL);
 
   window = get_or_create_window (self);
-  if (adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (window)) != NULL)
-    window = new_window (self);
 
   pick_future = bz_metainfo_preview_open_file (file, window);
   dex_await (dex_ref (pick_future), NULL);
@@ -2221,6 +2379,26 @@ open_metainfo_fiber (BzWeakRef *wr,
 }
 
 static DexFuture *
+show_update_history_fiber (BzWeakRef *wr,
+                           GVariant  *history)
+{
+  g_autoptr (BzApplication) self = NULL;
+  GtkWindow *window              = NULL;
+
+  bz_weak_get_or_return_reject (self, &wr->ref);
+  dex_await (dex_ref (self->ready_to_open_files), NULL);
+
+  window = get_or_create_window (self);
+  // TODO: implement this in the get or create window func
+  if (adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (window)) != NULL)
+    window = new_window (self);
+
+  bz_window_show_update_history (BZ_WINDOW (window), history);
+
+  return dex_future_new_true ();
+}
+
+static DexFuture *
 init_fiber_finally (DexFuture *future,
                     BzWeakRef *wr)
 {
@@ -2232,6 +2410,8 @@ init_fiber_finally (DexFuture *future,
   gint64        seconds_since_refresh = 0;
 
   bz_weak_get_or_return_reject (self, &wr->ref);
+
+  present_deferred_windows (self);
 
   value = dex_future_get_value (future, &local_error);
   if (value != NULL)
@@ -2248,8 +2428,9 @@ init_fiber_finally (DexFuture *future,
       now                   = g_get_real_time () / G_USEC_PER_SEC;
       seconds_since_refresh = now - last_refresh;
 
-      if ((!bz_state_info_get_metered_connection (self->state) || !self->had_cache_on_init) &&
-          seconds_since_refresh >= MIN_STARTUP_REFRESH_INTERVAL_SECONDS)
+      if (self->has_unsynced_remotes ||
+          ((!bz_state_info_get_metered_connection (self->state) || !self->had_cache_on_init) &&
+           seconds_since_refresh >= MIN_STARTUP_REFRESH_INTERVAL_SECONDS))
         {
           g_autoptr (DexFuture) sync_future = NULL;
 
@@ -2267,6 +2448,12 @@ init_fiber_finally (DexFuture *future,
           bz_state_info_set_busy (self->state, FALSE);
           bz_state_info_set_syncing (self->state, FALSE);
           dex_promise_resolve_boolean (self->ready_to_open_files, TRUE);
+
+          if (self->holding_for_no_window_refresh)
+            {
+              self->holding_for_no_window_refresh = FALSE;
+              g_application_release (G_APPLICATION (self));
+            }
 
           // Only check for updates if we skipped a full sync.
           dex_future_disown (dex_scheduler_spawn (
@@ -2294,6 +2481,9 @@ init_fiber_finally (DexFuture *future,
 
       bz_state_info_set_online (self->state, FALSE);
       bz_state_info_set_busy (self->state, FALSE);
+
+      g_warning ("Could not initialize: %s", local_error->message);
+
       window = gtk_application_get_active_window (GTK_APPLICATION (self));
       if (window != NULL)
         {
@@ -2303,6 +2493,12 @@ init_fiber_finally (DexFuture *future,
               "Could not initialize: %s",
               local_error->message);
           bz_show_error_for_widget (GTK_WIDGET (window), _ ("An initialization error occurred"), error_string);
+        }
+
+      if (self->holding_for_no_window_refresh)
+        {
+          self->holding_for_no_window_refresh = FALSE;
+          g_application_release (G_APPLICATION (self));
         }
     }
 
@@ -2442,13 +2638,52 @@ sync_finally (DexFuture *future,
   finish_with_background_task_label (self);
 
   if (dex_future_is_resolved (future))
-    g_settings_set_int64 (
-        self->settings, "last-refresh-time",
-        g_get_real_time () / G_USEC_PER_SEC);
+    {
+      g_settings_set_int64 (
+          self->settings, "last-refresh-time",
+          g_get_real_time () / G_USEC_PER_SEC);
+
+      if (self->syncing_remotes != NULL &&
+          self->synced_remotes != NULL)
+        {
+          g_auto (GStrv) current = NULL;
+
+          current = dup_remote_keys (bz_state_info_get_repositories (self->state));
+          for (guint i = 0; self->syncing_remotes[i] != NULL; i++)
+            {
+              if (g_strv_contains ((const char *const *) current, self->syncing_remotes[i]))
+                g_hash_table_add (self->synced_remotes, g_strdup (self->syncing_remotes[i]));
+            }
+          save_synced_remotes (self);
+        }
+    }
 
   dex_promise_resolve_boolean (self->ready_to_open_files, TRUE);
 
+  if (self->holding_for_no_window_refresh)
+    {
+      self->holding_for_no_window_refresh = FALSE;
+      g_application_release (G_APPLICATION (self));
+    }
+
+  if (self->sync_again)
+    {
+      self->sync_again = FALSE;
+      g_idle_add_once ((GSourceOnceFunc) sync_again_idle, bz_weak_ref_new (self));
+    }
+
   return dex_future_new_true ();
+}
+
+static void
+sync_again_idle (BzWeakRef *wr)
+{
+  g_autoptr (BzWeakRef) owned    = wr;
+  g_autoptr (BzApplication) self = NULL;
+
+  bz_weak_get_or_return (self, &wr->ref);
+
+  request_sync (self);
 }
 
 static DexFuture *
@@ -2693,9 +2928,9 @@ fiber_replace_entry (BzApplication *self,
 static void
 fiber_check_for_updates (BzApplication *self)
 {
-  g_autoptr (GError) local_error   = NULL;
-  g_autoptr (GPtrArray) update_ids = NULL;
-  GtkWindow *window                = NULL;
+  g_autoptr (GError) local_error    = NULL;
+  g_autoptr (GHashTable) update_ids = NULL;
+  GtkWindow *window                 = NULL;
 
   g_debug ("Checking for updates...");
   bz_state_info_set_background_task_label (self->state, _ ("Checking for updates…"));
@@ -2706,48 +2941,107 @@ fiber_check_for_updates (BzApplication *self)
       &local_error);
   window = gtk_application_get_active_window (GTK_APPLICATION (self));
   if (update_ids != NULL &&
-      update_ids->len > 0)
+      g_hash_table_size (update_ids) > 0)
     {
-      g_autoptr (GPtrArray) futures = NULL;
-      g_autoptr (GListStore) store  = NULL;
+      g_autoptr (GListModel) update_trackers  = NULL;
+      guint n_update_trackers                 = 0;
+      g_autoptr (GHashTable) already_updating = NULL;
+      g_autoptr (GPtrArray) unique_ids        = NULL;
+      g_autoptr (GPtrArray) futures           = NULL;
+      g_autoptr (GListStore) store            = NULL;
+      GHashTableIter iter;
+      gpointer       key   = NULL;
+      gpointer       value = NULL;
 
-      futures = g_ptr_array_new_with_free_func (dex_unref);
-      for (guint i = 0; i < update_ids->len; i++)
+      g_object_get (
+          self->transactions,
+          "update-trackers", &update_trackers,
+          NULL);
+      n_update_trackers = g_list_model_get_n_items (update_trackers);
+
+      already_updating = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
+      for (guint i = 0; i < n_update_trackers; i++)
         {
-          const char *unique_id = NULL;
+          g_autoptr (BzTransactionEntryTracker) tracker = NULL;
+          gboolean    active                            = FALSE;
+          gboolean    pending                           = FALSE;
+          BzEntry    *entry                             = NULL;
+          const char *unique_id                         = NULL;
 
-          unique_id = g_ptr_array_index (update_ids, i);
+          tracker = g_list_model_get_item (update_trackers, i);
+
+          active  = bz_transaction_entry_tracker_get_active (tracker);
+          pending = bz_transaction_entry_tracker_get_pending (tracker);
+          if (!active && !pending)
+            continue;
+
+          entry     = bz_transaction_entry_tracker_get_entry (tracker);
+          unique_id = bz_entry_get_unique_id (entry);
+
+          g_hash_table_replace (already_updating, g_strdup (unique_id), NULL);
+        }
+
+      unique_ids = g_ptr_array_new ();
+      futures    = g_ptr_array_new_with_free_func (dex_unref);
+
+      g_hash_table_iter_init (&iter, update_ids);
+      while (g_hash_table_iter_next (&iter, &key, &value))
+        {
+          const char *unique_id = key;
+
+          if (g_hash_table_contains (already_updating, unique_id))
+            {
+              g_warning ("%s is already in an active update transaction, skipping", unique_id);
+              continue;
+            }
+
+          g_ptr_array_add (unique_ids, (gpointer) unique_id);
           g_ptr_array_add (futures, bz_entry_cache_manager_get (self->cache, unique_id));
         }
 
-      dex_await (
-          dex_future_allv ((DexFuture *const *) futures->pdata, futures->len),
-          NULL);
-
-      store = g_list_store_new (BZ_TYPE_ENTRY);
-      for (guint i = 0; i < futures->len; i++)
+      if (futures->len > 0)
         {
-          DexFuture    *future = NULL;
-          const GValue *value  = NULL;
+          dex_await (
+              dex_future_allv ((DexFuture *const *) futures->pdata, futures->len),
+              NULL);
 
-          future = g_ptr_array_index (futures, i);
-          value  = dex_future_get_value (future, &local_error);
-
-          if (value != NULL)
-            g_list_store_append (store, g_value_get_object (value));
-          else
+          store = g_list_store_new (BZ_TYPE_UPDATE_PERMISSION_INFO);
+          for (guint i = 0; i < futures->len; i++)
             {
-              const char *unique_id = NULL;
+              DexFuture    *future    = NULL;
+              const GValue *value_out = NULL;
+              const char   *unique_id = NULL;
 
-              unique_id = g_ptr_array_index (update_ids, i);
-              g_warning ("%s could not be resolved for the update list and thus will not be included: %s",
-                         unique_id, local_error->message);
-              g_clear_pointer (&local_error, g_error_free);
+              future    = g_ptr_array_index (futures, i);
+              unique_id = g_ptr_array_index (unique_ids, i);
+              value_out = dex_future_get_value (future, &local_error);
+
+              if (value_out != NULL)
+                {
+                  g_autoptr (BzUpdatePermissionInfo) info = NULL;
+                  BzAppPermissions *delta                 = NULL;
+
+                  delta = g_hash_table_lookup (update_ids, unique_id);
+
+                  info = g_object_new (
+                      BZ_TYPE_UPDATE_PERMISSION_INFO,
+                      "entry", g_value_get_object (value_out),
+                      "additional-permissions", delta,
+                      NULL);
+
+                  g_list_store_append (store, info);
+                }
+              else
+                {
+                  g_warning ("%s could not be resolved for the update list and thus will not be included: %s",
+                             unique_id, local_error->message);
+                  g_clear_pointer (&local_error, g_error_free);
+                }
             }
-        }
 
-      if (g_list_model_get_n_items (G_LIST_MODEL (store)) > 0)
-        bz_state_info_set_available_updates (self->state, G_LIST_MODEL (store));
+          if (g_list_model_get_n_items (G_LIST_MODEL (store)) > 0)
+            bz_state_info_set_available_updates (self->state, G_LIST_MODEL (store));
+        }
     }
   else if (local_error != NULL)
     {
@@ -2882,6 +3176,7 @@ disable_blocklists_changed (BzApplication *self,
 {
   gtk_filter_changed (GTK_FILTER (self->group_filter), GTK_FILTER_CHANGE_DIFFERENT);
   gtk_filter_changed (GTK_FILTER (self->appid_filter), GTK_FILTER_CHANGE_DIFFERENT);
+  write_search_index (self);
 }
 
 static void
@@ -2909,6 +3204,7 @@ show_hide_app_setting_changed (BzApplication *self,
 
   gtk_filter_changed (GTK_FILTER (self->group_filter), GTK_FILTER_CHANGE_DIFFERENT);
   gtk_filter_changed (GTK_FILTER (self->appid_filter), GTK_FILTER_CHANGE_DIFFERENT);
+  write_search_index (self);
 
   g_object_thaw_notify (G_OBJECT (self->state));
 }
@@ -3215,6 +3511,7 @@ blocklists_changed (BzApplication *self,
 
   gtk_filter_changed (GTK_FILTER (self->group_filter), GTK_FILTER_CHANGE_DIFFERENT);
   gtk_filter_changed (GTK_FILTER (self->appid_filter), GTK_FILTER_CHANGE_DIFFERENT);
+  write_search_index (self);
 }
 
 static void
@@ -3242,6 +3539,7 @@ txt_blocklists_changed (BzApplication *self,
 
   gtk_filter_changed (GTK_FILTER (self->group_filter), GTK_FILTER_CHANGE_DIFFERENT);
   gtk_filter_changed (GTK_FILTER (self->appid_filter), GTK_FILTER_CHANGE_DIFFERENT);
+  write_search_index (self);
 }
 
 static void
@@ -3263,6 +3561,7 @@ init_service_struct (BzApplication *self,
   GNetworkMonitor *network = NULL;
 
   g_type_ensure (BZ_TYPE_INTERNAL_CONFIG);
+  g_type_ensure (BZ_TYPE_SEARCH_BIAS);
   internal_config_bytes = g_resources_lookup_data (
       "/io/github/kolunmi/Bazaar/internal-config.yaml",
       G_RESOURCE_LOOKUP_FLAGS_NONE,
@@ -3280,6 +3579,9 @@ init_service_struct (BzApplication *self,
   self->internal_config = g_value_dup_object (g_hash_table_lookup (internal_config_parse_results, "/"));
 
   g_type_ensure (BZ_TYPE_MAIN_CONFIG);
+  g_type_ensure (BZ_TYPE_HOOK);
+  g_type_ensure (BZ_TYPE_HOOK_DIALOG);
+  g_type_ensure (BZ_TYPE_HOOK_DIALOG_OPTION);
 #ifdef HARDCODED_MAIN_CONFIG
   config_file  = g_file_new_for_path (HARDCODED_MAIN_CONFIG);
   config_bytes = g_file_load_bytes (config_file, NULL, NULL, &local_error);
@@ -3661,7 +3963,11 @@ get_or_create_window (BzApplication *self)
   window = gtk_application_get_active_window (GTK_APPLICATION (self));
   if (BZ_IS_WINDOW (window))
     {
-      gtk_window_present (window);
+      if (adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (window)) != NULL)
+        return new_window (self);
+
+      if (self->defer_window_present_source == 0)
+        gtk_window_present (window);
       return window;
     }
 
@@ -3670,7 +3976,11 @@ get_or_create_window (BzApplication *self)
     {
       if (BZ_IS_WINDOW (l->data))
         {
-          gtk_window_present (GTK_WINDOW (l->data));
+          if (adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (l->data)) != NULL)
+            continue;
+
+          if (self->defer_window_present_source == 0)
+            gtk_window_present (GTK_WINDOW (l->data));
           return GTK_WINDOW (l->data);
         }
     }
@@ -3709,12 +4019,26 @@ new_window (BzApplication *self)
     }
 
   gtk_window_set_default_size (GTK_WINDOW (window), width, height);
-  gtk_window_present (GTK_WINDOW (window));
+  if (self->defer_window_present_source == 0)
+    gtk_window_present (GTK_WINDOW (window));
+  else
+    gtk_widget_realize (GTK_WIDGET (window));
 
   if (dex_future_is_pending (DEX_FUTURE (self->first_window_opened)))
     dex_promise_resolve_boolean (self->first_window_opened, TRUE);
 
   return GTK_WINDOW (window);
+}
+
+static void
+present_deferred_windows (BzApplication *self)
+{
+  if (self->defer_window_present_source == 0)
+    return;
+  g_clear_handle_id (&self->defer_window_present_source, g_source_remove);
+
+  for (GList *l = gtk_application_get_windows (GTK_APPLICATION (self)); l != NULL; l = l->next)
+    gtk_window_present (GTK_WINDOW (l->data));
 }
 
 static void
@@ -3864,14 +4188,14 @@ command_line_open_location (BzApplication           *self,
 
 static void
 open_generic_id (BzApplication *self,
-                 const char    *generic_id)
+                 const char    *generic_id,
+                 gboolean       animate)
 {
   BzEntryGroup    *group        = NULL;
   GtkWindow       *window       = NULL;
   g_autofree char *corrected_id = NULL;
   const char      *original_id  = generic_id;
   const char      *matched_id   = generic_id;
-  gboolean         case_fixed   = FALSE;
 
   group = g_hash_table_lookup (self->ids_to_groups, generic_id);
 
@@ -3928,7 +4252,6 @@ open_generic_id (BzApplication *self,
                 {
                   group      = value;
                   matched_id = key;
-                  case_fixed = TRUE;
                   break;
                 }
             }
@@ -3940,19 +4263,9 @@ open_generic_id (BzApplication *self,
 
   window = get_or_create_window (self);
 
-  if (adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (window)) != NULL)
-    window = new_window (self);
-
   if (group != NULL)
     {
-      gtk_widget_activate_action (GTK_WIDGET (window), "window.show-group", "s", matched_id);
-
-      if (case_fixed)
-        bz_show_error_for_widget (
-            GTK_WIDGET (window),
-            _ ("Malformed Link"),
-            _ ("The link used to open this app has incorrect capitalization and may stop working in the future.\n\n"
-               "This is most likely caused by KRunner sending incorrect app IDs"));
+      gtk_widget_activate_action (GTK_WIDGET (window), "window.show-group", "(sb)", matched_id, animate);
     }
   else
     {
@@ -4130,6 +4443,10 @@ make_sync_future (BzApplication *self)
 
   bz_state_info_set_allow_manual_sync (self->state, FALSE);
 
+  g_clear_pointer (&self->syncing_remotes, g_strfreev);
+  if (bz_state_info_get_repositories (self->state) != NULL)
+    self->syncing_remotes = dup_remote_keys (bz_state_info_get_repositories (self->state));
+
   bz_state_info_set_syncing (self->state, TRUE);
   bz_state_info_set_recently_synced (self->state, TRUE);
   finish_with_background_task_label (self);
@@ -4177,10 +4494,14 @@ static void
 finish_with_background_task_label (BzApplication *self)
 {
   if (self->n_entries_incoming > 0)
-    bz_state_info_set_background_task_label_take_printf (
-        self->state,
-        ngettext ("Loading %d app…", "Loading %d apps…", self->n_entries_incoming),
-        self->n_entries_incoming);
+    {
+      g_autofree char *label = NULL;
+
+      label = g_strdup_printf (
+          ngettext ("Loading %d app…", "Loading %d apps…", self->n_entries_incoming),
+          self->n_entries_incoming);
+      bz_state_info_set_background_task_label (self->state, label);
+    }
   else if (bz_state_info_get_syncing (self->state))
     bz_state_info_set_background_task_label (self->state, _ ("Refreshing…"));
   else if (bz_state_info_get_busy (self->state))
@@ -4204,4 +4525,280 @@ state_info_set_icon_themes (BzStateInfo *state)
   system_theme = gtk_icon_theme_new ();
   gtk_icon_theme_add_search_path (system_theme, "/var/lib/flatpak/exports/share/icons");
   bz_state_info_set_system_icon_theme (state, system_theme);
+}
+
+static DexFuture *
+remove_repository_fiber (BzWeakRef  *wr,
+                         const char *name,
+                         gboolean    is_user)
+{
+  g_autoptr (BzApplication) self = NULL;
+  g_autoptr (GError) local_error = NULL;
+  gboolean result                = FALSE;
+
+  bz_weak_get_or_return_reject (self, &wr->ref);
+
+  bz_state_info_set_busy (self->state, TRUE);
+  bz_state_info_set_background_task_label (self->state, _ ("Removing remote…"));
+
+  result = dex_await (
+      bz_backend_remove_repository (BZ_BACKEND (self->flatpak), name, is_user, NULL),
+      &local_error);
+
+  bz_state_info_set_busy (self->state, FALSE);
+  finish_with_background_task_label (self);
+
+  if (!result)
+    {
+      GtkWindow *window = NULL;
+
+      g_warning ("Failed to remove remote %s: %s", name, local_error->message);
+
+      window = gtk_application_get_active_window (GTK_APPLICATION (self));
+      if (window != NULL)
+        bz_show_error_for_widget (GTK_WIDGET (window), _ ("Could not remove remote"), local_error->message);
+
+      return dex_future_new_for_error (g_steal_pointer (&local_error));
+    }
+  return dex_future_new_true ();
+}
+
+static void
+fiber_forget_remote (BzApplication *self,
+                     const char    *key)
+{
+  g_autoptr (GError) local_error  = NULL;
+  g_autoptr (GPtrArray) affected  = NULL;
+  g_autoptr (GStrvBuilder) pruned = NULL;
+  g_auto (GStrv) pruned_ids       = NULL;
+  g_autoptr (GPtrArray) kept      = NULL;
+  guint n_groups                  = 0;
+
+  affected = g_ptr_array_new_with_free_func (g_object_unref);
+  pruned   = g_strv_builder_new ();
+  kept     = g_ptr_array_new_with_free_func (g_free);
+
+  n_groups = g_list_model_get_n_items (G_LIST_MODEL (self->groups));
+  for (guint i = 0; i < n_groups; i++)
+    {
+      g_autoptr (BzEntryGroup) group = NULL;
+      g_autoptr (GPtrArray) others   = NULL;
+      GListModel *unique_ids         = NULL;
+      guint       n_ids              = 0;
+      gboolean    hit                = FALSE;
+
+      group      = g_list_model_get_item (G_LIST_MODEL (self->groups), i);
+      unique_ids = bz_entry_group_get_model (group);
+      n_ids      = g_list_model_get_n_items (unique_ids);
+      others     = g_ptr_array_new_with_free_func (g_free);
+
+      for (guint j = 0; j < n_ids; j++)
+        {
+          g_autoptr (GtkStringObject) string = NULL;
+          const char *unique_id              = NULL;
+
+          string    = g_list_model_get_item (unique_ids, j);
+          unique_id = gtk_string_object_get_string (string);
+
+          if (g_str_has_prefix (unique_id, key))
+            {
+              g_strv_builder_add (pruned, unique_id);
+              hit = TRUE;
+            }
+          else
+            g_ptr_array_add (others, g_strdup (unique_id));
+        }
+
+      if (hit)
+        {
+          g_ptr_array_extend_and_steal (kept, g_steal_pointer (&others));
+          g_ptr_array_add (affected, g_steal_pointer (&group));
+        }
+    }
+
+  for (guint i = 0; i < affected->len; i++)
+    {
+      BzEntryGroup *group = NULL;
+      const char   *id    = NULL;
+      guint         pos   = 0;
+
+      group = g_ptr_array_index (affected, i);
+      id    = bz_entry_group_get_id (group);
+
+      if (g_list_store_find (self->groups, group, &pos))
+        g_list_store_remove (self->groups, pos);
+      if (g_list_store_find (self->installed_apps, group, &pos))
+        g_list_store_remove (self->installed_apps, pos);
+      if (id != NULL &&
+          g_hash_table_lookup (self->ids_to_groups, id) == group)
+        g_hash_table_remove (self->ids_to_groups, id);
+    }
+
+  pruned_ids = g_strv_builder_end (pruned);
+  g_debug ("Forgetting remote %s: pruning %u entries, rebuilding %u groups",
+           key, g_strv_length (pruned_ids), affected->len);
+
+  if (!dex_await (
+          bz_entry_cache_manager_remove (
+              self->cache, (const char *const *) pruned_ids),
+          &local_error))
+    {
+      g_warning ("Failed to prune cached entries: %s", local_error->message);
+      g_clear_error (&local_error);
+    }
+
+  for (guint i = 0; i < kept->len; i++)
+    {
+      g_autoptr (BzEntry) entry = NULL;
+
+      entry = dex_await_object (
+          bz_entry_cache_manager_get (self->cache, g_ptr_array_index (kept, i)),
+          &local_error);
+      if (entry != NULL)
+        fiber_replace_entry (self, entry);
+      else
+        {
+          g_warning ("Unable to retrieve cached entry: %s", local_error->message);
+          g_clear_error (&local_error);
+        }
+    }
+
+  gtk_filter_changed (GTK_FILTER (self->group_filter), GTK_FILTER_CHANGE_DIFFERENT);
+  gtk_filter_changed (GTK_FILTER (self->appid_filter), GTK_FILTER_CHANGE_DIFFERENT);
+
+  dex_future_disown (dex_scheduler_spawn (
+      dex_scheduler_get_default (),
+      bz_get_dex_stack_size (),
+      (DexFiberFunc) cache_groups_fiber,
+      bz_weak_ref_new (self),
+      (GDestroyNotify) bz_weak_ref_unref));
+}
+
+static gboolean
+fiber_reconcile_remotes (BzApplication *self,
+                         GListModel    *repos,
+                         gboolean       own_change)
+{
+  g_auto (GStrv) current     = NULL;
+  g_autoptr (GPtrArray) gone = NULL;
+  GHashTableIter iter        = { 0 };
+  gpointer       key         = NULL;
+  gboolean       changed     = FALSE;
+  gboolean       needs_sync  = FALSE;
+  guint          n_repos     = 0;
+
+  if (self->synced_remotes == NULL)
+    return FALSE;
+
+  current = dup_remote_keys (repos);
+  gone    = g_ptr_array_new_with_free_func (g_free);
+
+  g_hash_table_iter_init (&iter, self->synced_remotes);
+  while (g_hash_table_iter_next (&iter, &key, NULL))
+    {
+      if (!g_strv_contains ((const char *const *) current, key))
+        g_ptr_array_add (gone, g_strdup (key));
+    }
+
+  for (guint i = 0; i < gone->len; i++)
+    {
+      fiber_forget_remote (self, g_ptr_array_index (gone, i));
+      g_hash_table_remove (self->synced_remotes, g_ptr_array_index (gone, i));
+      changed = TRUE;
+    }
+
+  n_repos = g_list_model_get_n_items (repos);
+  for (guint i = 0; i < n_repos; i++)
+    {
+      g_autoptr (BzRepository) repo = NULL;
+      g_autofree char *repo_key     = NULL;
+
+      repo     = g_list_model_get_item (repos, i);
+      repo_key = bz_flatpak_remote_key (bz_repository_get_name (repo), bz_repository_get_is_user (repo));
+      if (g_hash_table_contains (self->synced_remotes, repo_key))
+        continue;
+
+      if (own_change || bz_repository_get_noenumerate (repo))
+        {
+          g_hash_table_add (self->synced_remotes, g_steal_pointer (&repo_key));
+          changed = TRUE;
+        }
+      else
+        {
+          g_debug ("Remote %s has not been synced yet", repo_key);
+          needs_sync = TRUE;
+        }
+    }
+
+  if (changed)
+    save_synced_remotes (self);
+
+  return needs_sync;
+}
+
+static void
+fiber_load_synced_remotes (BzApplication *self)
+{
+  g_autoptr (GFile) file       = NULL;
+  g_autoptr (GBytes) bytes     = NULL;
+  g_autoptr (GVariant) variant = NULL;
+  g_autoptr (GVariantIter) it  = NULL;
+  char *key                    = NULL;
+
+  self->synced_remotes = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
+
+  file = fiber_dup_cache_file ("synced-remotes", NULL, NULL);
+  if (file != NULL)
+    bytes = dex_await_boxed (dex_file_load_contents_bytes (file), NULL);
+  if (bytes == NULL)
+    return;
+
+  variant = g_variant_new_from_bytes (G_VARIANT_TYPE_STRING_ARRAY, bytes, FALSE);
+  it      = g_variant_iter_new (variant);
+  while (g_variant_iter_next (it, "s", &key))
+    g_hash_table_add (self->synced_remotes, key);
+}
+
+static void
+save_synced_remotes (BzApplication *self)
+{
+  g_autoptr (GError) local_error     = NULL;
+  g_autofree char        *module_dir = NULL;
+  g_autofree char        *path       = NULL;
+  g_autofree const char **keys       = NULL;
+  g_autoptr (GVariant) variant       = NULL;
+
+  keys    = (const char **) g_hash_table_get_keys_as_array (self->synced_remotes, NULL);
+  variant = g_variant_ref_sink (g_variant_new_strv (keys, -1));
+
+  module_dir = bz_dup_module_dir ();
+  path       = g_build_filename (module_dir, "synced-remotes", NULL);
+
+  if (!g_file_set_contents (path,
+                            g_variant_get_data (variant),
+                            g_variant_get_size (variant),
+                            &local_error))
+    g_warning ("Failed to save synced remotes to %s: %s", path, local_error->message);
+}
+
+static GStrv
+dup_remote_keys (GListModel *repos)
+{
+  g_autoptr (GStrvBuilder) builder = NULL;
+  guint n_repos                    = 0;
+
+  builder = g_strv_builder_new ();
+  n_repos = g_list_model_get_n_items (repos);
+  for (guint i = 0; i < n_repos; i++)
+    {
+      g_autoptr (BzRepository) repo = NULL;
+
+      repo = g_list_model_get_item (repos, i);
+      g_strv_builder_take (
+          builder,
+          bz_flatpak_remote_key (bz_repository_get_name (repo),
+                                 bz_repository_get_is_user (repo)));
+    }
+
+  return g_strv_builder_end (builder);
 }

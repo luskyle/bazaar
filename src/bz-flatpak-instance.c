@@ -26,14 +26,9 @@
 
 #include "config.h"
 
-#include "bz-backend-notification.h"
-#include "bz-backend-transaction-op-payload.h"
-#include "bz-backend-transaction-op-progress-payload.h"
+#include <bzvala.h>
 #include "bz-backend.h"
-#include "bz-flatpak-bundle-result.h"
 #include "bz-flatpak-private.h"
-#include "bz-flatpak-repo.h"
-#include "bz-repository.h"
 #include "env.h"
 #include "global-net.h"
 #include "io.h"
@@ -158,8 +153,21 @@ BZ_DEFINE_DATA (
     BZ_RELEASE_DATA (self, bz_weak_release);
     BZ_RELEASE_DATA (cancellable, g_object_unref));
 
+static gboolean
+append_repos_for_installation (GListStore          *repos,
+                               FlatpakInstallation *installation,
+                               gboolean             is_user,
+                               GCancellable        *cancellable,
+                               GError             **error);
+
 static DexFuture *
 list_repositories_fiber (ListReposData *data);
+
+static DexFuture *
+remove_repository_fiber (BzWeakRef    *wr,
+                         const char   *name,
+                         gboolean      is_user,
+                         GCancellable *cancellable);
 
 static DexFuture *
 ensure_runtime_remote_fiber (BzFlatpakInstance   *self,
@@ -222,7 +230,7 @@ BZ_DEFINE_DATA (
     BZ_RELEASE_DATA (send_futures, g_ptr_array_unref);
     BZ_RELEASE_DATA (ref_to_entry_hash, g_hash_table_unref);
     BZ_RELEASE_DATA (op_to_progress_hash, g_hash_table_unref)
-    BZ_RELEASE_DATA (rebased_refs, g_hash_table_unref));
+        BZ_RELEASE_DATA (rebased_refs, g_hash_table_unref));
 static DexFuture *
 transaction_fiber (TransactionData *data);
 
@@ -533,6 +541,28 @@ bz_flatpak_instance_list_repositories (BzBackend    *backend,
 }
 
 static DexFuture *
+bz_flatpak_instance_remove_repository (BzBackend    *backend,
+                                       const char   *name,
+                                       gboolean      is_user,
+                                       GCancellable *cancellable)
+{
+  BzFlatpakInstance *self  = BZ_FLATPAK_INSTANCE (backend);
+  g_autoptr (BzWeakRef) wr = NULL;
+
+  wr = bz_weak_ref_new (self);
+
+  return dex_scheduler_spawnv (
+      self->scheduler,
+      bz_get_dex_stack_size (),
+      G_CALLBACK (remove_repository_fiber),
+      4,
+      BZ_TYPE_WEAK_REF, wr,
+      G_TYPE_STRING, name,
+      G_TYPE_BOOLEAN, is_user,
+      G_TYPE_CANCELLABLE, cancellable);
+}
+
+static DexFuture *
 bz_flatpak_instance_schedule_transaction (BzBackend    *backend,
                                           BzEntry     **installs,
                                           guint         n_installs,
@@ -630,6 +660,7 @@ backend_iface_init (BzBackendInterface *iface)
   iface->retrieve_install_ids        = bz_flatpak_instance_retrieve_install_ids;
   iface->retrieve_update_ids         = bz_flatpak_instance_retrieve_update_ids;
   iface->list_repositories           = bz_flatpak_instance_list_repositories;
+  iface->remove_repository           = bz_flatpak_instance_remove_repository;
   iface->schedule_transaction        = bz_flatpak_instance_schedule_transaction;
   iface->cancel_task_for_entry       = bz_flatpak_instance_cancel_task_for_entry;
 }
@@ -646,6 +677,46 @@ bz_flatpak_instance_get_user_installation (BzFlatpakInstance *self)
 {
   g_return_val_if_fail (BZ_IS_FLATPAK_INSTANCE (self), NULL);
   return self->user;
+}
+
+FlatpakInstallation *
+bz_flatpak_new_user_installation (GError **error)
+{
+#ifdef SANDBOXED_LIBFLATPAK
+  g_autofree char *path  = NULL;
+  g_autoptr (GFile) file = NULL;
+
+  path = g_build_filename (g_get_home_dir (), ".local", "share", "flatpak", NULL);
+  file = g_file_new_for_path (path);
+  return flatpak_installation_new_for_path (file, TRUE, NULL, error);
+#else
+  return flatpak_installation_new_user (NULL, error);
+#endif
+}
+
+gboolean
+bz_flatpak_setup_host_environment (void)
+{
+#ifdef SANDBOXED_LIBFLATPAK
+  g_autofree char *flatpak_path = NULL;
+  gint             exit_status  = 0;
+
+  g_setenv ("FLATPAK_BWRAP", BWRAP_WRAPPER_PATH, FALSE);
+
+  if (g_getenv ("FLATPAK_BINARY") != NULL)
+    return TRUE;
+
+  g_spawn_command_line_sync ("flatpak-spawn --host sh -c 'command -v flatpak'",
+                             &flatpak_path, NULL, &exit_status, NULL);
+  if (exit_status != 0 || flatpak_path == NULL)
+    {
+      g_warning ("Failed to resolve host flatpak binary! User refs wont be updated");
+      return FALSE;
+    }
+
+  g_setenv ("FLATPAK_BINARY", g_strstrip (flatpak_path), FALSE);
+#endif
+  return TRUE;
 }
 
 DexFuture *
@@ -745,22 +816,7 @@ init_fiber (InitData *data)
       g_clear_pointer (&local_error, g_error_free);
     }
 
-#ifdef SANDBOXED_LIBFLATPAK
-  {
-    g_autoptr (GFile) user_installation_path = NULL;
-    const char      *home                    = g_get_home_dir ();
-    g_autofree char *user_flatpak_path       = g_build_filename (home, ".local", "share", "flatpak", NULL);
-
-    user_installation_path = g_file_new_for_path (user_flatpak_path);
-    self->user             = flatpak_installation_new_for_path (
-        user_installation_path,
-        TRUE,
-        NULL,
-        &local_error);
-  }
-#else
-  self->user = flatpak_installation_new_user (NULL, &local_error);
-#endif
+  self->user = bz_flatpak_new_user_installation (&local_error);
 
   if (self->user != NULL)
     {
@@ -794,21 +850,7 @@ init_fiber (InitData *data)
       g_clear_pointer (&local_error, g_error_free);
     }
 
-#ifdef SANDBOXED_LIBFLATPAK
-  if (g_getenv ("FLATPAK_BINARY") == NULL)
-    {
-      g_autofree char *flatpak_path = NULL;
-      gint             exit_status  = 0;
-
-      g_spawn_command_line_sync ("flatpak-spawn --host sh -c 'command -v flatpak'",
-                                 &flatpak_path, NULL, &exit_status, NULL);
-
-      if (exit_status == 0 && flatpak_path != NULL)
-        g_setenv ("FLATPAK_BINARY", g_strstrip (flatpak_path), FALSE);
-      else
-        g_warning ("Failed to resolve host flatpak binary! User refs wont be updated");
-    }
-#endif
+  bz_flatpak_setup_host_environment ();
 
   if (self->system == NULL && self->user == NULL)
     return dex_future_new_reject (
@@ -845,8 +887,6 @@ check_has_flathub_fiber (CheckHasFlathubData *data)
       n_system_remotes = system_remotes->len;
     }
 
-// Downloading from user remotes in the Flatpak is unsupported.
-#ifndef SANDBOXED_LIBFLATPAK
   if (self->user != NULL)
     {
       user_remotes = flatpak_installation_list_remotes (
@@ -859,7 +899,6 @@ check_has_flathub_fiber (CheckHasFlathubData *data)
             local_error->message);
       n_user_remotes = user_remotes->len;
     }
-#endif
 
   for (guint i = 0; i < n_system_remotes + n_user_remotes; i++)
     {
@@ -896,16 +935,6 @@ ensure_flathub_fiber (EnsureFlathubData *data)
 
 #define REPO_URL "https://dl.flathub.org/repo/flathub.flatpakrepo"
 
-#ifdef SANDBOXED_LIBFLATPAK
-  if (self->system != NULL)
-    {
-      remote = flatpak_installation_get_remote_by_name (
-          self->system, "flathub", cancellable, NULL);
-      installation = self->system;
-    }
-  if (remote == NULL)
-    return dex_future_new_true ();
-#else
   if (self->user != NULL)
     {
       remote = flatpak_installation_get_remote_by_name (
@@ -919,7 +948,6 @@ ensure_flathub_fiber (EnsureFlathubData *data)
       if (remote != NULL)
         installation = self->system;
     }
-#endif
 
   if (remote != NULL)
     {
@@ -1087,7 +1115,7 @@ load_local_ref_fiber (LoadLocalRefData *data)
   if (g_str_has_suffix (uri, ".flatpakref"))
     {
       const char *resolved_uri      = NULL;
-      g_autoptr (GKeyFile) key_file = g_key_file_new ();
+      g_autoptr (GKeyFile) key_file = NULL;
       g_autofree char *name         = NULL;
 
       if (g_str_has_prefix (uri, "flatpak+https"))
@@ -1140,16 +1168,6 @@ load_local_ref_fiber (LoadLocalRefData *data)
             BZ_FLATPAK_ERROR_IO_MISBEHAVIOR,
             "Failed to load locate \"Name\" key in flatpakref '%s': %s",
             uri, local_error->message);
-
-      {
-        g_autoptr (BzBackendNotification) notif = NULL;
-
-        notif = bz_backend_notification_new ();
-        bz_backend_notification_set_kind (notif, BZ_BACKEND_NOTIFICATION_KIND_PRESENT_ID);
-        bz_backend_notification_set_generic_id (notif, name);
-
-        send_notif_all (self, notif, TRUE);
-      }
 
       return dex_future_new_take_string (g_steal_pointer (&name));
     }
@@ -1252,7 +1270,7 @@ load_local_ref_fiber (LoadLocalRefData *data)
                   if (url != NULL &&
                       g_strcmp0 (url, origin) == 0)
                     {
-                      remote              = g_object_ref (existing);
+                      g_set_object (&remote, existing);
                       add_to_installation = NULL;
                       break;
                     }
@@ -1381,7 +1399,7 @@ load_local_ref_fiber (LoadLocalRefData *data)
                                     "runtime-repo", runtime_repo,
                                     NULL);
 
-      return dex_future_new_for_object (g_steal_pointer (&bundle_result));
+      return dex_future_new_for_object (bundle_result);
     }
 }
 
@@ -1638,13 +1656,13 @@ retrieve_refs_for_enumerable_remote (BzFlatpakInstance   *self,
   root     = xb_silo_get_root (silo);
   children = xb_node_get_children (root);
 
-  component_hash = g_hash_table_new (g_str_hash, g_str_equal);
+  component_hash = g_hash_table_new_full (g_str_hash, g_str_equal, NULL, g_object_unref);
 
   for (guint i = 0; i < children->len; i++)
     {
-      XbNode      *component_node = NULL;
-      AsComponent *component      = NULL;
-      const char  *id             = NULL;
+      XbNode *component_node            = NULL;
+      g_autoptr (AsComponent) component = NULL;
+      const char *id                    = NULL;
 
       component_node = g_ptr_array_index (children, i);
       component      = parse_component_for_node (component_node, &local_error);
@@ -1662,7 +1680,7 @@ retrieve_refs_for_enumerable_remote (BzFlatpakInstance   *self,
         }
 
       id = as_component_get_id (component);
-      g_hash_table_replace (component_hash, (gpointer) id, component);
+      g_hash_table_replace (component_hash, (gpointer) id, g_steal_pointer (&component));
     }
 
   refs = flatpak_installation_list_remote_refs_sync (
@@ -1883,11 +1901,7 @@ retrieve_refs_for_remote_fiber (RetrieveRefsForRemoteData *data)
   if (strstr (remote_name, "fedora") != NULL)
     is_noenumerate = TRUE;
 
-#ifdef SANDBOXED_LIBFLATPAK
-  if (is_noenumerate || installation == self->user)
-#else
   if (is_noenumerate)
-#endif
     ret = retrieve_refs_for_noenumerable_remote (
         self, data->parent->cancellable,
         remote_name, installation, remote);
@@ -1997,6 +2011,82 @@ should_skip_extension_ref (FlatpakInstalledRef *iref)
          g_str_has_suffix (ref_name, ".Sources");
 }
 
+BzAppPermissions *
+bz_flatpak_ref_dup_additional_permissions (FlatpakInstallation *installation,
+                                           FlatpakInstalledRef *iref,
+                                           char               **commit_out,
+                                           GCancellable        *cancellable)
+{
+  const char *origin                    = NULL;
+  g_autoptr (GBytes) old_bytes          = NULL;
+  g_autoptr (GKeyFile) old_keyfile      = NULL;
+  g_autoptr (FlatpakRemoteRef) rref     = NULL;
+  GBytes *new_bytes                     = NULL;
+  g_autoptr (GKeyFile) new_keyfile      = NULL;
+  g_autoptr (BzAppPermissions) old_perm = NULL;
+  g_autoptr (BzAppPermissions) new_perm = NULL;
+  g_autoptr (GError) perm_error         = NULL;
+
+  if (commit_out != NULL)
+    *commit_out = NULL;
+
+  old_bytes = flatpak_installed_ref_load_metadata (iref, cancellable, &perm_error);
+  if (old_bytes != NULL)
+    {
+      old_keyfile = g_key_file_new ();
+      if (!g_key_file_load_from_bytes (old_keyfile, old_bytes, G_KEY_FILE_NONE, NULL))
+        g_clear_pointer (&old_keyfile, g_key_file_unref);
+    }
+  else
+    {
+      g_debug ("Failed to get installed metadata for '%s': %s",
+               flatpak_ref_get_name (FLATPAK_REF (iref)), perm_error->message);
+    }
+  g_clear_error (&perm_error);
+
+  origin = flatpak_installed_ref_get_origin (iref);
+  if (old_keyfile != NULL && origin != NULL)
+    {
+      rref = flatpak_installation_fetch_remote_ref_sync_full (
+          installation, origin,
+          flatpak_ref_get_kind (FLATPAK_REF (iref)),
+          flatpak_ref_get_name (FLATPAK_REF (iref)),
+          flatpak_ref_get_arch (FLATPAK_REF (iref)),
+          flatpak_ref_get_branch (FLATPAK_REF (iref)),
+          FLATPAK_QUERY_FLAGS_NONE, cancellable, &perm_error);
+      if (rref != NULL)
+        new_bytes = flatpak_remote_ref_get_metadata (rref);
+      if (new_bytes != NULL)
+        {
+          new_keyfile = g_key_file_new ();
+          if (!g_key_file_load_from_bytes (new_keyfile, new_bytes, G_KEY_FILE_NONE, NULL))
+            g_clear_pointer (&new_keyfile, g_key_file_unref);
+        }
+      else
+        {
+          g_debug ("Failed to fetch remote metadata for '%s' from '%s': %s",
+                   flatpak_ref_get_name (FLATPAK_REF (iref)), origin,
+                   perm_error != NULL ? perm_error->message : "no metadata in remote ref");
+        }
+    }
+  g_clear_error (&perm_error);
+
+  if (old_keyfile != NULL && new_keyfile != NULL)
+    {
+      old_perm = bz_app_permissions_new_from_metadata (old_keyfile, NULL);
+      new_perm = bz_app_permissions_new_from_metadata (new_keyfile, NULL);
+    }
+
+  if (old_perm != NULL && new_perm != NULL)
+    {
+      if (commit_out != NULL)
+        *commit_out = g_strdup (flatpak_ref_get_commit (FLATPAK_REF (rref)));
+      return bz_app_permissions_diff (old_perm, new_perm);
+    }
+
+  return NULL;
+}
+
 static DexFuture *
 retrieve_updates_fiber (GatherRefsData *data)
 {
@@ -2007,7 +2097,7 @@ retrieve_updates_fiber (GatherRefsData *data)
   guint n_sys_refs                   = 0;
   g_autoptr (GPtrArray) user_refs    = NULL;
   guint n_user_refs                  = 0;
-  g_autoptr (GPtrArray) ids          = NULL;
+  g_autoptr (GHashTable) ids         = NULL;
 
   bz_weak_get_or_return_reject (self, data->self);
 
@@ -2041,33 +2131,96 @@ retrieve_updates_fiber (GatherRefsData *data)
       n_user_refs = user_refs->len;
     }
 
-  ids = g_ptr_array_new_with_free_func (g_free);
+  ids = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_object_unref);
 
   for (guint i = 0; i < n_sys_refs + n_user_refs; i++)
     {
-      gboolean             user = FALSE;
-      FlatpakInstalledRef *iref = NULL;
+      gboolean             user             = FALSE;
+      FlatpakInstalledRef *iref             = NULL;
+      FlatpakInstallation *installation     = NULL;
+      g_autofree char     *unique_id        = NULL;
+      BzAppPermissions    *permissions      = NULL;
 
       if (i < n_sys_refs)
         {
-          user = FALSE;
-          iref = g_ptr_array_index (system_refs, i);
+          user         = FALSE;
+          iref         = g_ptr_array_index (system_refs, i);
+          installation = self->system;
         }
       else
         {
-          user = TRUE;
-          iref = g_ptr_array_index (user_refs, i - n_sys_refs);
+          user         = TRUE;
+          iref         = g_ptr_array_index (user_refs, i - n_sys_refs);
+          installation = self->user;
         }
 
       if (should_skip_extension_ref (iref))
         continue;
 
-      g_ptr_array_add (ids,
-                       bz_flatpak_ref_format_unique (FLATPAK_REF (iref), user));
+      unique_id = bz_flatpak_ref_format_unique (FLATPAK_REF (iref), user);
+
+      permissions = bz_flatpak_ref_dup_additional_permissions (installation, iref, NULL, cancellable);
+      if (permissions == NULL)
+        SEND_AND_RETURN_ERROR (
+            self, TRUE,
+            BZ_FLATPAK_ERROR_REMOTE_SYNCHRONIZATION_FAILURE,
+            "Failed to verify permissions for update of %s",
+            flatpak_ref_get_name (FLATPAK_REF (iref)));
+
+      g_hash_table_replace (ids, g_steal_pointer (&unique_id), permissions);
     }
 
   return dex_future_new_take_boxed (
-      G_TYPE_PTR_ARRAY, g_steal_pointer (&ids));
+      G_TYPE_HASH_TABLE, g_steal_pointer (&ids));
+}
+
+static gboolean
+append_repos_for_installation (GListStore          *repos,
+                               FlatpakInstallation *installation,
+                               gboolean             is_user,
+                               GCancellable        *cancellable,
+                               GError             **error)
+{
+  g_autoptr (GPtrArray) remotes = NULL;
+
+  remotes = flatpak_installation_list_remotes (installation, cancellable, error);
+  if (remotes == NULL)
+    return FALSE;
+
+  for (guint i = 0; i < remotes->len; i++)
+    {
+      FlatpakRemote *remote            = NULL;
+      g_autoptr (BzRepository) repo    = NULL;
+      const char *name                 = NULL;
+      g_autofree char *default_branch  = NULL;
+      g_autofree char *title           = NULL;
+      g_autofree char *url             = NULL;
+      gboolean         is_beta         = FALSE;
+
+      remote         = g_ptr_array_index (remotes, i);
+      name           = flatpak_remote_get_name (remote);
+      default_branch = flatpak_remote_get_default_branch (remote);
+      title          = flatpak_remote_get_title (remote);
+      url            = flatpak_remote_get_url (remote);
+
+      is_beta = (g_strcmp0 (name, "flathub-beta") == 0) ||
+                (name != NULL && g_str_has_suffix (name, "nightly")) ||
+                (g_strcmp0 (default_branch, "devel") == 0) ||
+                (g_strcmp0 (default_branch, "master") == 0) ||
+                (default_branch != NULL && g_str_has_suffix (default_branch, "beta"));
+
+      repo = g_object_new (BZ_TYPE_REPOSITORY,
+                           "name", name,
+                           "title", title != NULL && *title != '\0' ? title : name,
+                           "url", url,
+                           "is-user", is_user,
+                           "is-beta", is_beta,
+                           "noenumerate", flatpak_remote_get_noenumerate (remote),
+                           NULL);
+      g_list_store_append (repos, repo);
+    }
+
+  return TRUE;
 }
 
 static DexFuture *
@@ -2076,8 +2229,6 @@ list_repositories_fiber (ListReposData *data)
   g_autoptr (BzFlatpakInstance) self = NULL;
   GCancellable *cancellable          = NULL;
   g_autoptr (GError) local_error     = NULL;
-  g_autoptr (GPtrArray) system_repos = NULL;
-  g_autoptr (GPtrArray) user_repos   = NULL;
   g_autoptr (GListStore) repos       = NULL;
 
   cancellable = data->cancellable;
@@ -2086,63 +2237,82 @@ list_repositories_fiber (ListReposData *data)
 
   repos = g_list_store_new (BZ_TYPE_REPOSITORY);
 
-  if (self->system != NULL)
+  if (self->system != NULL &&
+      !append_repos_for_installation (repos, self->system, FALSE, cancellable, &local_error))
+    SEND_AND_RETURN_ERROR (
+        self, TRUE,
+        BZ_FLATPAK_ERROR_CANNOT_INITIALIZE,
+        "Failed to enumerate remotes for system installation: %s",
+        local_error->message);
+
+  if (self->user != NULL &&
+      !append_repos_for_installation (repos, self->user, TRUE, cancellable, &local_error))
+    SEND_AND_RETURN_ERROR (
+        self, TRUE,
+        BZ_FLATPAK_ERROR_CANNOT_INITIALIZE,
+        "Failed to enumerate remotes for user installation: %s",
+        local_error->message);
+
+  return dex_future_new_for_object (repos);
+}
+
+static DexFuture *
+remove_repository_fiber (BzWeakRef    *wr,
+                         const char   *name,
+                         gboolean      is_user,
+                         GCancellable *cancellable)
+{
+  g_autoptr (BzFlatpakInstance) self         = NULL;
+  FlatpakInstallation *installation          = NULL;
+  g_autoptr (GError) local_error             = NULL;
+  g_autoptr (GPtrArray) installed            = NULL;
+  g_autoptr (FlatpakTransaction) transaction = NULL;
+  g_autoptr (BzBackendNotification) notif    = NULL;
+
+  bz_weak_get_or_return_reject (self, &wr->ref);
+
+  installation = is_user ? self->user_interactive : self->system_interactive;
+  if (installation == NULL)
+    return dex_future_new_reject (
+        BZ_FLATPAK_ERROR,
+        BZ_FLATPAK_ERROR_TRANSACTION_FAILURE,
+        "The %s installation is not available",
+        is_user ? "user" : "system");
+
+  installed = flatpak_installation_list_installed_refs (installation, cancellable, &local_error);
+  if (installed == NULL)
+    return dex_future_new_for_error (g_steal_pointer (&local_error));
+
+  transaction = flatpak_transaction_new_for_installation (installation, cancellable, &local_error);
+  if (transaction == NULL)
+    return dex_future_new_for_error (g_steal_pointer (&local_error));
+
+  for (guint i = 0; i < installed->len; i++)
     {
-      system_repos = flatpak_installation_list_remotes (
-          self->system, cancellable, &local_error);
-      if (system_repos == NULL)
-        SEND_AND_RETURN_ERROR (
-            self, TRUE,
-            BZ_FLATPAK_ERROR_CANNOT_INITIALIZE,
-            "Failed to enumerate remotes for system installation: %s",
-            local_error->message);
+      FlatpakInstalledRef *iref    = NULL;
+      g_autofree char     *ref_fmt = NULL;
 
-      for (guint i = 0; i < system_repos->len; i++)
-        {
-          FlatpakRemote *remote         = NULL;
-          g_autoptr (BzRepository) repo = NULL;
+      iref = g_ptr_array_index (installed, i);
+      if (g_strcmp0 (flatpak_installed_ref_get_origin (iref), name) != 0)
+        continue;
 
-          remote = g_ptr_array_index (system_repos, i);
-          repo   = g_object_new (BZ_TYPE_REPOSITORY,
-                                 "name", flatpak_remote_get_name (remote),
-                                 "title", flatpak_remote_get_title (remote),
-                                 "url", flatpak_remote_get_url (remote),
-                                 "is-user", FALSE,
-                                 NULL);
-
-          g_list_store_append (repos, repo);
-        }
+      ref_fmt = flatpak_ref_format_ref (FLATPAK_REF (iref));
+      if (!flatpak_transaction_add_uninstall (transaction, ref_fmt, &local_error))
+        return dex_future_new_for_error (g_steal_pointer (&local_error));
     }
 
-  if (self->user != NULL)
-    {
-      user_repos = flatpak_installation_list_remotes (
-          self->user, cancellable, &local_error);
-      if (user_repos == NULL)
-        SEND_AND_RETURN_ERROR (
-            self, TRUE,
-            BZ_FLATPAK_ERROR_CANNOT_INITIALIZE,
-            "Failed to enumerate remotes for user installation: %s",
-            local_error->message);
+  if (!flatpak_transaction_is_empty (transaction) &&
+      !flatpak_transaction_run (transaction, cancellable, &local_error))
+    return dex_future_new_for_error (g_steal_pointer (&local_error));
 
-      for (guint i = 0; i < user_repos->len; i++)
-        {
-          FlatpakRemote *remote         = NULL;
-          g_autoptr (BzRepository) repo = NULL;
+  if (!flatpak_installation_remove_remote (installation, name, cancellable, &local_error))
+    return dex_future_new_for_error (g_steal_pointer (&local_error));
 
-          remote = g_ptr_array_index (user_repos, i);
-          repo   = g_object_new (BZ_TYPE_REPOSITORY,
-                                 "name", flatpak_remote_get_name (remote),
-                                 "title", flatpak_remote_get_title (remote),
-                                 "url", flatpak_remote_get_url (remote),
-                                 "is-user", TRUE,
-                                 NULL);
+  notif = bz_backend_notification_new ();
+  bz_backend_notification_set_kind (notif, BZ_BACKEND_NOTIFICATION_KIND_INVALIDATE_REMOTES);
+  send_notif_all (self, notif, TRUE);
 
-          g_list_store_append (repos, repo);
-        }
-    }
-
-  return dex_future_new_for_object (g_steal_pointer (&repos));
+  return dex_future_new_true ();
 }
 
 static DexFuture *
@@ -3171,6 +3341,9 @@ installation_event (BzFlatpakInstance *self,
   if (!emit)
     return;
 
+  flatpak_installation_drop_caches (monitor == self->user_events ? self->user : self->system, NULL, NULL);
+  flatpak_installation_drop_caches (monitor == self->user_events ? self->user_interactive : self->system_interactive, NULL, NULL);
+
   notif = bz_backend_notification_new ();
   bz_backend_notification_set_kind (notif, BZ_BACKEND_NOTIFICATION_KIND_EXTERNAL_CHANGE);
   send_notif_all (self, notif, TRUE);
@@ -3367,7 +3540,17 @@ build_silo (XbBuilderSource *source,
 
   locales = g_get_language_names ();
   for (guint i = 0; locales[i] != NULL; i++)
-    xb_builder_add_locale (builder, locales[i]);
+    {
+      g_autofree char *bcp47 = NULL;
+
+      xb_builder_add_locale (builder, locales[i]);
+
+      /* Catalogs mostly tag translations in BCP 47 form (pt-BR), while
+       * g_get_language_names () returns POSIX locales (pt_BR), so we have
+       * to add both or most translations will not be used. */
+      bcp47 = as_utils_posix_locale_to_bcp47 (locales[i]);
+      xb_builder_add_locale (builder, bcp47);
+    }
 
   xb_builder_import_source (builder, source);
   silo = xb_builder_compile (

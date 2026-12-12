@@ -6,9 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: bazaar main\n"
-"Report-Msgid-Bugs-To: https://github.com/bazaar-org/bazaar/issues\n"
-"POT-Creation-Date: 2026-08-16 10:25+0000\n"
-"PO-Revision-Date: 2026-08-17 22:25+0300\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/bazaar/-/work_items\n"
+"POT-Creation-Date: 2026-11-12 02:28+0000\n"
+"PO-Revision-Date: 2026-11-14 14:54+0200\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos+l10n@iki.fi>\n"
 "Language-Team: Finnish <Finnish>\n"
 "Language: fi\n"
@@ -16,84 +16,83 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:2
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:7 src/bz-window.blp:54
-#: src/bz-window.blp:210 src/bz-window.c:392 src/bz-window.c:393
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: data/io.github.kolunmi.Bazaar.desktop.in:3 data/io.github.kolunmi.Bazaar.metainfo.xml.in:8 src/bz-window.blp:55
+#: src/bz-window.blp:192 src/bz-window.c:435 src/bz-window.c:436
 msgid "Bazaar"
 msgstr "Bazaar"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:3
+#: data/io.github.kolunmi.Bazaar.desktop.in:4
 msgid "App Store"
 msgstr "Sovelluskauppa"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:4
+#: data/io.github.kolunmi.Bazaar.desktop.in:5
 msgid "Add, remove or update flatpak software on this computer"
 msgstr "Lisää, poista tai päivitä tämän tietokoneen Flatpak-ohjelmistoja"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:10
+#: data/io.github.kolunmi.Bazaar.desktop.in:11
 msgid "System;Package;Manager;Discover;Flatpak;Software;App;Store;"
 msgstr "System;Package;Manager;Discover;Flatpak;Software;App;Store;sovellus;äppi;appi;sovelluskauppa;ohjelma;ohjelmisto;"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:17
+#: data/io.github.kolunmi.Bazaar.desktop.in:18
 msgid "New Window"
 msgstr "Uusi ikkuna"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:8
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:9
 msgid "Discover and install apps"
 msgstr "Löydä ja asenna sovelluksia"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:10
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:11
 msgid ""
-"A fast and modern app store for Linux with a focus on discovering and "
-"installing Flatpak apps and add-ons, particularly from Flathub."
+"A fast and modern app store for Linux with a focus on discovering and installing Flatpak apps and add-ons, "
+"particularly from Flathub."
 msgstr ""
-"Nopea ja moderni sovelluskauppa Linuxille. Löydä ja asenna Flatpak-"
-"sovelluksia sekä -lisäosia erityisesti Flathubista."
+"Nopea ja moderni sovelluskauppa Linuxille. Löydä ja asenna Flatpak-sovelluksia sekä -lisäosia erityisesti Flathubista."
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:15
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:16
 msgid "Queue multiple installs and keep browsing"
 msgstr "Aseta useita asennuksia jonoon ja jatka selailua"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:16
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:17
 msgid "Easily view app permissions"
 msgstr "Tutki vaivattomasti sovellusten käyttöoikeuksia"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:17
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:18
 msgid "Sign in to Flathub to view and manage your favorites"
 msgstr "Kirjaudu Flathubiin nähdäksesi ja hallinnoidaksesi suosikkejasi"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:18
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:19
 msgid "Search apps directly from GNOME Shell"
 msgstr "Etsi sovelluksia suoraan Gnomen yleisnäkymästä"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:32 src/bz-application.c:750
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:34 src/bz-application.c:892
 msgid "The Bazaar Contributors"
-msgstr ""
+msgstr "Bazaar-avustajat"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:57
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:59
 msgid "The home page displaying Flathub apps"
-msgstr ""
+msgstr "Etusivu ja Flathub-sovelluksia esillä"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:61
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:63
 msgid "App page for Exhibit"
-msgstr ""
+msgstr "Exhibit-sovelluksen esittelysivu"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:65
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:67
 msgid "Library page"
-msgstr ""
+msgstr "Kirjasto"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:69
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:71
 msgid "Search page"
-msgstr ""
+msgstr "Haku"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:73
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:75
 msgid "Category page"
-msgstr ""
+msgstr "Luokat"
 
-#: src/bz-addon-tile.blp:64 src/bz-installed-tile.blp:55
-#: src/bz-rich-app-tile.blp:142
+#: src/bz-addon-tile.blp:62 src/bz-installed-tile.blp:53 src/bz-rich-app-tile.blp:142
 msgid "Stopped Receiving Updates"
 msgstr "Lopetti päivitysten vastaanottamisen"
 
@@ -102,9 +101,8 @@ msgctxt "Install Controls"
 msgid "Uninstall"
 msgstr "Poista asennus"
 
-#: src/bz-addon-tile.c:170 src/bz-bundle-install-dialog.blp:148
-#: src/bz-bundle-install-dialog.blp:162 src/bz-favorites-tile.c:157
-#: src/bz-install-controls.wdgt:29
+#: src/bz-addon-tile.c:170 src/bz-bundle-install-dialog.blp:148 src/bz-bundle-install-dialog.blp:162
+#: src/bz-favorites-tile.c:157 src/bz-install-controls.blp:49
 msgctxt "Install Controls"
 msgid "Install"
 msgstr "Asenna"
@@ -113,59 +111,68 @@ msgstr "Asenna"
 msgid "Add-on"
 msgstr "Lisäosa"
 
-#: src/bz-addons-dialog.blp:15 src/bz-addons-dialog.blp:22
-#: src/bz-addons-dialog.blp:71 src/bz-installed-tile.blp:96
+#: src/bz-addons-dialog.blp:15 src/bz-addons-dialog.blp:22 src/bz-addons-dialog.blp:71 src/bz-installed-tile.blp:93
 msgid "Manage Add-Ons"
-msgstr ""
+msgstr "Hallitse lisäosia"
 
 #: src/bz-addons-dialog.blp:81
 msgid "No Add-Ons Visible"
-msgstr ""
+msgstr "Ei lisäosia näkyvissä"
 
 #: src/bz-addons-dialog.blp:82
-msgid ""
-"Your current filter preferences are hiding all known add-ons. Try adjusting "
-"them."
-msgstr ""
+msgid "Your current filter preferences are hiding all known add-ons. Try adjusting them."
+msgstr "Suodattimen nykyiset asetukset piilottavat kaikki tunnetut lisäosat. Säädä suodatuksen asetuksia."
 
 #: src/bz-addons-dialog.blp:89
 msgid "Add-on Page"
-msgstr ""
+msgstr "Lisäosasivu"
 
-#: src/bz-addons-dialog.blp:205 src/bz-full-view.blp:408
+#: src/bz-addons-dialog.blp:172 src/bz-full-view.blp:266 src/context-tile-callbacks.c:142
+msgid "Download"
+msgstr "Lataus"
+
+#. Translators: As in 'The app is installed'.
+#: src/bz-addons-dialog.blp:187 src/bz-app-tile.c:361 src/bz-full-view.blp:281 src/bz-releases-list.c:203
+msgid "Installed"
+msgstr "Asennettu"
+
+#: src/bz-addons-dialog.blp:221 src/bz-full-view.blp:405
 msgid "Downloads/Month"
 msgstr "Latauksia kuukaudessa"
 
-#: src/bz-addons-dialog.blp:232 src/bz-full-view.blp:444
+#: src/bz-addons-dialog.blp:247 src/bz-full-view.blp:438
 msgid "Stopped Receiving Core Updates"
-msgstr ""
+msgstr "Lopetti keskeisimpien päivitysten vastaanottamisen"
 
-#: src/bz-addons-dialog.blp:246
-msgid ""
-"This add-on uses a runtime that no longer receives updates or security "
-"fixes. It may become unsafe to use."
+#: src/bz-addons-dialog.blp:261
+msgid "This add-on uses a runtime that no longer receives updates or security fixes. It may become unsafe to use."
 msgstr ""
+"Tämä lisäosa käyttää suorituksenaikaista versiota, joka ei enää saa päivityksiä tai tietoturvakorjauksia. Sen käyttö "
+"voi muuttua vaaralliseksi."
 
-#: src/bz-addons-dialog.c:346
+#: src/bz-addons-dialog.blp:344 src/bz-full-view.blp:599
+msgid "Other Sources"
+msgstr "Muut lähteet"
+
+#: src/bz-addons-dialog.c:331
 #, c-format
 msgid "Add-on for %s"
-msgstr ""
+msgstr "Lisäosa sovellukselle %s"
 
-#: src/bz-addons-dialog.c:360 src/bz-full-view.c:590
+#: src/bz-addons-dialog.c:345 src/bz-full-view.c:608
 msgid "Show Less"
 msgstr "Näytä vähemmän"
 
-#: src/bz-addons-dialog.c:360 src/bz-full-view.c:590 src/bz-section-view.blp:72
+#: src/bz-addons-dialog.c:345 src/bz-full-view.c:608 src/bz-section-view.blp:72
 msgid "Show More"
 msgstr "Näytä enemmän"
 
-#: src/bz-addons-dialog.c:410
+#: src/bz-addons-dialog.c:395
 msgid "Download Stats"
 msgstr "Lataustilastot"
 
-#: src/bz-age-rating-dialog.blp:7 src/bz-age-rating-dialog.blp:31
-#: src/bz-age-rating-dialog.c:737 src/context-tile-callbacks.c:187
-#: src/context-tile-callbacks.c:194
+#: src/bz-age-rating-dialog.blp:7 src/bz-age-rating-dialog.blp:31 src/bz-age-rating-dialog.c:737
+#: src/context-tile-callbacks.c:194 src/context-tile-callbacks.c:201
 msgid "Age Rating"
 msgstr "Ikäraja"
 
@@ -177,7 +184,7 @@ msgstr "Piirrosväkivalta"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:90
 msgid "No information regarding cartoon violence"
-msgstr ""
+msgstr "Ei tietoa liittyen piirosmaiseen väkivaltaan"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:94
@@ -187,7 +194,7 @@ msgstr "Fantasianomainen väkivalta"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:96
 msgid "No information regarding fantasy violence"
-msgstr ""
+msgstr "Ei tietoa liittyen fantasianomaiseen väkivaltaan"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:100
@@ -197,7 +204,7 @@ msgstr "Realistinen väkivalta"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:102
 msgid "No information regarding realistic violence"
-msgstr ""
+msgstr "Ei tietoa liittyen realistiseen väkivaltaan"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:106
@@ -207,7 +214,7 @@ msgstr "Väkivaltaa kuvaten verilöylyn"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:108
 msgid "No information regarding bloodshed"
-msgstr ""
+msgstr "Ei tietoa liittyen verilöylyyn"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:112
@@ -217,7 +224,7 @@ msgstr "Seksuaalinen väkivalta"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:114
 msgid "No information regarding sexual violence"
-msgstr ""
+msgstr "Ei tietoa liittyen seksuaaliseen väkivaltaan"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:118
@@ -227,7 +234,7 @@ msgstr "Alkoholi"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:120
 msgid "No information regarding references to alcohol"
-msgstr ""
+msgstr "Ei tietoa liittyen viittauksista alkoholituotteisiin"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:124
@@ -237,7 +244,7 @@ msgstr "Huumausaineet"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:126
 msgid "No information regarding references to illicit drugs"
-msgstr ""
+msgstr "Ei tietoa liittyen viittauksista laittomiin huumausaineisiin"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:130
@@ -247,7 +254,7 @@ msgstr "Tupakkatuotteet"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:132
 msgid "No information regarding references to tobacco products"
-msgstr ""
+msgstr "Ei tietoa liittyen viittauksista tupakkatuotteisiin"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:136 src/bz-age-rating-dialog.c:475
@@ -257,7 +264,7 @@ msgstr "Alastomuus"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:138
 msgid "No information regarding nudity of any sort"
-msgstr ""
+msgstr "Ei tietoa liittyen minkäänlaiseen alastomuuteen"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:142
@@ -267,7 +274,7 @@ msgstr "Seksuaaliset teemat"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:144
 msgid "No information regarding references to or depictions of sexual nature"
-msgstr ""
+msgstr "Ei tietoa liittyen seksuaalisiin viittauksiin tai kuvauksiin"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:148
@@ -277,7 +284,7 @@ msgstr "Kiroilu"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:150
 msgid "No information regarding profanity of any kind"
-msgstr ""
+msgstr "Ei tietoa liittyen minkäänlaiseen kiroiluun"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:154
@@ -287,7 +294,7 @@ msgstr "Epäasiallinen huumori"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:156
 msgid "No information regarding inappropriate humor"
-msgstr ""
+msgstr "Ei tietoa liittyen epäasialliseen huumoriin"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:160
@@ -297,7 +304,7 @@ msgstr "Syrjintä"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:162
 msgid "No information regarding discriminatory language of any kind"
-msgstr ""
+msgstr "Ei tietoa liittyen minkäänlaiseen syrjivään kieleen"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:166
@@ -307,7 +314,7 @@ msgstr "Mainostaminen"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:168
 msgid "No information regarding advertising of any kind"
-msgstr ""
+msgstr "Ei tietoa liittyen minkäänlaiseen mainontaan"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:172
@@ -317,37 +324,37 @@ msgstr "Uhkapelaaminen"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:174
 msgid "No information regarding gambling of any kind"
-msgstr ""
+msgstr "Ei tietoa liittyen minkäänlaiseen uhkapeliin"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:178
 msgid "Purchasing"
-msgstr ""
+msgstr "Ostaminen"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:180
 msgid "No information regarding the ability to spend money"
-msgstr ""
+msgstr "Ei tietoa liittyen mahdollisuudesta käyttää oikeaa rahaa"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:184
 msgid "Chat Between Users"
-msgstr ""
+msgstr "Keskustelu käyttäjien välillä"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:186
 msgid "No information regarding ways to chat with other users"
-msgstr ""
+msgstr "Ei tietoa liittyen mahdollisuuteen keskustella muiden käyttäjien kanssa"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:190
 msgid "Audio Chat Between Users"
-msgstr ""
+msgstr "Äänikeskustelu käyttäjien välillä"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:192
 msgid "No information regarding ways to talk with other users"
-msgstr ""
+msgstr "Ei tietoa liittyen mahdollisuudesta puhua muiden käyttäjien kanssa"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:196
@@ -356,10 +363,8 @@ msgstr "Yhteystiedot"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:198
-msgid ""
-"No information regarding sharing of social network usernames or email "
-"addresses"
-msgstr ""
+msgid "No information regarding sharing of social network usernames or email addresses"
+msgstr "Ei tietoa liittyen sosiaalisen median käyttäjätunnusten tai sähköpostiosoitteiden jakamiseen"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:202
@@ -369,7 +374,7 @@ msgstr "Tunnistettavat tiedot"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:204
 msgid "No information regarding sharing of user information with third parties"
-msgstr ""
+msgstr "Ei tietoa liittyen käyttäjätiedon jakamisesta kolmansien osapuolten kanssa"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:208
@@ -379,7 +384,7 @@ msgstr "Sijainnin jakaminen"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:210
 msgid "No information regarding sharing of physical location with other users"
-msgstr ""
+msgstr "Ei tietoa liittyen fyysisen sijainnin jakamisesta muille käyttäjille"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:214
@@ -389,86 +394,85 @@ msgstr "Prostituutio"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:216
 msgid "No information regarding references to prostitution"
-msgstr ""
+msgstr "Ei tietoa liittyen viittauksista prostituutioon"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:220
 msgid "Adultery"
-msgstr ""
+msgstr "Haureus"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:222
 msgid "No information regarding references to adultery"
-msgstr ""
+msgstr "Ei tietoa liittyen viittauksista haureuteen"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:226
 msgid "Sexualized Characters"
-msgstr ""
+msgstr "Seksualisoidut hahmot"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:228
 msgid "No information regarding sexualized characters"
-msgstr ""
+msgstr "Ei tietoa liittyen seksualisoituihin hahmoihin"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:232
 msgid "Desecration"
-msgstr ""
+msgstr "Häpäisy"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:234
 msgid "No information regarding references to desecration"
-msgstr ""
+msgstr "Ei tietoa liittyen viittauksista häpäisyyn"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:238
 msgid "Human Remains"
-msgstr ""
+msgstr "Ihmisjäänteet"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:240
 msgid "No information regarding visible dead human remains"
-msgstr ""
+msgstr "Ei tietoa liittyen näkyviin kuolleen ihmisen jäännöksiin"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:244
 msgid "Slavery"
-msgstr ""
+msgstr "Orjuus"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:246
 msgid "No information regarding references to slavery"
-msgstr ""
+msgstr "Ei tietoa liittyen viittauksista orjuuteen"
 
 #: src/bz-age-rating-dialog.c:424
 msgid "Does not include references to drugs"
-msgstr ""
+msgstr "Ei sisällä viittauksia huumausaineisiin"
 
 #: src/bz-age-rating-dialog.c:426
-msgid ""
-"Does not include swearing, profanity, and other kinds of strong language"
-msgstr ""
+msgid "Does not include swearing, profanity, and other kinds of strong language"
+msgstr "Ei sisällä kiroilua tai muuta voimasta kielenkäyttöä"
 
 #: src/bz-age-rating-dialog.c:428
 msgid "Does not include ads or monetary transactions"
-msgstr ""
+msgstr "Ei sisällä mainoksia tai maksutapahtumia"
 
 #: src/bz-age-rating-dialog.c:430
 msgid "Does not include sex or nudity"
-msgstr ""
+msgstr "Ei sisällä seksiä tai alastomuutta"
 
 #: src/bz-age-rating-dialog.c:432
 msgid "Does not include uncontrolled chat functionality"
-msgstr ""
+msgstr "Ei sisällä valvomatonta keskusteluominaisuutta käyttäjien välillä"
 
 #: src/bz-age-rating-dialog.c:434
 msgid "Does not include violence"
-msgstr ""
+msgstr "Ei sisällä väkivaltaa"
 
 #: src/bz-age-rating-dialog.c:469
 msgid "Drugs"
-msgstr ""
+msgstr "Huumeet"
 
 #: src/bz-age-rating-dialog.c:471
 msgid "Strong Language"
@@ -476,18 +480,18 @@ msgstr "Voimasta kielenkäyttöä"
 
 #: src/bz-age-rating-dialog.c:473
 msgid "Money"
-msgstr ""
+msgstr "Raha"
 
 #: src/bz-age-rating-dialog.c:477
 msgid "Social"
-msgstr ""
+msgstr "Sosiaalinen"
 
 #: src/bz-age-rating-dialog.c:479
 msgid "Violence"
 msgstr "Väkivalta"
 
 #. Translators: Age rating format, e.g. "12+" for ages 12 and up
-#: src/bz-age-rating-dialog.c:686 src/context-tile-callbacks.c:177
+#: src/bz-age-rating-dialog.c:686 src/context-tile-callbacks.c:184
 #, c-format
 msgid "%d+"
 msgstr "%d+"
@@ -500,168 +504,168 @@ msgstr "Kaikki"
 #: src/bz-age-rating-dialog.c:748
 #, c-format
 msgid "%s has an unknown age rating"
-msgstr ""
+msgstr "Sovelluksen %s ikäraja on tuntematon"
 
 #: src/bz-age-rating-dialog.c:754
 #, c-format
 msgid "%s is suitable for everyone"
-msgstr ""
+msgstr "%s soveltuu kaikille"
 
 #: src/bz-age-rating-dialog.c:757
 #, c-format
 msgid "%s is suitable for young children"
-msgstr ""
+msgstr "%s soveltuu nuorille lapsille"
 
 #: src/bz-age-rating-dialog.c:760
 #, c-format
 msgid "%s is suitable for children"
-msgstr ""
+msgstr "%s soveltuu lapsille"
 
 #: src/bz-age-rating-dialog.c:763
 #, c-format
 msgid "%s is suitable for teenagers"
-msgstr ""
+msgstr "%s soveltuu teini-ikäisille"
 
 #: src/bz-age-rating-dialog.c:766
 #, c-format
 msgid "%s is suitable for adults"
-msgstr ""
+msgstr "%s soveltuu aikuisille"
 
 #: src/bz-age-rating-dialog.c:769
 #, c-format
 msgid "%s is suitable for %s"
-msgstr ""
+msgstr "%s soveltuu %s"
 
 #: src/bz-age-rating-dialog.c:868
 #, c-format
 msgid "%s • %s"
 msgstr "%s • %s"
 
-#: src/bz-app-permissions.c:160
+#: src/bz-app-permissions.c:175
 #, c-format
 msgid "System folder %s"
-msgstr ""
-
-#: src/bz-app-permissions.c:162
-#, c-format
-msgid "Home subfolder %s"
-msgstr ""
-
-#: src/bz-app-permissions.c:164
-msgid "Host system folders"
-msgstr ""
-
-#: src/bz-app-permissions.c:166
-msgid "Host system configuration from /etc"
-msgstr ""
-
-#: src/bz-app-permissions.c:169
-#, c-format
-msgid "Desktop subfolder %s"
-msgstr ""
-
-#: src/bz-app-permissions.c:170
-msgid "Desktop folder"
-msgstr ""
-
-#: src/bz-app-permissions.c:173
-#, c-format
-msgid "Documents subfolder %s"
-msgstr ""
-
-#: src/bz-app-permissions.c:174
-msgid "Documents folder"
-msgstr ""
+msgstr "Järjestelmäkansio %s"
 
 #: src/bz-app-permissions.c:177
 #, c-format
-msgid "Music subfolder %s"
-msgstr ""
+msgid "Home subfolder %s"
+msgstr "Koti-alikansio %s"
 
-#: src/bz-app-permissions.c:178
-msgid "Music folder"
-msgstr ""
+#: src/bz-app-permissions.c:179
+msgid "Host system folders"
+msgstr "Tietokoneen järjestelmäkansiot"
 
 #: src/bz-app-permissions.c:181
-#, c-format
-msgid "Pictures subfolder %s"
-msgstr ""
+msgid "Host system configuration from /etc"
+msgstr "Tietokoneen järjestelmäasetukset kansiosta /etc"
 
-#: src/bz-app-permissions.c:182
-msgid "Pictures folder"
-msgstr ""
+#: src/bz-app-permissions.c:184
+#, c-format
+msgid "Desktop subfolder %s"
+msgstr "Työpöytä-alikansio %s"
 
 #: src/bz-app-permissions.c:185
-#, c-format
-msgid "Public Share subfolder %s"
-msgstr ""
+msgid "Desktop folder"
+msgstr "Työpöytäkansio"
 
-#: src/bz-app-permissions.c:186
-msgid "Public Share folder"
-msgstr ""
+#: src/bz-app-permissions.c:188
+#, c-format
+msgid "Documents subfolder %s"
+msgstr "Asiakirjat-alikansio %s"
 
 #: src/bz-app-permissions.c:189
-#, c-format
-msgid "Videos subfolder %s"
-msgstr ""
+msgid "Documents folder"
+msgstr "Asiakirjat-kansio"
 
-#: src/bz-app-permissions.c:190
-msgid "Videos folder"
-msgstr ""
+#: src/bz-app-permissions.c:192
+#, c-format
+msgid "Music subfolder %s"
+msgstr "Musiikki-alikansio %s"
 
 #: src/bz-app-permissions.c:193
-#, c-format
-msgid "Templates subfolder %s"
-msgstr ""
+msgid "Music folder"
+msgstr "Musiikkikansio"
 
-#: src/bz-app-permissions.c:194
-msgid "Templates folder"
-msgstr ""
+#: src/bz-app-permissions.c:196
+#, c-format
+msgid "Pictures subfolder %s"
+msgstr "Kuvat-alikansio %s"
 
 #: src/bz-app-permissions.c:197
-#, c-format
-msgid "User cache subfolder %s"
-msgstr ""
+msgid "Pictures folder"
+msgstr "Kuvat-kansio"
 
-#: src/bz-app-permissions.c:198
-msgid "User cache folder"
-msgstr ""
+#: src/bz-app-permissions.c:200
+#, c-format
+msgid "Public Share subfolder %s"
+msgstr "Julkinen Jaettu-alikansio %s"
 
 #: src/bz-app-permissions.c:201
-#, c-format
-msgid "User configuration subfolder %s"
-msgstr ""
+msgid "Public Share folder"
+msgstr "Julkinen Jaettu-kansio"
 
-#: src/bz-app-permissions.c:202
-msgid "User configuration folder"
-msgstr ""
+#: src/bz-app-permissions.c:204
+#, c-format
+msgid "Videos subfolder %s"
+msgstr "Videot-alikansio %s"
 
 #: src/bz-app-permissions.c:205
-#, c-format
-msgid "User data subfolder %s"
-msgstr ""
+msgid "Videos folder"
+msgstr "Videot-kansio"
 
-#: src/bz-app-permissions.c:206
-msgid "User data folder"
-msgstr ""
+#: src/bz-app-permissions.c:208
+#, c-format
+msgid "Templates subfolder %s"
+msgstr "Mallit-alikansio %s"
 
 #: src/bz-app-permissions.c:209
-#, c-format
-msgid "User runtime subfolder %s"
-msgstr ""
-
-#: src/bz-app-permissions.c:210
-msgid "User runtime folder"
-msgstr ""
+msgid "Templates folder"
+msgstr "Mallit-kansio"
 
 #: src/bz-app-permissions.c:212
 #, c-format
-msgid "Filesystem access to %s"
-msgstr ""
+msgid "User cache subfolder %s"
+msgstr "Käyttäjän välimuistikansion alikansio %s"
 
-#: src/bz-app-permissions.c:214
+#: src/bz-app-permissions.c:213
+msgid "User cache folder"
+msgstr "Käyttäjän välimuistikansio"
+
+#: src/bz-app-permissions.c:216
+#, c-format
+msgid "User configuration subfolder %s"
+msgstr "Käyttäjän asetuskansion alikansio %s"
+
+#: src/bz-app-permissions.c:217
+msgid "User configuration folder"
+msgstr "Käyttäjän asetuskansio"
+
+#: src/bz-app-permissions.c:220
+#, c-format
+msgid "User data subfolder %s"
+msgstr "Käyttäjädatan alikansio %s"
+
+#: src/bz-app-permissions.c:221
+msgid "User data folder"
+msgstr "Käyttäjändatan kansio"
+
+#: src/bz-app-permissions.c:224
+#, c-format
+msgid "User runtime subfolder %s"
+msgstr "Käyttäjän suoritusaikaisen kansion alikansio %s"
+
+#: src/bz-app-permissions.c:225
+msgid "User runtime folder"
+msgstr "Käyttäjän suoritusaikainen kansio"
+
+#: src/bz-app-permissions.c:227
+#, c-format
+msgid "Filesystem access to %s"
+msgstr "Pääsy tiedostojärjestelmään %s"
+
+#: src/bz-app-permissions.c:229
 msgid "Unknown filesystem path"
-msgstr ""
+msgstr "Tuntematon tiedostojärjestelmän polku"
 
 #: src/bz-app-size-dialog.blp:30 src/bz-app-size-dialog.blp:71
 msgid "Download Size"
@@ -673,33 +677,33 @@ msgstr "Koko asennettuna"
 
 #: src/bz-app-size-dialog.blp:72
 msgid "Amount to download from the internet"
-msgstr ""
+msgstr "Internetistä ladattava määrä"
 
 #: src/bz-app-size-dialog.blp:100
 msgid "Size on Disk"
 msgstr "Koko levyllä"
 
-#: src/bz-app-size-dialog.blp:203
+#: src/bz-app-size-dialog.blp:202
 msgid "Open user data folder"
-msgstr ""
+msgstr "Avaa käyttäjädatan kansio"
+
+#: src/bz-app-size-dialog.blp:212
+msgid "Your User Data"
+msgstr "Käyttäjädata"
 
 #: src/bz-app-size-dialog.blp:213
-msgid "Your User Data"
-msgstr ""
-
-#: src/bz-app-size-dialog.blp:214
 msgid "Caches, settings, and other app data"
-msgstr ""
+msgstr "Välimuistit, asetukset ja muu sovelluksen data"
 
-#: src/bz-app-size-dialog.blp:234
+#: src/bz-app-size-dialog.blp:233
 msgid "Cache"
 msgstr "Välimuisti"
 
-#: src/bz-app-size-dialog.blp:235
+#: src/bz-app-size-dialog.blp:234
 msgid "Temporary cached data"
 msgstr "Väliaikaisesti välimuistissa oleva data"
 
-#: src/bz-app-size-dialog.blp:247
+#: src/bz-app-size-dialog.blp:246
 msgid "Clear Cache"
 msgstr "Tyhjennä välimuisti"
 
@@ -711,159 +715,117 @@ msgstr "Asennetun suoritusaikaisen koko"
 msgid "Runtime Download Size"
 msgstr "Suoritusaikaisen latauksen koko"
 
-#: src/bz-app-size-dialog.c:111 src/bz-bundle-install-dialog.c:185
-#: src/context-tile-callbacks.c:104 src/context-tile-callbacks.c:394
-#: src/context-tile-callbacks.c:416
+#: src/bz-app-size-dialog.c:111 src/bz-bundle-install-dialog.c:183 src/context-tile-callbacks.c:104
+#: src/context-tile-callbacks.c:401 src/context-tile-callbacks.c:423
 msgid "N/A"
-msgstr ""
+msgstr "-"
 
 #: src/bz-app-size-dialog.c:195 src/bz-app-size-dialog.c:208
 msgid "Storage"
-msgstr ""
+msgstr "Tallennustila"
 
-#: src/bz-app-tile.blp:56 src/bz-developer-badge.c:98
-#: src/bz-rich-app-tile.blp:106 src/bz-rich-app-tile.c:443
+#: src/bz-app-tile.blp:55 src/bz-developer-badge.c:98 src/bz-rich-app-tile.blp:106 src/bz-rich-app-tile.c:448
 msgid "Verified"
 msgstr "Vahvistettu"
 
-#. Translators: As in 'The app is installed'.
-#: src/bz-app-tile.blp:87 src/bz-releases-list.c:206
-#: src/context-tile-callbacks.c:136
-msgid "Installed"
-msgstr "Asennettu"
-
 #. Translators: Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
-#: src/bz-application.c:753
+#: src/bz-application.c:895
 msgid "translator-credits"
 msgstr "Jiri Grönroos"
 
-#: src/bz-application.c:763
+#: src/bz-application.c:905
 msgid "Special Thanks"
 msgstr "Erikoiskiitokset"
 
-#: src/bz-application.c:821
+#: src/bz-application.c:975
 msgid "Logged Out Successfully!"
 msgstr "Kirjauduttu ulos!"
 
-#: src/bz-application.c:1028
-msgid "Ubuntu Troubles!"
-msgstr "Ubuntu-ongelmia!"
-
-#: src/bz-application.c:1031
-msgid ""
-"Ubuntu 25.10 and newer have messed up default security rules, making it "
-"<b>impossible to install apps</b> from the Flatpak version of Bazaar, please "
-"just use the normal package for now by using\n"
-"\n"
-"<tt>sudo apt install bazaar</tt>\n"
-"\n"
-"You can then remove this Flatpak version with\n"
-"\n"
-"<tt>flatpak uninstall io.github.kolunmi.Bazaar</tt>"
-msgstr ""
-
-#: src/bz-application.c:1037
-msgid "Continue Anyway"
-msgstr "Jatka silti"
-
-#: src/bz-application.c:1053
+#: src/bz-application.c:1148
 msgid "Performing setup…"
-msgstr ""
+msgstr "Suoritetaan määritystä…"
 
-#: src/bz-application.c:1152
-msgid "Set Up System Flathub?"
-msgstr "Määritetäänkö järjestelmän Flathub?"
-
-#: src/bz-application.c:1155
-msgid ""
-"The system Flathub remote is not set up. Bazaar requires Flathub to be "
-"configured on the system Flatpak installation to browse and install "
-"applications.\n"
-"\n"
-"You can still use Bazaar to browse and remove already installed apps."
-msgstr ""
-
-#: src/bz-application.c:1162
+#: src/bz-application.c:1190
 msgid "Set Up Flathub?"
 msgstr "Määritetäänkö Flathub?"
 
-#: src/bz-application.c:1165
+#: src/bz-application.c:1193
 msgid ""
-"Flathub is not set up on this system. You will not be able to browse and "
-"install applications in Bazaar if its unavailable.\n"
+"Flathub is not set up on this system. You will not be able to browse and install applications in Bazaar if its "
+"unavailable.\n"
 "\n"
 "You can still use Bazaar to browse and remove already installed apps."
 msgstr ""
+"Flathubia ei ole määritetty järjestelmään. Et voi selata ja asentaa sovelluksia Bazaaria käyttäen, jos Flatpak ei ole "
+"käytettävissä.\n"
+"\n"
+"Voit silti käyttää Bazaaria selataksesi ja poistaaksesi aiemmin asennettuja sovelluksia."
 
-#: src/bz-application.c:1171
+#: src/bz-application.c:1198
 msgid "Later"
 msgstr "Myöhemmin"
 
-#: src/bz-application.c:1172
+#: src/bz-application.c:1199
 msgid "Set Up Flathub"
 msgstr "Määritä Flathub"
 
-#: src/bz-application.c:1703
+#: src/bz-application.c:1826
 msgid "A backend error occurred"
-msgstr ""
+msgstr "Tapahtui taustaosan virhe"
 
-#: src/bz-application.c:1911 src/bz-application.c:4185
+#: src/bz-application.c:2033 src/bz-application.c:4484
 msgid "Refreshing…"
-msgstr "Päivitetään…"
+msgstr "Virkistetään…"
 
-#: src/bz-application.c:2070
+#: src/bz-application.c:2199
 #, c-format
 msgid "Loading %d apps…"
-msgstr ""
+msgstr "Ladataan %d sovellusta…"
 
-#: src/bz-application.c:2123 src/bz-application.c:2197
+#: src/bz-application.c:2260 src/bz-application.c:2337
 msgid "Failed to open file"
 msgstr "Tiedoston avaaminen epäonnistui"
 
-#: src/bz-application.c:2211
+#: src/bz-application.c:2351
 msgid "Failed to load metainfo"
-msgstr ""
+msgstr "Metatietojen lataaminen epäonnistui"
 
-#: src/bz-application.c:2305
+#: src/bz-application.c:2477
 msgid "An initialization error occurred"
-msgstr ""
+msgstr "Alustuksessa tapahtui virhe"
 
-#: src/bz-application.c:2701
+#: src/bz-application.c:2918
 msgid "Checking for updates…"
 msgstr "Tarkistetaan päivityksiä…"
 
-#: src/bz-application.c:2757
+#: src/bz-application.c:3033
 msgid "Failed to check for updates"
-msgstr ""
+msgstr "Päivitysten tarkamistanen epäonnistui"
 
-#: src/bz-application.c:3953
-msgid "Malformed Link"
-msgstr ""
-
-#: src/bz-application.c:3954
-msgid ""
-"The link used to open this app has incorrect capitalization and may stop "
-"working in the future.\n"
-"\n"
-"This is most likely caused by KRunner sending incorrect app IDs"
-msgstr ""
-
-#: src/bz-application.c:3962
+#: src/bz-application.c:4253
 msgid "Could not find app"
 msgstr "Sovellusta ei löytynyt"
 
-#: src/bz-application.c:4182
+#: src/bz-application.c:4479
 #, c-format
 msgid "Loading %d app…"
 msgid_plural "Loading %d apps…"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ladataan %d sovellus…"
+msgstr[1] "Ladataan %d sovellusta…"
 
-#: src/bz-application.c:4187
+#: src/bz-application.c:4486
 msgid "Writing to cache…"
-msgstr ""
+msgstr "Kirjoitetaan välimuistiin…"
 
-#: src/bz-apps-page.blp:97
+#: src/bz-application.c:4520
+msgid "Removing remote…"
+msgstr "Poistetaan etätietovarastoa…"
+
+#: src/bz-application.c:4537
+msgid "Could not remove remote"
+msgstr "Etätietovaraston poistaminen epäonnistui"
+
+#: src/bz-apps-page.blp:97 src/bz-full-view.c:214
 msgid "Show All"
 msgstr "Näytä kaikki"
 
@@ -872,75 +834,133 @@ msgstr "Näytä kaikki"
 msgid "All \"%s\""
 msgstr "Kaikki \"%s\""
 
-#: src/bz-apps-page.c:462 src/bz-subcategory-list.c:89
+#: src/bz-apps-page.c:462 src/bz-subcategory-list.c:88
 #, c-format
 msgid "%d Applications"
-msgstr ""
+msgstr "%d sovellusta"
 
 #: src/bz-article.blp:86
 msgid "Failed to Load Article"
 msgstr "Artikkelin lataaminen epäonnistui"
 
-#: src/bz-bundle-install-dialog.blp:21 src/bz-bundle-install-dialog.blp:27
+#: src/bz-bulk-install-dialog.c:88
+msgid "All apps are already installed"
+msgstr "Kaikki sovellukset on jo asennettu"
+
+#: src/bz-bulk-install-dialog.c:90
+msgid "_OK"
+msgstr "_OK"
+
+#: src/bz-bulk-install-dialog.c:106
+#, c-format
+msgid "Install %u App?"
+msgid_plural "Install %u Apps?"
+msgstr[0] "Asennetaanko %u sovellus?"
+msgstr[1] "Asennetaanko %u sovellusta?"
+
+#: src/bz-bulk-install-dialog.c:114
+msgid "The following will be installed. Additional shared components may also be installed"
+msgstr "Seuraavat asennetaan. Jaettuja lisäkomponentteja saatetaan asentaa lisäksi"
+
+#: src/bz-bulk-install-dialog.c:115
+#, c-format
+msgid "%d addons will be installed."
+msgstr "%d lisäosaa asennetaan."
+
+#: src/bz-bulk-install-dialog.c:116
+msgid "Additionally, addons will be installed."
+msgstr "Lisäksi lisäosia asennetaan."
+
+#: src/bz-bulk-install-dialog.c:117 src/bz-remotes-dialog.vala:179 src/bz-transaction-dialog.c:199
+#: src/bz-transaction-dialog.c:244
+msgid "_Cancel"
+msgstr "_Peru"
+
+#: src/bz-bulk-install-dialog.c:118
+msgid "_Install All"
+msgstr "_Asenna kaikki"
+
+#: src/bz-bundle-install-dialog.blp:20 src/bz-bundle-install-dialog.blp:26
 msgid "Bundle Installation"
 msgstr ""
 
 #: src/bz-bundle-install-dialog.blp:198
 msgid "Additional dependencies may take extra space"
-msgstr ""
+msgstr "Lisäriippuvuudet voivat viedä ylimääräistä tilaa"
 
 #: src/bz-bundle-install-dialog.blp:232
 msgid ""
-"Installing this app may require adding a new software source. Other apps "
-"from this source will show up in Bazaar.\n"
+"Installing this app may require adding a new software source. Other apps from this source will show up in Bazaar.\n"
 "\n"
 "Only add this source if you're sure you trust it."
 msgstr ""
+"Tämän sovelluksen asentaminen saattaa vaatia uuden ohjelmistolähteen lisäämisen. Muut kyseisestä lähteestä peräisin "
+"olevat sovellukset ilmestyvät näkyviin Bazaarissa.\n"
+"\n"
+"Lisää ohjelmistolähde vain siinä tapauksessa, että luotat siihen."
 
-#: src/bz-bundle-install-dialog.blp:412
+#: src/bz-bundle-install-dialog.blp:414
 msgid "Successfully Installed!"
 msgstr "Asennus onnistui!"
 
 #. TRANSLATORS: Button to launch an installed app
-#: src/bz-bundle-install-dialog.blp:438 src/bz-bundle-install-dialog.blp:524
-#: src/bz-rich-app-tile.blp:199 src/bz-transaction-tile.blp:300
+#: src/bz-bundle-install-dialog.blp:440 src/bz-bundle-install-dialog.blp:526 src/bz-rich-app-tile.blp:199
+#: src/bz-transaction-tile.blp:328
 msgid "Open"
 msgstr "Avaa"
 
-#: src/bz-bundle-install-dialog.blp:448 src/bz-bundle-install-dialog.blp:534
+#: src/bz-bundle-install-dialog.blp:450 src/bz-bundle-install-dialog.blp:536
 msgid "Show App Details"
 msgstr "Näytä sovelluksen tiedot"
 
-#: src/bz-bundle-install-dialog.blp:499
+#: src/bz-bundle-install-dialog.blp:501
 msgid "Already Installed"
-msgstr ""
+msgstr "On jo asennettu"
 
-#: src/bz-bundle-install-dialog.blp:546
+#: src/bz-bundle-install-dialog.blp:548
 msgid "Installation Failed"
 msgstr "Asennus epäonnistui"
 
-#: src/bz-bundle-install-dialog.c:168
+#: src/bz-bundle-install-dialog.c:166
 msgid "Unknown install size"
 msgstr "Tuntematon asennuksen koko"
 
-#: src/bz-bundle-install-dialog.c:171
+#: src/bz-bundle-install-dialog.c:169
 #, c-format
 msgid "About %s to install"
-msgstr ""
+msgstr "Noin %s asennetavaa"
 
-#: src/bz-bundle-install-dialog.c:214
+#: src/bz-bundle-install-dialog.c:212
 msgid "No special permissions"
 msgstr "Ei erikoisoikeuksia"
 
+#: src/bz-cosmic-place-applet-dialog.vala:25
+msgid "Place Applet"
+msgstr "Aseta sovelma"
+
+#: src/bz-cosmic-place-applet-dialog.vala:26
+msgid "Choose where to add this applet."
+msgstr "Valitse mihin tämä sovelma lisätään."
+
+#: src/bz-cosmic-place-applet-dialog.vala:29 src/bz-entry-group-util.c:80 src/bz-rich-app-tile.blp:231
+msgid "Cancel"
+msgstr "Peru"
+
+#: src/bz-cosmic-place-applet-dialog.vala:30
+msgid "Panel"
+msgstr "Paneeli"
+
+#: src/bz-cosmic-place-applet-dialog.vala:31
+msgid "Dock"
+msgstr "Telakka"
+
 #: src/bz-curated-view.blp:27
 msgid "No Curation"
-msgstr ""
+msgstr "Ei valikointia"
 
 #: src/bz-curated-view.blp:29
-msgid ""
-"There is no curation information provided on this system. You can still "
-"browse apps on Flathub"
-msgstr ""
+msgid "There is no curation information provided on this system. You can still browse apps on Flathub"
+msgstr "Tämä järjestelmä ei sisällä valikointitietoa. Voit silti selata sovelluksia Flathubista"
 
 #: src/bz-curated-view.blp:33
 msgid "Browse Flathub"
@@ -950,34 +970,45 @@ msgstr "Selaa Flathubia"
 msgid "Offline"
 msgstr ""
 
+#. TRANSLATORS: accessible description of the installs graph, like "14 May to 31 Oct, highest on 30 Oct with 4,600"
+#: src/bz-data-graph.vala:44
+#, c-format
+msgid "%s to %s, highest on %s with %s"
+msgstr ""
+
+#. Translators: K is the suffix for thousands
+#: src/bz-data-graph.vala:243 src/context-tile-callbacks.c:82
+#, c-format
+msgid "%.*fK"
+msgstr ""
+
+#. TRANSLATORS: label prefix shown in graph tooltips, for example: "Installs: 42"
+#: src/bz-data-graph.vala:481
+msgid "Installs:"
+msgstr "Asennuksia:"
+
 #: src/bz-developer-badge.c:94 src/bz-developer-badge.c:98
 msgid "Not Verified"
 msgstr "Ei vahvistettu"
 
 #: src/bz-developer-badge.c:213
 msgid "Developer information not available."
-msgstr ""
+msgstr "Kehittäjän tietoja ei ole saatavilla."
 
 #: src/bz-developer-badge.c:219 src/bz-developer-badge.c:233
 #, c-format
-msgid ""
-"The ownership of the %s app ID has not been verified and it may be a "
-"community package."
-msgstr ""
+msgid "The ownership of the %s app ID has not been verified and it may be a community package."
+msgstr "Sovellustunnisteen %s omistajuutta ei ole vahvistettu, ja se on mahdollisesti yhteisöpaketti."
 
 #: src/bz-developer-badge.c:237
 #, c-format
-msgid ""
-"The ownership of the %s app ID has been manually verified by the Flathub "
-"team."
-msgstr ""
+msgid "The ownership of the %s app ID has been manually verified by the Flathub team."
+msgstr "Sovellustunnisteen %s omistajuus on vahvistettu Flathub-tiimin toimesta."
 
 #: src/bz-developer-badge.c:253
 #, c-format
-msgid ""
-"The ownership of the %1$s app ID has been verified by <b>%2$s</b> on "
-"<b>%3$s</b>."
-msgstr ""
+msgid "The ownership of the %1$s app ID has been verified by <b>%2$s</b> on <b>%3$s</b>."
+msgstr "Sovellustunnisteen %1$s omistajuuden on vahvistanut <b>%2$s</b> <b>%3$s</b>issa."
 
 #: src/bz-developer-badge.c:260
 #, c-format
@@ -987,9 +1018,27 @@ msgstr ""
 #: src/bz-developer-badge.c:264
 #, c-format
 msgid "The ownership of the %s app ID has been verified."
-msgstr ""
+msgstr "Sovellustunnisteen %s omistajuus on vahvistettu."
 
-#: src/bz-donations-dialog.blp:7
+#. Translators: A row of the install statistics, for example: Fedora, 28%
+#: src/bz-distro-chart.vala:40
+#, c-format
+msgid "%s, %s"
+msgstr "%s, %s"
+
+#. Translators: Shown for values smaller than 1 percent
+#: src/bz-distro-chart.vala:161
+msgid "<1%"
+msgstr "<1%"
+
+#. Translators: A percentage, for example: 42%
+#: src/bz-distro-chart.vala:163
+#, c-format
+msgid "%.0f%%"
+msgstr "%.0f% %"
+
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-donations-dialog.blp:8
 msgid "Bazaar Release"
 msgstr "Bazaar-julkaisu"
 
@@ -1001,131 +1050,111 @@ msgstr "Julkaisutiedot kokonaisuudessaan"
 msgid "This release was made possible by users like you!"
 msgstr "Tämän julkaisun mahdollisti kaltaisesi käyttäjät!"
 
-#: src/bz-donations-dialog.blp:121
-msgid ""
-"I love making Bazaar, but I cannot do it alone. Help support further "
-"development by donating on Ko-Fi."
-msgstr ""
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-donations-dialog.blp:122
+msgid "I love making Bazaar, but I cannot do it alone. Help support further development by donating on Ko-Fi."
+msgstr "Tykkään todella Bazaarin kehittämisestä, mutta en voi tehdä sitä yksin. Tue kehitystä lahjoittamalla Ko-Fi:ssa."
 
-#: src/bz-donations-dialog.blp:136
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-donations-dialog.blp:137
 msgid "Donate to Bazaar"
 msgstr "Lahjoita Bazaarille"
 
 #. Translators: the %s format specifier will be something along the lines of "0.7.6" etc
-#: src/bz-donations-dialog.c:228
+#: src/bz-donations-dialog.c:227
 #, c-format
 msgid "What's New in %s?"
 msgstr "Mitä uutta %s sisältää?"
 
 #. Translators: this is a release date label, like "Released February 9, 2026"
-#: src/bz-donations-dialog.c:244
+#: src/bz-donations-dialog.c:243
 msgid "Released %B %-e, %Y"
 msgstr "Julkaistu %B %-e, %Y"
 
 #: src/bz-entry-group-util.c:73
 msgid "Choose an Installation"
-msgstr ""
+msgstr "Valitse asennus"
 
 #: src/bz-entry-group-util.c:76
-msgid ""
-"You have multiple versions of this app installed. Which one would you like "
-"to proceed with?"
-msgstr ""
+msgid "You have multiple versions of this app installed. Which one would you like to proceed with?"
+msgstr "Tästä sovelluksesta on asennettu useita versioita. Minkä version osalta edetään?"
 
-#: src/bz-entry-group-util.c:80 src/bz-rich-app-tile.blp:233
-msgid "Cancel"
-msgstr "Peru"
-
-#: src/bz-entry-selection-row.blp:17
-msgid "For This User Only"
-msgstr "Vain tälle käyttäjälle"
-
-#: src/bz-entry-selection-row.c:112
-msgid "this user"
-msgstr ""
-
-#: src/bz-entry-selection-row.c:112
-msgid "all users"
-msgstr ""
-
-#: src/bz-error-dialog.blp:36 src/bz-safety-dialog.blp:100 src/error.c:69
-#: src/error.c:88
+#: src/bz-error-dialog.blp:36 src/bz-safety-dialog.blp:100 src/error.c:69 src/error.c:88 src/update-worker.c:495
 msgid "Details"
-msgstr ""
+msgstr "Yksityiskohdat"
 
 #. TRANSLATORS: tooltip for a button that copies text to the clipboard
 #: src/bz-error-dialog.blp:48
 msgid "Copy"
 msgstr "Kopioi"
 
-#: src/bz-error-dialog.c:56 src/bz-screenshot-page.c:461
-#: src/bz-share-list.c:364
+#: src/bz-error-dialog.c:56 src/bz-screenshot-page.vala:532 src/bz-share-list.vala:58
 msgid "Copied!"
 msgstr "Kopioitu!"
 
-#: src/bz-favorite-button.blp:14
+#: src/bz-favorite-button.blp:13
 msgid "Favorite Count"
 msgstr "Suosikkimäärä"
 
-#: src/bz-favorite-button.c:388
+#: src/bz-favorite-button.c:391
 msgid "Failed to update favorite"
-msgstr ""
+msgstr "Suosikin päivittäminen epäonnistui"
 
-#: src/bz-favorite-button.c:434
+#: src/bz-favorite-button.c:438
 msgid "Log in with Flathub to manage favorites"
 msgstr "Kirjaudu Flathubiin hallinnoidaksesi suosikkejasi"
 
-#: src/bz-favorite-button.c:440
+#: src/bz-favorite-button.c:444
 msgid "Log In"
 msgstr "Kirjaudu sisään"
 
-#: src/bz-favorites-page.blp:5 src/bz-window.blp:345
+#: src/bz-favorites-page.blp:5 src/bz-window.blp:327
 msgid "Favorites"
 msgstr "Suosikit"
 
-#: src/bz-favorites-page.blp:17 src/bz-section-view.blp:87
+#: src/bz-favorites-page.blp:16 src/bz-section-view.blp:87
 msgid "Install All"
 msgstr "Asenna kaikki"
 
-#: src/bz-favorites-page.blp:47
+#: src/bz-favorites-page.blp:46
 msgid "No Favorites"
 msgstr "Ei suosikkeja"
 
-#: src/bz-favorites-page.blp:48
+#: src/bz-favorites-page.blp:47
 msgid "Applications you mark as favorite will appear here"
 msgstr "Suosikeiksi merkitsemäsi sovellukset näkyvät täällä"
 
-#: src/bz-favorites-tile.blp:60
+#: src/bz-favorites-tile.blp:57
 msgid "Support This Application"
 msgstr "Tue tätä sovellusta"
 
-#: src/bz-favorites-tile.blp:109
+#: src/bz-favorites-tile.blp:104
 msgid "Remove From Favorites"
 msgstr "Poista suosikeista"
 
 #: src/bz-favorites-tile.c:353
 msgid "Failed to remove favorite"
-msgstr ""
+msgstr "Suosikin poistaminen epäonnistui"
 
-#: src/bz-featured-carousel.blp:32
+#: src/bz-featured-carousel.blp:33
 msgid "Previous"
 msgstr "Edellinen"
 
-#: src/bz-featured-carousel.blp:55
+#: src/bz-featured-carousel.blp:57
 msgid "Next"
 msgstr "Seuraava"
 
 #: src/bz-flathub-category.c:95
 msgid "Editing"
-msgstr ""
+msgstr "Editointi"
 
 #: src/bz-flathub-category.c:96
 msgid "Midi"
-msgstr ""
+msgstr "MIDI"
 
 #: src/bz-flathub-category.c:97
 msgid "Mixer"
-msgstr ""
+msgstr "Mikseri"
 
 #. Translators: Search suggestion: the english text will be used for the
 #. search regardless of what you put here, so don't worry about the string
@@ -1137,19 +1166,19 @@ msgstr "Musiikki"
 
 #: src/bz-flathub-category.c:99
 msgid "Player"
-msgstr ""
+msgstr "Soitin"
 
 #: src/bz-flathub-category.c:100
 msgid "Recorder"
-msgstr ""
+msgstr "Tallentaja"
 
 #: src/bz-flathub-category.c:101
 msgid "Sequencer"
-msgstr ""
+msgstr "Sekvensseri"
 
 #: src/bz-flathub-category.c:102
 msgid "Tuner"
-msgstr ""
+msgstr "Viritin"
 
 #: src/bz-flathub-category.c:103
 msgid "TV"
@@ -1157,59 +1186,59 @@ msgstr "TV"
 
 #: src/bz-flathub-category.c:108
 msgid "Emulation"
-msgstr ""
+msgstr "Emulaatio"
 
 #: src/bz-flathub-category.c:109
 msgid "Action"
-msgstr ""
+msgstr "Toiminta"
 
 #: src/bz-flathub-category.c:110
 msgid "Adventure"
-msgstr ""
+msgstr "Seikkailu"
 
 #: src/bz-flathub-category.c:111
 msgid "Arcade"
-msgstr ""
+msgstr "Pelihalli"
 
 #: src/bz-flathub-category.c:112
 msgid "Blocks"
-msgstr ""
+msgstr "Palikka"
 
 #: src/bz-flathub-category.c:113
 msgid "Board"
-msgstr ""
+msgstr "Lauta"
 
 #: src/bz-flathub-category.c:114
 msgid "Card"
-msgstr "Korttipelit"
+msgstr "Kortti"
 
 #: src/bz-flathub-category.c:115
 msgid "Kids"
-msgstr "Lastenpelit"
+msgstr "Lapsille"
 
 #: src/bz-flathub-category.c:116
 msgid "Logic"
-msgstr "Logiikkapelit"
+msgstr "Logiikka"
 
 #: src/bz-flathub-category.c:117
 msgid "Role Playing"
-msgstr "Roolipelit"
+msgstr "Rooli"
 
 #: src/bz-flathub-category.c:118
 msgid "Shooter"
-msgstr ""
+msgstr "Ammunta"
 
 #: src/bz-flathub-category.c:119
 msgid "Simulation"
-msgstr ""
+msgstr "Simulaatio"
 
 #: src/bz-flathub-category.c:120
 msgid "Sports"
-msgstr ""
+msgstr "Urheilu"
 
 #: src/bz-flathub-category.c:121
 msgid "Strategy"
-msgstr ""
+msgstr "Strategia"
 
 #: src/bz-flathub-category.c:126
 msgid "Browsers"
@@ -1225,7 +1254,7 @@ msgstr "Sähköposti"
 
 #: src/bz-flathub-category.c:129
 msgid "File Sharing"
-msgstr ""
+msgstr "Tiedostonjako"
 
 #: src/bz-flathub-category.c:134
 msgid "Audio & Video"
@@ -1245,11 +1274,11 @@ msgstr "Kehitystyökalut"
 
 #: src/bz-flathub-category.c:135
 msgid "Develop"
-msgstr ""
+msgstr "Kehitys"
 
 #: src/bz-flathub-category.c:135
 msgid "More Developer Tools"
-msgstr ""
+msgstr "Lisää kehitystyökaluja"
 
 #: src/bz-flathub-category.c:136
 msgid "Education"
@@ -1257,7 +1286,7 @@ msgstr "Koulutus"
 
 #: src/bz-flathub-category.c:136
 msgid "Learn"
-msgstr ""
+msgstr "Opiskelu"
 
 #: src/bz-flathub-category.c:136
 msgid "More Education"
@@ -1265,11 +1294,11 @@ msgstr "Lisää koulutussovelluksia"
 
 #: src/bz-flathub-category.c:137
 msgid "Gaming"
-msgstr ""
+msgstr "Pelit"
 
 #: src/bz-flathub-category.c:137
 msgid "Play"
-msgstr ""
+msgstr "Pelit"
 
 #: src/bz-flathub-category.c:137
 msgid "More Gaming"
@@ -1281,15 +1310,15 @@ msgstr "Grafiikka ja valokuvaus"
 
 #: src/bz-flathub-category.c:138
 msgid "Create"
-msgstr ""
+msgstr "Luovuus"
 
 #: src/bz-flathub-category.c:138
 msgid "More Graphics & Photography"
-msgstr ""
+msgstr "Lisää grafiikka- ja valokuvasovelluksia"
 
 #: src/bz-flathub-category.c:139
 msgid "Networking"
-msgstr ""
+msgstr "Verkko"
 
 #: src/bz-flathub-category.c:139
 msgid "Internet"
@@ -1297,7 +1326,7 @@ msgstr "Internet"
 
 #: src/bz-flathub-category.c:139
 msgid "More Networking"
-msgstr ""
+msgstr "Lisää verkkosovelluksia"
 
 #: src/bz-flathub-category.c:140
 msgid "Productivity"
@@ -1331,7 +1360,7 @@ msgstr "Lisää järjestelmäsovelluksia"
 msgid "Utilities"
 msgstr "Apuohjelmat"
 
-#: src/bz-flathub-category.c:143 src/bz-flathub-page.blp:436
+#: src/bz-flathub-category.c:143 src/bz-flathub-page.blp:434
 msgid "Tools"
 msgstr "Työkalut"
 
@@ -1339,8 +1368,7 @@ msgstr "Työkalut"
 msgid "More Utilities"
 msgstr "Lisää työkaluja"
 
-#: src/bz-flathub-category.c:144 src/bz-flathub-page.blp:111
-#: src/bz-flathub-page.blp:143
+#: src/bz-flathub-category.c:144 src/bz-flathub-page.blp:106 src/bz-flathub-page.blp:138
 msgid "Trending"
 msgstr "Nousussa"
 
@@ -1348,8 +1376,7 @@ msgstr "Nousussa"
 msgid "More Trending"
 msgstr "Lisää nousussa olevia"
 
-#: src/bz-flathub-category.c:145 src/bz-flathub-page.blp:117
-#: src/bz-flathub-page.blp:176
+#: src/bz-flathub-category.c:145 src/bz-flathub-page.blp:112 src/bz-flathub-page.blp:173
 msgid "Popular"
 msgstr "Suositut"
 
@@ -1357,11 +1384,11 @@ msgstr "Suositut"
 msgid "More Popular"
 msgstr "Lisää suosittuja"
 
-#: src/bz-flathub-category.c:146 src/bz-flathub-page.blp:165
+#: src/bz-flathub-category.c:146 src/bz-flathub-page.blp:161
 msgid "Recently Added"
 msgstr "Äskettäin lisätty"
 
-#: src/bz-flathub-category.c:146 src/bz-flathub-page.blp:123
+#: src/bz-flathub-category.c:146 src/bz-flathub-page.blp:118
 msgid "New"
 msgstr "Uutta"
 
@@ -1369,11 +1396,11 @@ msgstr "Uutta"
 msgid "More New"
 msgstr "Lisää uutta"
 
-#: src/bz-flathub-category.c:147 src/bz-flathub-page.blp:154
+#: src/bz-flathub-category.c:147 src/bz-flathub-page.blp:149
 msgid "Recently Updated"
 msgstr "Äskettäin lisätty"
 
-#: src/bz-flathub-category.c:147 src/bz-flathub-page.blp:129
+#: src/bz-flathub-category.c:147 src/bz-flathub-page.blp:124
 msgid "Updated"
 msgstr "Päivitetty"
 
@@ -1405,144 +1432,151 @@ msgstr "KDE-sovellukset"
 msgid "More KDE Apps"
 msgstr "Lisää KDE-sovelluksia"
 
-#: src/bz-flathub-category.c:151 src/bz-flathub-page.blp:418
+#: src/bz-flathub-category.c:151
+msgid "Made for COSMIC™"
+msgstr "Tehty COSMIC™:ille"
+
+#: src/bz-flathub-category.c:151
+msgid "For COSMIC™"
+msgstr "COSMIC™:ille"
+
+#: src/bz-flathub-category.c:151
+msgid "More COSMIC Apps"
+msgstr "Lisää COSMIC-sovelluksia"
+
+#: src/bz-flathub-category.c:152 src/bz-flathub-page.blp:416
 msgid "Games"
 msgstr "Pelit"
 
-#: src/bz-flathub-category.c:151 src/bz-flathub-page.blp:475
+#: src/bz-flathub-category.c:152 src/bz-flathub-page.blp:461
 msgid "More Games"
 msgstr "Lisää pelejä"
 
-#: src/bz-flathub-category.c:152 src/bz-flathub-page.blp:424
+#: src/bz-flathub-category.c:153 src/bz-flathub-page.blp:422
 msgid "Emulators"
 msgstr "Emulaattorit"
 
-#: src/bz-flathub-category.c:152
+#: src/bz-flathub-category.c:153
 msgid "More Emulators"
 msgstr "Lisää emulaattoreita"
 
-#: src/bz-flathub-category.c:153 src/bz-flathub-page.blp:430
+#: src/bz-flathub-category.c:154 src/bz-flathub-page.blp:428
 msgid "Launchers"
 msgstr "Käynnistimet"
 
-#: src/bz-flathub-category.c:153
+#: src/bz-flathub-category.c:154
 msgid "More Game Launchers"
 msgstr "Lisää pelikäynnistimiä"
 
-#: src/bz-flathub-category.c:154
+#: src/bz-flathub-category.c:155
 msgid "Game Tools"
 msgstr "Pelityökalut"
 
-#: src/bz-flathub-category.c:154
+#: src/bz-flathub-category.c:155
 msgid "More Game Tools"
 msgstr "Lisää pelityökaluja"
 
-#: src/bz-flathub-curated-section.c:65
+#: src/bz-flathub-curated-section.vala:41
 msgid "New Year, New Workflows"
 msgstr "Uusi vuosi, uudet työnkulut"
 
-#: src/bz-flathub-curated-section.c:65
+#: src/bz-flathub-curated-section.vala:41
 msgid "Apps to take notes, track tasks, and make plans"
-msgstr ""
-"Sovellukset muistiinpanoihin, tehtävien seuraamiseksi ja suunnitelmien "
-"tekemiseksi"
+msgstr "Sovellukset muistiinpanoihin, tehtävien seuraamiseksi ja suunnitelmien tekemiseksi"
 
-#: src/bz-flathub-curated-section.c:66
+#: src/bz-flathub-curated-section.vala:42
 msgid "Staff Picks"
 msgstr "Toimituksen valinnat"
 
-#: src/bz-flathub-curated-section.c:66
+#: src/bz-flathub-curated-section.vala:42
 msgid "Apps we love right now"
 msgstr "Rakastamamme sovellukset juuri nyt"
 
-#: src/bz-flathub-curated-section.c:67
+#: src/bz-flathub-curated-section.vala:43
 msgid "Get Creative"
 msgstr "Vapauta luovuutesi"
 
-#: src/bz-flathub-curated-section.c:67
+#: src/bz-flathub-curated-section.vala:43
 msgid "Essential apps for drawing, editing photos, and digital design"
-msgstr ""
-"Tärkeimmät sovellukset piirtämiseen, valokuvien muokkaamiseen ja "
-"digitaaliseen suunnitteluun"
+msgstr "Tärkeimmät sovellukset piirtämiseen, valokuvien muokkaamiseen ja digitaaliseen suunnitteluun"
 
-#: src/bz-flathub-curated-section.c:68
+#: src/bz-flathub-curated-section.vala:44
 msgid "Build Native Apps"
 msgstr "Rakenna natiivisovelluksia"
 
-#: src/bz-flathub-curated-section.c:68
+#: src/bz-flathub-curated-section.vala:44
 msgid "Develop apps that feel at home on your system"
 msgstr "Kehitä järjestelmällesi ominaisia sovelluksia"
 
-#: src/bz-flathub-curated-section.c:69
+#: src/bz-flathub-curated-section.vala:45
 msgid "Stay in Touch"
 msgstr "Pysy yhteydessä"
 
-#: src/bz-flathub-curated-section.c:69
+#: src/bz-flathub-curated-section.vala:45
 msgid "Essential collaboration and communication apps"
 msgstr "Tärkeimmät yhteistyö- ja yhteydenpitosovellukset"
 
-#: src/bz-flathub-curated-section.c:70
+#: src/bz-flathub-curated-section.vala:46
 msgid "Ready for Vacations"
 msgstr "Valmis lomaan"
 
-#: src/bz-flathub-curated-section.c:70
+#: src/bz-flathub-curated-section.vala:46
 msgid "Maps, transit, weather, and trip planning apps"
 msgstr "Kartat, kulkeminen, sää ja matkasuunnittelun sovellukset"
 
-#: src/bz-flathub-curated-section.c:71
+#: src/bz-flathub-curated-section.vala:47
 msgid "Smarter Every Day"
 msgstr "Päivittäistä oppimista"
 
-#: src/bz-flathub-curated-section.c:71
+#: src/bz-flathub-curated-section.vala:47
 msgid "Apps to help you study, research, and write"
 msgstr "Sovellukset opiskeluun, tutkimukseen ja kirjoittamiseen"
 
-#: src/bz-flathub-curated-section.c:72
+#: src/bz-flathub-curated-section.vala:48
 msgid "Get Cozy"
 msgstr "Ole kotoisasti"
 
-#: src/bz-flathub-curated-section.c:72
+#: src/bz-flathub-curated-section.vala:48
 msgid "Great apps for reading, watching movies, and playing games"
-msgstr ""
-"Loistavia sovelluksia lukemiseen, elokuvien katsomiseen ja pelien pelaamiseen"
+msgstr "Loistavia sovelluksia lukemiseen, elokuvien katsomiseen ja pelien pelaamiseen"
 
-#: src/bz-flathub-curated-section.c:73
+#: src/bz-flathub-curated-section.vala:49
 msgid "Web Developer Essentials"
 msgstr "Web-kehittäjän tärkeimmät"
 
-#: src/bz-flathub-curated-section.c:73
+#: src/bz-flathub-curated-section.vala:49
 msgid "Making websites is more fun with these apps"
 msgstr "Sivustojen tekeminen on hauskempaa näillä sovelluksilla"
 
-#: src/bz-flathub-curated-section.c:74
+#: src/bz-flathub-curated-section.vala:50
 msgid "Take Better Notes"
 msgstr "Tee parempia muistiinpanoja"
 
-#: src/bz-flathub-curated-section.c:74
+#: src/bz-flathub-curated-section.vala:50
 msgid "Find your new favorite note taking tool"
 msgstr "Löydä uusi suosikkisovellus muistiipanojen tekemiseen"
 
-#: src/bz-flathub-curated-section.c:75
+#: src/bz-flathub-curated-section.vala:51
 msgid "Get Focused"
 msgstr "Keskity"
 
-#: src/bz-flathub-curated-section.c:75
+#: src/bz-flathub-curated-section.vala:51
 msgid "Great apps for task management"
 msgstr "Erinomaisia sovelluksia tehtävienhallintaan"
 
-#: src/bz-flathub-curated-section.c:76
+#: src/bz-flathub-curated-section.vala:52
 msgid "Make Some Noise"
 msgstr "Pidä hieman meteliä"
 
-#: src/bz-flathub-curated-section.c:76
+#: src/bz-flathub-curated-section.vala:52
 msgid "Apps for creating and producing music"
 msgstr "Sovellukset musiikin luomiseen ja tuottamiseen"
 
-#: src/bz-flathub-curated-section.c:77
+#: src/bz-flathub-curated-section.vala:53
 msgid "Get To Work"
 msgstr "Töiden pariin"
 
-#: src/bz-flathub-curated-section.c:77
+#: src/bz-flathub-curated-section.vala:53
 msgid "Essential office apps"
 msgstr "Tärkeimmät toimistosovellukset"
 
@@ -1552,7 +1586,7 @@ msgstr "Flathubia ei ole lisätty"
 
 #: src/bz-flathub-page.blp:23
 msgid "The Flathub remote was not found on any of your Flatpak installations"
-msgstr ""
+msgstr "Flathub-etävarastoa ei löytynyt yhdestäkään Flatpak-asennuksesta"
 
 #: src/bz-flathub-page.blp:32
 msgid "Can't Reach Flathub"
@@ -1560,7 +1594,7 @@ msgstr "Flathubiin ei saatu yhteyttä"
 
 #: src/bz-flathub-page.blp:33
 msgid "You can still manage and search for apps."
-msgstr ""
+msgstr "Voit silti hallita ja etsiä sovelluksia."
 
 #: src/bz-flathub-page.blp:39
 msgid "Search Apps"
@@ -1570,130 +1604,117 @@ msgstr "Etsi sovelluksia"
 msgid "Reconnect"
 msgstr "Yhdistä uudelleen"
 
-#: src/bz-flathub-page.blp:204
+#: src/bz-flathub-page.blp:207
 msgid "App of the Day"
 msgstr "Päivän sovellus"
 
-#: src/bz-flathub-page.blp:267
+#: src/bz-flathub-page.blp:272
 msgid "On the Go"
 msgstr "Matkassa"
 
-#: src/bz-flathub-page.blp:279
+#: src/bz-flathub-page.blp:284
 msgid "Apps for your Linux phones and tablets"
 msgstr "Sovelluksia Linux-puhelimille ja -tableteille"
 
-#: src/bz-flathub-page.blp:290 src/bz-flathub-page.blp:322
+#: src/bz-flathub-page.blp:295 src/bz-flathub-page.blp:318
 msgid "More Mobile Apps"
 msgstr "Lisää mobiilisovelluksia"
 
-#: src/bz-flathub-page.blp:380
+#: src/bz-flathub-page.blp:378
 msgid "We​ ♥​ Games"
 msgstr "Me ♥​ pelejä"
 
-#: src/bz-flathub-page.blp:393
+#: src/bz-flathub-page.blp:391
 msgid "Games and apps to run your favorite titles"
 msgstr "Pelejä ja sovelluksia suosikkipeliesi pelaamiseen"
 
-#: src/bz-full-view.blp:33
-msgid "No Results"
-msgstr "Ei tuloksia"
-
-#: src/bz-full-view.blp:34
-msgid "Try a different search query"
-msgstr "Kokeile eri hakuehtoja"
-
-#: src/bz-full-view.blp:103
-msgid ""
-"This is a local preview, some details may differ from the published listing"
+#: src/bz-full-view.blp:94
+msgid "This is a local preview, some details may differ from the published listing"
 msgstr ""
 
-#: src/bz-full-view.blp:106
+#: src/bz-full-view.blp:97
 msgid "Preview Store Appearance"
 msgstr ""
 
-#: src/bz-full-view.blp:233
+#: src/bz-full-view.blp:223
 msgid "_Support"
 msgstr "_Tue"
 
-#: src/bz-full-view.blp:458
-msgid ""
-"This app uses a runtime that no longer receives updates or security fixes. "
-"It may become unsafe to use."
+#: src/bz-full-view.blp:452
+msgid "This app uses a runtime that no longer receives updates or security fixes. It may become unsafe to use."
 msgstr ""
+"Tämä sovellus käyttää suorituksenaikaista versiota, joka ei enää saa päivityksiä tai tietoturvakorjauksia. Sen käyttö "
+"voi muuttua vaaralliseksi."
 
-#: src/bz-full-view.blp:536
+#: src/bz-full-view.blp:530
 msgid "Trash Data"
-msgstr ""
+msgstr "Siirrä data roskakoriin"
 
-#: src/bz-full-view.blp:599
+#: src/bz-full-view.blp:627
 msgid "Add-ons"
 msgstr "Lisäosat"
 
-#: src/bz-full-view.blp:634
+#: src/bz-full-view.blp:662
 msgid "More Add-Ons"
 msgstr "Lisää lisäosia"
 
-#: src/bz-full-view.blp:645
+#: src/bz-full-view.blp:673
 msgid "Links"
 msgstr "Linkit"
 
-#: src/bz-full-view.blp:676
+#: src/bz-full-view.blp:704
 msgid "Similar Apps"
 msgstr "Samankaltaiset sovellukset"
 
 #: src/bz-full-view.c:181
 msgid "No URL"
-msgstr ""
+msgstr "Ei URL-osoitetta"
 
 #: src/bz-full-view.c:199
-msgid ""
-"This app has a FLOSS license, meaning the source code can be audited for "
-"safety."
-msgstr ""
+msgid "This app has a FLOSS license, meaning the source code can be audited for safety."
+msgstr "Tällä sovelluksella on FLOSS-lisenssi, eli lähdekoodi on auditoitavissa turvallisuuden takaamiseksi."
 
 #: src/bz-full-view.c:200
 msgid ""
-"This app has a proprietary license, meaning the source code is developed "
-"privately and cannot be audited by an independent third party."
+"This app has a proprietary license, meaning the source code is developed privately and cannot be audited by an "
+"independent third party."
 msgstr ""
+"Tällä sovelluksella on omisteinen lisenssi. Se tarkoittaa, että lähdekoodia kehitetään yksityisesti, eikä sitä voi "
+"auditoida itsenäinen kolmas osapuoli."
 
 #: src/bz-full-view.c:207
-msgid "More Apps"
-msgstr "Lisää sovelluksia"
+msgid "Other Apps From This Developer"
+msgstr "Muut tämän kehittäjän sovellukset"
 
 #: src/bz-full-view.c:208
 #, c-format
-msgid "More Apps by %s"
-msgstr "Lisää sovelluksia kehittäjältä %s"
-
-#: src/bz-full-view.c:215
-msgid "Other Apps by this Developer"
-msgstr "Muut tämän kehittäjän sovellukset"
-
-#: src/bz-full-view.c:217 src/bz-full-view.c:309
-#, c-format
-msgid "Other Apps by %s"
+msgid "Other Apps From %s"
 msgstr "Muut kehittäjän %s sovellukset"
 
-#: src/bz-full-view.c:226
+#: src/bz-full-view.c:223
 #, c-format
 msgid "%s is not installed, but it still has <b>%s</b> of data present."
-msgstr ""
+msgstr "%s ei ole asennettu, mutta siitä on vielä <b>%s</b> dataa jäljellä."
 
-#: src/bz-full-view.c:311
-msgid "Other Apps"
-msgstr "Muut sovellukset"
+#: src/bz-full-view.c:305
+#, c-format
+msgid "Apps by %s"
+msgstr "Kehittäjän %s sovellukset"
 
-#: src/bz-full-view.c:313
+#: src/bz-full-view.c:307
+msgid "Apps by This Developer"
+msgstr "Kehittäjän sovellukset"
+
+#: src/bz-full-view.c:309
 #, c-format
 msgid "%d Application"
 msgid_plural "%d Applications"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d sovellus"
+msgstr[1] "%d sovellusta"
 
-#: src/bz-full-view.c:470 src/bz-user-data-tile.c:160
+#: src/bz-full-view.c:463 src/bz-user-data-tile.c:160
 msgid "Failed to Remove User Data"
-msgstr ""
+msgstr "Käyttäjädatan poistaminen epäonnistui"
 
 #: src/bz-hardware-support-dialog.blp:7 src/bz-hardware-support-dialog.blp:31
 msgid "Hardware Support"
@@ -1713,11 +1734,11 @@ msgstr "Suosittelee näppäimistöä"
 
 #: src/bz-hardware-support-dialog.c:66
 msgid "Supports keyboards"
-msgstr "Tukee näppäimistöjä"
+msgstr "Tukee näppäimistöä"
 
 #: src/bz-hardware-support-dialog.c:67
 msgid "Unknown support for keyboards"
-msgstr ""
+msgstr "Näppäimistötuesta ei ole tietoa"
 
 #: src/bz-hardware-support-dialog.c:69
 msgid "Mouse support"
@@ -1737,7 +1758,7 @@ msgstr "Tukee hiirtä ja osoitinlaitteita"
 
 #: src/bz-hardware-support-dialog.c:74
 msgid "Unknown support for mice or pointing devices"
-msgstr ""
+msgstr "Hiirten ja osoitinlaitteiden tuesta ei ole tietoa"
 
 #: src/bz-hardware-support-dialog.c:76
 msgid "Touchscreen support"
@@ -1753,11 +1774,11 @@ msgstr "Suosittelee kosketusnäyttöä"
 
 #: src/bz-hardware-support-dialog.c:80
 msgid "Supports touchscreens"
-msgstr "Tukee kosketusnäyttöjä"
+msgstr "Tukee kosketusnäyttöä"
 
 #: src/bz-hardware-support-dialog.c:81
 msgid "Unknown support for touchscreens"
-msgstr ""
+msgstr "Kosketusnäytön tuesta ei ole tietoa"
 
 #: src/bz-hardware-support-dialog.c:160
 msgid "Mobile support"
@@ -1769,7 +1790,7 @@ msgstr "Toimii mobiililaitteilla"
 
 #: src/bz-hardware-support-dialog.c:161
 msgid "May not work well on mobile devices"
-msgstr ""
+msgstr "Ei välttämättä toimi hyvin mobiililaitteilla"
 
 #: src/bz-hardware-support-dialog.c:166
 msgid "Desktop support"
@@ -1777,7 +1798,7 @@ msgstr "Työpöytätuki"
 
 #: src/bz-hardware-support-dialog.c:167
 msgid "Works well on large screens"
-msgstr ""
+msgstr "Toimii hyvin suurella näytöllä"
 
 #: src/bz-hardware-support-dialog.c:201
 #, c-format
@@ -1789,52 +1810,48 @@ msgstr "%s toimii parhaiten tietynlaisella laitteistolla"
 msgid "%s works on most devices"
 msgstr "%s toimii useimmilla laitteilla"
 
-#: src/bz-inspector.blp:23
-msgid "Inspector Menu"
-msgstr ""
-
-#: src/bz-install-controls.blp:58
-msgid "_Open"
-msgstr "_Avaa"
-
-#: src/bz-install-controls.blp:73 src/bz-install-controls.blp:128
-msgid "Uninstall Application"
-msgstr "Poista sovelluksen asennus"
-
-#: src/bz-install-controls.blp:83 src/bz-transaction-dialog.c:230
-msgid "_Remove"
-msgstr "_Poista"
-
-#: src/bz-install-controls.blp:115 src/bz-updates-card.c:168
-#: src/bz-updates-card.c:187
-msgid "Update"
-msgstr "Päivitä"
-
-#: src/bz-install-controls.blp:138 src/bz-installed-tile.blp:109
-msgid "Remove"
-msgstr "Poista"
-
-#: src/bz-install-controls.c:638
-#, c-format
-msgid "Install %s from %s"
-msgstr ""
-
-#: src/bz-install-controls.c:640
-#, c-format
-msgid "Install %s"
-msgstr "Asenna %s"
-
-#: src/bz-install-controls.wdgt:32
+#: src/bz-install-controls.blp:57
 msgctxt "Install Controls"
 msgid "Cancel"
 msgstr "Peru"
 
-#: src/bz-install-controls.wdgt:35
+#: src/bz-install-controls.blp:65
 msgctxt "Install Controls"
 msgid "Cancelling"
 msgstr "Perutaan"
 
-#: src/bz-installed-tile.blp:80
+#: src/bz-install-controls.blp:94
+msgid "_Open"
+msgstr "_Avaa"
+
+#: src/bz-install-controls.blp:107 src/bz-install-controls.blp:160
+msgid "Uninstall Application"
+msgstr "Poista sovelluksen asennus"
+
+#: src/bz-install-controls.blp:117 src/bz-remotes-dialog.blp:123 src/bz-remotes-dialog.vala:180
+#: src/bz-transaction-dialog.c:200
+msgid "_Remove"
+msgstr "_Poista"
+
+#: src/bz-install-controls.blp:148 src/bz-updates-card.vala:178 src/bz-updates-card.vala:201
+msgid "Update"
+msgstr "Päivitä"
+
+#: src/bz-install-controls.blp:170 src/bz-installed-tile.blp:106
+msgid "Remove"
+msgstr "Poista"
+
+#: src/bz-install-controls.vala:306
+#, c-format
+msgid "Install %s from %s"
+msgstr "Asenna %s lähteestä %s"
+
+#: src/bz-install-controls.vala:306
+#, c-format
+msgid "Install %s"
+msgstr "Asenna %s"
+
+#: src/bz-installed-tile.blp:77
 msgid "Donate"
 msgstr "Lahjoita"
 
@@ -1848,7 +1865,7 @@ msgstr "Sovelluksia ei löytynyt"
 
 #: src/bz-library-page.blp:49
 msgid "Search Store Instead"
-msgstr ""
+msgstr "Etsi sen sijaan kaupasta"
 
 #: src/bz-library-page.blp:86
 msgid "Pending Updates"
@@ -1856,56 +1873,56 @@ msgstr "Odottavat päivitykset"
 
 #: src/bz-library-page.blp:113
 msgid "Downloads"
-msgstr ""
+msgstr "Lataukset"
 
 #: src/bz-library-page.blp:156
 msgid "Recently Uninstalled"
-msgstr ""
+msgstr "Äskettäin poistettu"
 
 #: src/bz-library-page.blp:207
 msgid "Clear Finished Tasks"
-msgstr ""
+msgstr "Tyhjennä valmistuneet tehtävät"
 
 #: src/bz-library-page.blp:234
 msgid "Sort Options"
-msgstr ""
+msgstr "Järjestysvalinnat"
 
-#: src/bz-library-page.blp:293
+#: src/bz-library-page.blp:298
 msgid "Sort By"
-msgstr ""
+msgstr "Järjestä"
 
-#: src/bz-library-page.blp:307
+#: src/bz-library-page.blp:312
 msgid "Name"
 msgstr "Nimi"
 
-#: src/bz-library-page.blp:313
+#: src/bz-library-page.blp:318
 msgid "Size"
 msgstr "Koko"
 
-#: src/bz-library-page.c:181
+#: src/bz-library-page.c:184
 #, c-format
 msgid "No matches found for \"%s\" in the list of installed apps"
-msgstr ""
+msgstr "Asennettujen sovellusten luettelosta ei löytynyt mitään haulla \"%s\""
 
-#: src/bz-library-page.c:194 src/bz-updates-card.c:437
+#: src/bz-library-page.c:197 src/bz-updates-card.vala:51
 #, c-format
 msgid "%u Available Update"
 msgid_plural "%u Available Updates"
 msgstr[0] "%u päivitys saatavilla"
 msgstr[1] "%u päivitystä saatavilla"
 
-#: src/bz-library-page.c:204
+#: src/bz-library-page.c:207
 #, c-format
 msgid "%u Installed App"
 msgid_plural "%u Installed Apps"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u asennettu sovellus"
+msgstr[1] "%u asennettua sovellusta"
 
-#: src/bz-library-page.c:629 src/bz-search-page.c:786
+#: src/bz-library-page.c:664 src/bz-search-page.c:858
 msgid "No applications found"
 msgstr "Sovelluksia ei löytynyt"
 
-#: src/bz-library-page.c:629 src/bz-search-page.c:788
+#: src/bz-library-page.c:664 src/bz-search-page.c:861
 #, c-format
 msgid "One application found"
 msgid_plural "%u applications found"
@@ -1928,11 +1945,11 @@ msgstr "Tuntematon lisenssi"
 msgid "Community Built"
 msgstr "Yhteisön tekemä"
 
-#: src/bz-license-dialog.c:133 src/context-tile-callbacks.c:289
+#: src/bz-license-dialog.c:133 src/context-tile-callbacks.c:296
 msgid "Proprietary"
 msgstr "Omisteinen"
 
-#: src/bz-license-dialog.c:135 src/context-tile-callbacks.c:291
+#: src/bz-license-dialog.c:135 src/context-tile-callbacks.c:298
 msgid "Special License"
 msgstr "Erikoislisenssi"
 
@@ -1942,28 +1959,36 @@ msgid ""
 "\n"
 "You can participate and help make it even better."
 msgstr ""
+"Tätä sovellusta kehittää avoimesti kansainvälinen yhteisö.\n"
+"\n"
+"Voit osallistua ja tehdä sovelluksesta entistä paremman."
 
 #: src/bz-license-dialog.c:206
 msgid "The license of this app is not known"
-msgstr "Tällä sovelluksella on tuntematon lisenssi"
+msgstr "Tämän sovelluksen lisenssi ei ole tunnettu"
 
 #: src/bz-license-dialog.c:212
 #, c-format
 msgid ""
-"This app is developed in the open by an international community, and "
-"released under the %s license.\n"
+"This app is developed in the open by an international community, and released under the %s license.\n"
 "\n"
 "You can participate and help make it even better."
 msgstr ""
+"Tätä sovellusta kehittää kansainvälinen yhteisö, ja sen lisenssi on %s.\n"
+"\n"
+"Voit osallistua ja tehdä sovelluksesta entistä paremman."
 
 #: src/bz-license-dialog.c:220
 msgid ""
-"This app is not developed in the open, so only its developers know how it "
-"works. It may be insecure in ways that are hard to detect, and it may change "
-"without oversight.\n"
+"This app is not developed in the open, so only its developers know how it works. It may be insecure in ways that are "
+"hard to detect, and it may change without oversight.\n"
 "\n"
 "You may or may not be able to contribute to this app."
 msgstr ""
+"Tätä sovellusta ei kehitetä avoimesti, joten vain sovelluksen kehittäjät tietävät miten se toimii. Sovellus saattaa "
+"muuttua yllättäen, ja tietoturvan tason määrittäminen on vaikeaa.\n"
+"\n"
+"Et välttämättä voi osallistua tai vaikuttaa sovelluksen kehitykseen."
 
 #: src/bz-license-dialog.c:226
 #, c-format
@@ -1972,9 +1997,11 @@ msgid ""
 "\n"
 "You may or may not be able to contribute to this app."
 msgstr ""
+"Tätä sovellusta kehitetään erikoislisenssillä %s.\n"
+"\n"
+"Et välttämättä voi osallistua tai vaikuttaa sovelluksen kehitykseen."
 
-#: src/bz-license-dialog.c:345 src/bz-license-dialog.c:364
-#: src/bz-safety-dialog.blp:103
+#: src/bz-license-dialog.c:346 src/bz-license-dialog.c:365 src/bz-safety-dialog.blp:103
 msgid "License"
 msgstr "Lisenssi"
 
@@ -1988,8 +2015,7 @@ msgstr "Jokin meni pieleen"
 
 #: src/bz-login-page.blp:46
 msgid "Log in to sync your favorited apps across devices"
-msgstr ""
-"Kirjaudu sisään synkronoidaksesi suosikkisovelluksesi laitteiden välillä"
+msgstr "Kirjaudu sisään synkronoidaksesi suosikkisovelluksesi laitteiden välillä"
 
 #: src/bz-login-page.blp:113
 msgid "Finish"
@@ -2005,9 +2031,7 @@ msgid "Add Icon to Metainfo Preview?"
 msgstr ""
 
 #: src/bz-metainfo-preview.c:108
-msgid ""
-"Metainfo files don't include app icons by themselves. Would you like to "
-"select one manually?"
+msgid "Metainfo files don't include app icons by themselves. Would you like to select one manually?"
 msgstr ""
 
 #: src/bz-metainfo-preview.c:111
@@ -2022,27 +2046,66 @@ msgstr "Valitse kuvake"
 msgid "Image Files"
 msgstr "Kuvatiedostot"
 
+#: src/bz-new-permissions-dialog.vala:30
+msgid "New Permissions"
+msgstr "Uudet oikeudet"
+
+#: src/bz-new-permissions-dialog.vala:51
+msgid "_Accept"
+msgstr "_Hyväksy"
+
+#: src/bz-new-permissions-dialog.vala:103
+#, c-format
+msgid "New Permission for %s"
+msgid_plural "New Permissions for %s"
+msgstr[0] "Uusi oikeus sovellukselle %s"
+msgstr[1] "Uusia oikeuksia sovellukselle %s"
+
+#: src/bz-new-permissions-dialog.vala:108
+msgid "This update requires the following additional permission"
+msgid_plural "This update requires the following additional permissions"
+msgstr[0] "Tämä päivitys vaatii uuden oikeuden"
+msgstr[1] "Tämä päivitys vaatii uusia oikeuksia"
+
+#: src/bz-other-sources-list.vala:54
+msgid "User"
+msgstr "Käyttäjä"
+
+#: src/bz-other-sources-list.vala:57
+msgid "Beta"
+msgstr "Beeta"
+
+#: src/bz-other-sources-list.vala:60
+msgid "End-Of-Life"
+msgstr "Käyttöikä loppu"
+
+#. Translators: As in, "1 Install" / "100 Installs"
+#: src/bz-other-sources-list.vala:78 src/bz-world-map.vala:203
+msgid "Install"
+msgid_plural "Installs"
+msgstr[0] "asennus"
+msgstr[1] "asennusta"
+
 #: src/bz-preferences-dialog.blp:19
 msgid "Preferences"
 msgstr "Asetukset"
 
 #: src/bz-preferences-dialog.blp:25
 msgid "Network connection is metered — automatic store data refresh is paused"
-msgstr ""
+msgstr "Verkkoyhteys on käytön mukaan laskutettava — automaattinen kauppadatan virkistäminen on keskeytetty"
 
-#: src/bz-preferences-dialog.blp:26 src/bz-window.blp:243 src/bz-window.blp:254
+#: src/bz-preferences-dialog.blp:26 src/bz-window.blp:225 src/bz-window.blp:236
 msgid "Refresh Manually"
-msgstr "Päivitä manuaalisesti"
+msgstr "Virkistä manuaalisesti"
 
 #: src/bz-preferences-dialog.blp:31
 msgid "App Updates"
 msgstr "Sovelluspäivitykset"
 
 #: src/bz-preferences-dialog.blp:33
-msgid ""
-"Auto-updates will pause on metered networks or when power saving is on to "
-"save data and battery."
+msgid "Auto-updates will pause on metered networks or when power saving is on to save data and battery."
 msgstr ""
+"Automaattiset päivitykset keskeytetään käytön mukaan laskutettavaa verkkoyhteyttä tai virransäästötilaa käytettäessä."
 
 #: src/bz-preferences-dialog.blp:36
 msgid "_Automatic"
@@ -2108,120 +2171,115 @@ msgstr "Piilota sovellukset, jotka eivät enää saa tukea kehittäjiltään"
 msgid "Progress Bar Theme"
 msgstr "Edistymispalkin teema"
 
-#: src/bz-preferences-dialog.c:42
+#: src/bz-preferences-dialog.c:43
 msgid "Accent Color"
 msgstr "Korostusväri"
 
-#: src/bz-preferences-dialog.c:43
+#: src/bz-preferences-dialog.c:44
 msgid "Pride Colors"
 msgstr "Pride-värit"
 
-#: src/bz-preferences-dialog.c:44
+#: src/bz-preferences-dialog.c:45
 msgid "Lesbian Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:45
+#: src/bz-preferences-dialog.c:46
 msgid "Male Homosexual Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:46
+#: src/bz-preferences-dialog.c:47
 msgid "Transgender Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:47
+#: src/bz-preferences-dialog.c:48
 msgid "Nonbinary Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:48
+#: src/bz-preferences-dialog.c:49
 msgid "Bisexual Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:49
+#: src/bz-preferences-dialog.c:50
 msgid "Asexual Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:50
+#: src/bz-preferences-dialog.c:51
 msgid "Pansexual Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:51
+#: src/bz-preferences-dialog.c:52
 msgid "Aromantic Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:52
+#: src/bz-preferences-dialog.c:53
 msgid "Genderfluid Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:53
+#: src/bz-preferences-dialog.c:54
 msgid "Polysexual Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:54
+#: src/bz-preferences-dialog.c:55
 msgid "Omnisexual Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:55
+#: src/bz-preferences-dialog.c:56
 msgid "Aroace Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:56
+#: src/bz-preferences-dialog.c:57
 msgid "Agender Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:57
+#: src/bz-preferences-dialog.c:58
 msgid "Genderqueer Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:58
+#: src/bz-preferences-dialog.c:59
 msgid "Intersex Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:59
+#: src/bz-preferences-dialog.c:60
 msgid "Demigender Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:60
+#: src/bz-preferences-dialog.c:61
 msgid "Biromantic Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:61
+#: src/bz-preferences-dialog.c:62
 msgid "Disability Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:62
+#: src/bz-preferences-dialog.c:63
 msgid "Femboy Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:63
+#: src/bz-preferences-dialog.c:64
 msgid "Neutrois Pride Colors"
 msgstr ""
 
-#: src/bz-preferences-dialog.c:285
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-preferences-dialog.c:287
 msgid "Bazaar needs to run in the background to check for app updates"
-msgstr ""
-"Bazaar tulee olla käynnissä taustalla, jotta se voi tarkistaa sovellusten "
-"päivitykset"
+msgstr "Bazaar tulee olla käynnissä taustalla, jotta se voi tarkistaa sovellusten päivitykset"
 
-#: src/bz-releases-dialog.blp:5 src/bz-updates-card.c:159
+#: src/bz-releases-dialog.blp:5 src/bz-updates-card.vala:167
 msgid "Version History"
 msgstr "Versiohistoria"
 
-#: src/bz-releases-list.blp:27
-msgid "_Version History"
-msgstr "_Versiohistoria"
-
 #. Translators: something happened less than a day ago
-#: src/bz-releases-list.c:122
+#: src/bz-releases-list.c:119
 msgid "Today"
 msgstr "Tänään"
 
 #. Translators: something happened more than a day ago but less than 2 days ago
-#: src/bz-releases-list.c:125
+#: src/bz-releases-list.c:122
 msgid "Yesterday"
 msgstr "Eilen"
 
 #. Translators: something happened days ago
-#: src/bz-releases-list.c:128
+#: src/bz-releases-list.c:125
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -2229,7 +2287,7 @@ msgstr[0] "%d päivä sitten"
 msgstr[1] "%d päivää sitten"
 
 #. Translators: something happened weeks ago
-#: src/bz-releases-list.c:131
+#: src/bz-releases-list.c:128
 #, c-format
 msgid "%d week ago"
 msgid_plural "%d weeks ago"
@@ -2237,7 +2295,7 @@ msgstr[0] "%d viikko sitten"
 msgstr[1] "%d viikkoa sitten"
 
 #. Translators: something happened months ago
-#: src/bz-releases-list.c:134
+#: src/bz-releases-list.c:131
 #, c-format
 msgid "%d month ago"
 msgid_plural "%d months ago"
@@ -2245,7 +2303,7 @@ msgstr[0] "%d kuukausi sitten"
 msgstr[1] "%d kuukautta sitten"
 
 #. Translators: something happened years ago
-#: src/bz-releases-list.c:137
+#: src/bz-releases-list.c:134
 #, c-format
 msgid "%d year ago"
 msgid_plural "%d years ago"
@@ -2254,97 +2312,183 @@ msgstr[1] "%d vuotta sitten"
 
 #. TRANSLATORS: This is the date string with: day number, month name, year.
 #. i.e. "22 March 2026"
-#: src/bz-releases-list.c:155
+#: src/bz-releases-list.c:152
 msgid "%e %B %Y"
-msgstr ""
+msgstr "%e. %Bta %Y"
 
-#: src/bz-releases-list.c:196
+#: src/bz-releases-list.c:193
 #, c-format
 msgid "Version %s"
 msgstr "Versio %s"
 
-#: src/bz-releases-list.c:251
+#: src/bz-releases-list.c:248
 msgid "No details for this release"
 msgstr "Tästä julkaisusta ei ole saatavilla lisätietoja"
 
-#: src/bz-releases-list.c:264
+#: src/bz-releases-list.c:261
 msgid "Get More Information"
+msgstr "Lisätietoja"
+
+#: src/bz-releases-preview.blp:30
+msgid "_Version History"
+msgstr "_Versiohistoria"
+
+#: src/bz-remotes-dialog.blp:5 src/bz-remotes-dialog.blp:24
+msgid "Remotes"
+msgstr "Etätietovarastot"
+
+#: src/bz-remotes-dialog.blp:49
+msgid "System Installation"
+msgstr "Järjestelmäasennus"
+
+#: src/bz-remotes-dialog.blp:50
+msgid "Available to all users on this computer"
+msgstr "Saatavilla kaikille tietokoneen käyttäjille"
+
+#: src/bz-remotes-dialog.blp:55
+msgid "User Installation"
+msgstr "Käyttäjäasennus"
+
+#: src/bz-remotes-dialog.blp:56
+msgid "Only available to you"
+msgstr "Saatavilla vain sinulle"
+
+#: src/bz-remotes-dialog.blp:65
+msgid "Remove Remote"
+msgstr "Poista etätietovarasto"
+
+#: src/bz-remotes-dialog.vala:31
+#, c-format
+#| msgid "Remove %s?"
+msgid "Remove %s"
+msgstr "Poista %s"
+
+#: src/bz-remotes-dialog.vala:42
+msgid "Unused"
+msgstr "Käyttämätön"
+
+#: src/bz-remotes-dialog.vala:42
+#, c-format
+#| msgid "%s Installed"
+msgid "%u app installed"
+msgid_plural "%u apps installed"
+msgstr[0] "%u sovellus asennettu"
+msgstr[1] "%u sovellusta asennettu"
+
+#: src/bz-remotes-dialog.vala:174 src/bz-remotes-dialog.vala:193
+#, c-format
+#| msgid "Remove %s?"
+msgid "Remove “%s”?"
+msgstr "Poistetaanko “%s”?"
+
+#: src/bz-remotes-dialog.vala:176
+msgid "You will no longer be able to install apps from this user remote."
 msgstr ""
 
-#: src/bz-rich-app-tile.blp:218
+#: src/bz-remotes-dialog.vala:177
+msgid "You will no longer be able to install apps from this system remote."
+msgstr ""
+
+#: src/bz-remotes-dialog.vala:194
+#, c-format
+msgid "%u App to Remove"
+msgid_plural "%u Apps to Remove"
+msgstr[0] "%u sovellus poistettavaksi"
+msgstr[1] "%u sovellusta poistettavaksi"
+
+#: src/bz-remotes-dialog.vala:197
+msgid "The app below was installed from this remote and will be removed from your account along with it."
+msgid_plural "These apps were installed from this remote and will be removed from your account along with it."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/bz-remotes-dialog.vala:201
+msgid "The app below was installed from this remote and will be removed for all users along with it."
+msgid_plural "These apps were installed from this remote and will be removed for all users along with it."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/bz-rich-app-tile.blp:217
 msgid "Uninstall"
 msgstr "Poista asennus"
 
 #. Translators: If you can't find a short enough translation, use "/" to use an icon instead.
-#: src/bz-rich-app-tile.c:383
+#: src/bz-rich-app-tile.c:386
 msgid "Get"
-msgstr ""
+msgstr "Hanki"
 
-#: src/bz-safety-dialog.blp:32 src/bz-safety-dialog.c:307
-#: src/safety-calculator.c:161
+#: src/bz-safety-dialog.blp:30 src/bz-safety-dialog.c:237 src/safety-calculator.c:158
 msgid "Arbitrary Permissions"
 msgstr "Mielivaltaiset oikeudet"
 
-#: src/bz-safety-dialog.blp:49
+#: src/bz-safety-dialog.blp:47
 msgid ""
-"This app has a permission that indirectly allows it to grant itself <b>any "
-"other permission it wants</b>, bypassing the Flatpak sandbox.\n"
+"This app has a permission that indirectly allows it to grant itself <b>any other permission it wants</b>, bypassing "
+"the Flatpak sandbox.\n"
 "\n"
-"It can therefore do anything a privileged, non-sandboxed application can do, "
-"such as accessing all your files and connecting to the internet.\n"
+"It can therefore do anything a privileged, non-sandboxed application can do, such as accessing all your files and "
+"connecting to the internet.\n"
 "\n"
-"Viewing the other permissions may still give a better idea of what the app "
-"is likely to do."
+"Viewing the other permissions may still give a better idea of what the app is likely to do."
 msgstr ""
+"Tällä sovelluksella on käyttöoikeus, joka mahdollistaa sen epäsuorasti myöntää itselleen <b>minkä tahansa "
+"käyttöoikeuden</b>, ja siten ohittaa Flatpak-eristyksen.\n"
+"\n"
+"Näin ollen se voi tehdä mitä tahansa etuoikeutettua, mitä eristämättömät sovellukset voivat tehdä, kuten päästä "
+"tiedostoihisi ja yhdistää Internetiin.\n"
+"\n"
+"Muiden käyttöoikeuksien tarkastelu saattaa antaa vihjeitä, mitä sovellus todennäköisesti on aikeissa tehdä."
 
-#: src/bz-safety-dialog.blp:53
+#: src/bz-safety-dialog.blp:51
 msgid "View Other Permissions"
-msgstr ""
+msgstr "Näytä muut oikeudet"
 
 #. TRANSLATORS: short app safety rating label
-#: src/bz-safety-dialog.blp:81 src/context-tile-callbacks.c:402
+#: src/bz-safety-dialog.blp:81 src/context-tile-callbacks.c:409
 msgid "Safe"
 msgstr "Turvallinen"
 
 #: src/bz-safety-dialog.blp:114
 msgid "App ID"
-msgstr ""
+msgstr "Sovelluksen tunniste"
 
 #: src/bz-safety-dialog.blp:124
 msgid "SDK"
-msgstr ""
+msgstr "SDK-ohjelmistokehityspaketti"
 
-#: src/bz-safety-dialog.blp:158
+#: src/bz-safety-dialog.blp:157
 msgid ""
-"This app uses an outdated version of the software platform (SDK) and might "
-"contain bugs or security vulnerabilities which will not be fixed."
+"This app uses an outdated version of the software platform (SDK) and might contain bugs or security vulnerabilities "
+"which will not be fixed."
 msgstr ""
+"Tämä sovellus käyttää vanhentunutta ohjelmistokehityspakettia (SDK), ja se saattaa sisältää ohjelmistovirheitä tai "
+"tietoturvaongelmia, joita ei korjata."
 
-#: src/bz-safety-dialog.c:293 src/bz-safety-dialog.c:326
+#: src/bz-safety-dialog.c:228 src/bz-safety-dialog.c:256
 msgid "Safety"
 msgstr "Turvallisuus"
 
-#: src/bz-safety-dialog.c:386
+#: src/bz-safety-dialog.c:316
 #, c-format
 msgid "%s is Safe"
 msgstr "%s on turvallinen"
 
-#: src/bz-safety-dialog.c:391
+#: src/bz-safety-dialog.c:321
 #, c-format
 msgid "%s has no Unsafe Permissions"
-msgstr ""
+msgstr "%s ei sisällä turvattomia oikeuksia"
 
-#: src/bz-safety-dialog.c:396
+#: src/bz-safety-dialog.c:326
 #, c-format
 msgid "%s is Probably Safe"
 msgstr "%s on luultavasti turvallinen"
 
-#: src/bz-safety-dialog.c:401
+#: src/bz-safety-dialog.c:331
 #, c-format
 msgid "%s is Possibly Unsafe"
 msgstr "%s on mahdollisesti turvaton"
 
-#: src/bz-safety-dialog.c:406
+#: src/bz-safety-dialog.c:336
 #, c-format
 msgid "%s is Unsafe"
 msgstr "%s on turvaton"
@@ -2353,11 +2497,11 @@ msgstr "%s on turvaton"
 msgid "Back"
 msgstr "Takaisin"
 
-#: src/bz-screenshot-page.blp:103
+#: src/bz-screenshot-page.blp:101
 msgid "Previous Screenshot"
 msgstr "Edellinen kuvakaappaus"
 
-#: src/bz-screenshot-page.blp:113
+#: src/bz-screenshot-page.blp:112
 msgid "Next Screenshot"
 msgstr "Seuraava kuvakaappaus"
 
@@ -2365,43 +2509,46 @@ msgstr "Seuraava kuvakaappaus"
 msgid "Copy Image"
 msgstr "Kopioi kuva"
 
-#: src/bz-screenshot-page.blp:192
+#: src/bz-screenshot-page.blp:190
 msgid "Reset View"
-msgstr ""
+msgstr "Palauta oletuskokoon"
 
-#: src/bz-screenshot-page.blp:203
+#: src/bz-screenshot-page.blp:201
 msgid "Zoom Out"
 msgstr "Loitonna"
 
-#: src/bz-screenshot-page.blp:213
+#: src/bz-screenshot-page.blp:211
 msgid "Zoom In"
 msgstr "Lähennä"
+
+#: src/bz-runtime-updates-entry.vala:30 src/bz-updates-card.vala:199
+#, c-format
+msgid "%u Runtime Update"
+msgid_plural "%u Runtime Updates"
+msgstr[0] "%u suoritusaikaisen päivitys"
+msgstr[1] "%u suoritusaikaisen päivitystä"
 
 #: src/bz-screenshots-carousel.blp:6
 msgid "Screenshots Carousel"
 msgstr "Kuvakaappausten karuselli"
 
-#: src/bz-screenshots-carousel.blp:104
+#: src/bz-screenshots-carousel.blp:108
 msgid "No Screenshots"
 msgstr "Ei kuvakaappauksia"
 
-#: src/bz-screenshots-carousel.blp:128
-msgid "Open Screenshot Viewer"
-msgstr ""
-
-#: src/bz-screenshots-carousel.c:308
+#: src/bz-screenshots-carousel.c:304
 #, c-format
 msgid "Screenshot %u %s"
-msgstr ""
+msgstr "Kuvakaappaus %u %s"
 
-#: src/bz-screenshots-carousel.c:310
+#: src/bz-screenshots-carousel.c:306
 #, c-format
 msgid "Screenshot %u"
 msgstr "Kuvakaappaus %u"
 
-#: src/bz-search-bar.blp:55
+#: src/bz-search-bar.blp:41 src/bz-search-bar.blp:51
 msgid "Clear Search"
-msgstr ""
+msgstr "Tyhjennä haku"
 
 #: src/bz-search-filter-popover.blp:18 src/bz-search-page.blp:66
 msgid "Filters"
@@ -2437,28 +2584,28 @@ msgstr "Etsi sovelluksia, pelejä ja ohjelmistoja"
 
 #: src/bz-search-page.blp:52
 msgid "Search Filters"
-msgstr ""
+msgstr "Hakusuodattimet"
 
-#: src/bz-search-page.blp:170
+#: src/bz-search-page.blp:171
 msgid "Browse Categories"
 msgstr "Selaa luokkia"
 
-#: src/bz-search-page.blp:206
-msgid "Categories Unavailable"
-msgstr ""
-
 #: src/bz-search-page.blp:207
-msgid "Search for apps using the search bar above."
-msgstr ""
+msgid "Categories Unavailable"
+msgstr "Luokat ei saatavilla"
 
-#: src/bz-search-page.blp:325
+#: src/bz-search-page.blp:208
+msgid "Search for apps using the search bar above."
+msgstr "Etsi sovelluksia yllä olevan haun avulla."
+
+#: src/bz-search-page.blp:326
 msgid "No Applications Found"
 msgstr "Sovelluksia ei löytynyt"
 
-#: src/bz-search-page.c:249
+#: src/bz-search-page.c:269
 #, c-format
 msgid "No results found for \"%s\" in Flathub"
-msgstr ""
+msgstr "Ei tuloksia haulla \"%s\" Flathubista"
 
 #. Translators: Search suggestion: the english text will be used for the
 #. search regardless of what you put here, so don't worry about the string
@@ -2514,7 +2661,7 @@ msgstr "Viestintä"
 #. etc
 #: src/bz-search-pill-list.c:102
 msgid "Paint"
-msgstr ""
+msgstr "Maalaus"
 
 #. Translators: Search suggestion: the english text will be used for the
 #. search regardless of what you put here, so don't worry about the string
@@ -2538,240 +2685,204 @@ msgstr "Torrent"
 #. etc
 #: src/bz-search-pill-list.c:117
 msgid "Emulator"
-msgstr ""
+msgstr "Emulaattori"
 
-#: src/bz-share-list.c:58
+#: src/bz-share-list.vala:53
+msgid "Copy Link"
+msgstr "Kopioi linkki"
+
+#: src/bz-share-list.vala:101
 msgctxt "Project URL Type"
 msgid "Flathub Page"
 msgstr "Flathub-sivu"
 
-#: src/bz-share-list.c:59
+#: src/bz-share-list.vala:102
 msgctxt "Project URL Type"
 msgid "Project Website"
 msgstr "Projektin sivusto"
 
-#: src/bz-share-list.c:60
+#: src/bz-share-list.vala:103
 msgctxt "Project URL Type"
 msgid "Issue Tracker"
 msgstr "Vianseurantajärjestelmä"
 
-#: src/bz-share-list.c:61
+#: src/bz-share-list.vala:104
 msgctxt "Project URL Type"
 msgid "FAQ"
 msgstr "UKK"
 
-#: src/bz-share-list.c:62
+#: src/bz-share-list.vala:105
 msgctxt "Project URL Type"
 msgid "Help"
 msgstr "Ohje"
 
-#: src/bz-share-list.c:63
+#: src/bz-share-list.vala:106
 msgctxt "Project URL Type"
 msgid "Donate"
 msgstr "Lahjoita"
 
-#: src/bz-share-list.c:64
+#: src/bz-share-list.vala:107
 msgctxt "Project URL Type"
 msgid "Translate"
 msgstr "Käännä"
 
-#: src/bz-share-list.c:65
+#: src/bz-share-list.vala:108
 msgctxt "Project URL Type"
 msgid "Contact"
 msgstr "Yhteys"
 
-#: src/bz-share-list.c:66
+#: src/bz-share-list.vala:109
 msgctxt "Project URL Type"
 msgid "Source Code"
 msgstr "Lähdekoodi"
 
-#: src/bz-share-list.c:67
+#: src/bz-share-list.vala:110
 msgctxt "Project URL Type"
 msgid "Contribute"
 msgstr "Osallistu"
 
-#: src/bz-share-list.c:68
+#: src/bz-share-list.vala:111
 msgctxt "Project URL Type"
 msgid "Manifest"
 msgstr "Manifesti"
 
-#: src/bz-share-list.c:326
-msgid "Copy Link"
-msgstr "Kopioi linkki"
-
 #. TRANSLATORS: page in the statistics dialog
-#: src/bz-stats-dialog.blp:28
+#: src/bz-stats-dialog.blp:30
 msgid "Timeline"
 msgstr "Aikajana"
 
-#. TRANSLATORS: label prefix shown in graph tooltips, for example: "Installs: 42"
-#: src/bz-stats-dialog.blp:48
-msgid "Installs:"
-msgstr "Asennuksia:"
+#. TRANSLATORS: total number of installs of an app, shown in the statistics dialog
+#: src/bz-stats-dialog.blp:49
+msgid "Total"
+msgstr "Yhteensä"
+
+#. TRANSLATORS: installs in the last 7 days, shown in the statistics dialog
+#: src/bz-stats-dialog.blp:80
+msgid "This Week"
+msgstr "Tällä viikolla"
+
+#: src/bz-stats-dialog.blp:117
+msgid "Installs per day"
+msgstr "Asennuksia per päivä"
 
 #. TRANSLATORS: page in the statistics dialog
-#: src/bz-stats-dialog.blp:58
+#: src/bz-stats-dialog.blp:126
 msgid "World"
 msgstr "Maailma"
 
-#: src/bz-stats-dialog.blp:72
+#: src/bz-stats-dialog.blp:139
+msgid "Installs per country"
+msgstr "Asennuksia per maa"
+
+#: src/bz-stats-dialog.blp:144
 msgid "Since 4/15/2024"
 msgstr "15.4.2024 alkaen"
 
-#. Translators: M is the suffix for millions
-#: src/bz-stats-dialog.c:126
-#, c-format
-msgid "%.2fM Total Installs"
-msgstr "%.2fM asennusta yhteensä"
+#: src/bz-stats-dialog.blp:157
+msgid "Distros"
+msgstr "Jakelut"
 
-#. Translators: K is the suffix for thousands
-#: src/bz-stats-dialog.c:129
-#, c-format
-msgid "%.2fK Total Installs"
-msgstr "%.2fK asennusta yhteensä"
+#: src/bz-stats-dialog.blp:183
+msgid "Installs per distro"
+msgstr "Asennuksia per jakelu"
 
-#: src/bz-stats-dialog.c:131
-#, c-format
-msgid "%'d Total Installs"
-msgstr "%'d asennusta yhteensä"
+#: src/bz-stats-dialog.vala:106
+msgid "Last 30 days"
+msgstr "Viimeiset 30 päivää"
 
-#: src/bz-subcategory-list.c:78
+#. Translators: Shown below the install statistics, for example: Last 30 days, 42% of installs don't yet report a distro
+#: src/bz-stats-dialog.vala:108
+#, c-format
+msgid "Last 30 days, %.0f%% of installs don't yet report a distro"
+msgstr "Viimeiset 30 päivää, %.0f% % asennuksista ei vielä ilmoita jakeluaan"
+
+#: src/bz-subcategory-list.c:77
 msgid "No Results Found"
 msgstr "Tuloksia ei löytynyt"
 
-#: src/bz-subcategory-list.c:100
+#: src/bz-subcategory-list.c:99
 msgid "Search failed"
 msgstr "Haku epäonnistui"
 
-#: src/bz-transaction-dialog.c:154
+#: src/bz-transaction-dialog.c:117 src/context-tile-callbacks.c:251 src/context-tile-callbacks.c:256
+#: src/context-tile-callbacks.c:284 src/context-tile-callbacks.c:293
+msgid "Unknown"
+msgstr "Tuntematon"
+
+#: src/bz-transaction-dialog.c:147
 msgid "Keep User Data"
-msgstr ""
+msgstr "Säilytä käyttäjädata"
 
-#: src/bz-transaction-dialog.c:155
+#: src/bz-transaction-dialog.c:148
 msgid "Allow restoring personal settings &amp; content"
-msgstr ""
+msgstr "Salli henkilökohtaisten asetusten ja sisällön palauttaminen"
 
-#: src/bz-transaction-dialog.c:164
+#: src/bz-transaction-dialog.c:157
 msgid "Delete All Data"
-msgstr ""
+msgstr "Poista kaikki data"
 
-#: src/bz-transaction-dialog.c:165
+#: src/bz-transaction-dialog.c:158
 msgid "Permanently erase user data to save space"
-msgstr ""
+msgstr "Poista käyttäjädata pysyvästi tallennustilan säästämiseksi"
 
-#: src/bz-transaction-dialog.c:190
-#, c-format
-msgid "Install %s?"
-msgstr "Asennetaanko %s?"
-
-#: src/bz-transaction-dialog.c:195
-msgid ""
-"Select which version to install. May install additional shared components"
-msgstr ""
-
-#: src/bz-transaction-dialog.c:197
-msgid "May install additional shared components"
-msgstr ""
-
-#: src/bz-transaction-dialog.c:200 src/bz-transaction-dialog.c:229
-#: src/bz-transaction-dialog.c:274 src/bz-transaction-dialog.c:576
-msgid "_Cancel"
-msgstr "_Peru"
-
-#: src/bz-transaction-dialog.c:201
-msgid "_Install"
-msgstr "_Asenna"
-
-#: src/bz-transaction-dialog.c:218
+#: src/bz-transaction-dialog.c:188
 #, c-format
 msgid "Remove %s?"
 msgstr "Poistetaanko %s?"
 
-#: src/bz-transaction-dialog.c:221
+#: src/bz-transaction-dialog.c:191
 msgid "Select which version to remove."
 msgstr "Valitse poistettava versio."
 
-#: src/bz-transaction-dialog.c:223
+#: src/bz-transaction-dialog.c:193
 #, c-format
 msgid "It will not be possible to use %s after it is uninstalled."
 msgstr "Sovellusta %s ei voi käyttää, kun se on poistettu."
 
-#: src/bz-transaction-dialog.c:246
+#: src/bz-transaction-dialog.c:216
 #, c-format
 msgid "“%s” is High Risk"
-msgstr ""
+msgstr "“%s” on korkeariskinen"
 
-#: src/bz-transaction-dialog.c:250
+#: src/bz-transaction-dialog.c:220
 msgid ""
-"This app has full access to your system, including all <b>your files, "
-"browser history, saved passwords</b>, and more. It also has access to the "
-"internet, meaning it could send your data to outside parties.\n"
+"This app has full access to your system, including all <b>your files, browser history, saved passwords</b>, and more. "
+"It also has access to the internet, meaning it could send your data to outside parties.\n"
 "\n"
-"Because the app is proprietary, it can not be audited for what it does with "
-"these permissions."
+"Because the app is proprietary, it can not be audited for what it does with these permissions."
 msgstr ""
+"Tällä sovelluksella on täysi pääsy järjestelmään, mukaan lukien <b>tiedostoihisi, selaushistoriaasi, tallennettuihin "
+"salasanoihin</b> ja niin edelleen. Sillä on pääsy myös Internetiin, mikä mahdollistaa datan lähettämisen kolmansille "
+"osapuolille.\n"
+"\n"
+"Koska tämä sovellus on omisteinen eli suljettu luonteeltaan, sitä ei voi auditoida sen osalta, mitä sovellus tekee "
+"näillä oikeuksilla."
 
-#: src/bz-transaction-dialog.c:259
+#: src/bz-transaction-dialog.c:229
 msgid ""
-"This app uses the legacy X11 windowing system, which allows it to <b>record "
-"all keystrokes, capture screenshots, and monitor other applications</b>. It "
-"also has access to the internet, meaning it could send your data to outside "
+"This app uses the legacy X11 windowing system, which allows it to <b>record all keystrokes, capture screenshots, and "
+"monitor other applications</b>. It also has access to the internet, meaning it could send your data to outside "
 "parties.\n"
 "\n"
-"Because the app is proprietary, it can not be audited for what it does with "
-"these permissions."
+"Because the app is proprietary, it can not be audited for what it does with these permissions."
 msgstr ""
 
-#: src/bz-transaction-dialog.c:275
+#: src/bz-transaction-dialog.c:245
 msgid "_Install Anyway"
 msgstr "_Asenna silti"
 
-#: src/bz-transaction-dialog.c:330
+#: src/bz-transaction-dialog.c:297 src/bz-transaction-dialog.c:325
 msgid "Failed to load transaction dialog"
-msgstr ""
+msgstr "Transaktioikkunan lataaminen epäonnistui"
 
-#: src/bz-transaction-dialog.c:547
-msgid "All apps are already installed"
-msgstr "Kaikki sovellukset on jo asennettu"
-
-#: src/bz-transaction-dialog.c:549
-msgid "_OK"
-msgstr "_OK"
-
-#: src/bz-transaction-dialog.c:565
-#, c-format
-msgid "Install %u App?"
-msgid_plural "Install %u Apps?"
-msgstr[0] "Asennetaanko %u sovellus?"
-msgstr[1] "Asennetaanko %u sovellusta?"
-
-#: src/bz-transaction-dialog.c:573
-msgid ""
-"The following will be installed. Additional shared components may also be "
-"installed"
-msgstr ""
-
-#: src/bz-transaction-dialog.c:574
-#, c-format
-msgid "%d addons will be installed."
-msgstr ""
-
-#: src/bz-transaction-dialog.c:575
-msgid "Additionally, addons will be installed."
-msgstr ""
-
-#: src/bz-transaction-dialog.c:577
-msgid "_Install All"
-msgstr "_Asenna kaikki"
-
-#: src/bz-transaction-manager.c:796
+#: src/bz-transaction-manager.c:835
 #, c-format
 msgid "Finished in %.02f seconds"
 msgstr "Valmistui %.02f sekunnissa"
 
 #: src/bz-transaction-tile.blp:130
 msgid "App Add-On"
-msgstr ""
+msgstr "Sovelluksen lisäosa"
 
 #: src/bz-transaction-tile.blp:159
 msgid "Runtime"
@@ -2781,27 +2892,31 @@ msgstr "Suoritusaikainen"
 msgid "In Queue"
 msgstr "Jonossa"
 
-#: src/bz-transaction-tile.blp:207
+#: src/bz-transaction-tile.blp:211
+msgid "Finishing Up"
+msgstr "Viimeistellään"
+
+#: src/bz-transaction-tile.blp:235
 msgid "Done"
 msgstr "Valmis"
 
-#: src/bz-transaction-tile.blp:231
+#: src/bz-transaction-tile.blp:259
 msgid "Cancelled"
 msgstr "Peruttu"
 
-#: src/bz-transaction-tile.blp:255
+#: src/bz-transaction-tile.blp:283
 msgid "Error"
 msgstr "Virhe"
 
-#: src/bz-transaction-tile.blp:314
+#: src/bz-transaction-tile.blp:341
 msgid "Cancel Transaction"
-msgstr ""
+msgstr "Peru transaktio"
 
-#: src/bz-transaction-tile.blp:324
+#: src/bz-transaction-tile.blp:351
 msgid "Show Details"
 msgstr "Näytä tiedot"
 
-#: src/bz-transaction-tile.blp:439
+#: src/bz-transaction-tile.blp:464
 msgid "Show Error Info"
 msgstr "Näytä virheen tiedot"
 
@@ -2812,58 +2927,67 @@ msgstr "%s vapautettu"
 
 #: src/bz-transaction-tile.c:360 src/bz-transaction-tile.c:363
 msgid "Transaction Error"
-msgstr ""
+msgstr "Transaktiovirhe"
 
-#: src/bz-transaction.c:344
+#: src/bz-transaction.c:345
 msgid "Pending"
 msgstr "Odottaa"
+
+#: src/bz-update-history-dialog.blp:5 src/bz-update-history-dialog.blp:11
+msgid "Installed Updates"
+msgstr "Asennetut päivitykset"
+
+#: src/bz-update-history-dialog.blp:128 src/bz-update-history-dialog.c:99
+msgid "Release Notes"
+msgstr "Julkaisutiedot"
+
+#: src/bz-update-history-dialog.blp:143
+msgid "No Release Info"
+msgstr "Ei julkaisutietoja"
 
 #: src/bz-updates-card.blp:23
 msgid "_Update All"
 msgstr "_Päivitä kaikki"
 
-#: src/bz-updates-card.c:215
-#, c-format
-msgid "%u Runtime Update"
-msgid_plural "%u Runtime Updates"
-msgstr[0] ""
-msgstr[1] ""
+#: src/bz-updates-card.vala:159
+msgid "This update requests new permissions"
+msgstr "Tämä päivitys pyytää uusia oikeuksia"
 
 #: src/bz-user-data-page.blp:5
 msgid "Manage Leftover User Data"
-msgstr ""
+msgstr "Hallitse ylijäämäistä käyttäjädataa"
 
 #: src/bz-user-data-page.blp:32
 msgid "No Leftover User Data Found"
-msgstr ""
+msgstr "Ylijäämäistä käyttäjädataa ei löytynyt"
 
 #: src/bz-user-data-page.blp:33
 msgid "Personal data left behind by apps that were removed will show up here"
-msgstr ""
+msgstr "Henkilökohtainen data, joka on jäänyt jäljelle poistetuista sovelluksista, näkyy täällä"
 
-#: src/bz-user-data-page.c:229
+#: src/bz-user-data-page.c:230
 #, c-format
 msgid "Trashed User Data for %u App"
 msgid_plural "Trashed User Data for %u Apps"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%u sovelluksen käyttäjädata siirretty roskakoriin"
+msgstr[1] "%u sovelluksen käyttäjädata siirretty roskakoriin"
 
-#: src/bz-user-data-page.c:233
+#: src/bz-user-data-page.c:234
 #, c-format
 msgid "Trashed User Data for %s"
 msgstr ""
 
-#: src/bz-user-data-tile.blp:92
+#: src/bz-user-data-tile.blp:91
 msgid "Open User Data Folder"
-msgstr ""
+msgstr "Avaa käyttäjän datakansio"
 
-#: src/bz-user-data-tile.blp:103
+#: src/bz-user-data-tile.blp:102
 msgid "Trash User Data"
-msgstr ""
+msgstr "Siirrä käyttäjädata roskakoriin"
 
 #: src/bz-window.blp:79
 msgid "Refreshing"
-msgstr ""
+msgstr "Virkistetään"
 
 #: src/bz-window.blp:97
 msgid "Curated"
@@ -2880,89 +3004,109 @@ msgstr "Kirjasto"
 
 #: src/bz-window.blp:136
 msgid "Search"
-msgstr "Hae"
+msgstr "Haku"
 
-#: src/bz-window.blp:223
+#: src/bz-window.blp:204
 msgid "Main Menu"
 msgstr "Päävalikko"
 
-#: src/bz-window.blp:234
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.blp:216
 msgid "You are running a new version of Bazaar!"
 msgstr "Käytössäsi on uusi Bazaar-versio!"
 
-#: src/bz-window.blp:235
+#: src/bz-window.blp:217
 msgid "See What's New"
 msgstr "Katso mitä uutta se sisältää"
 
-#: src/bz-window.blp:242
-msgid ""
-"You have a network connection but are viewing a cached version of Flathub"
-msgstr ""
+#: src/bz-window.blp:224
+msgid "You have a network connection but are viewing a cached version of Flathub"
+msgstr "Verkkoyhteys on käytettävissä, mutta katselet välimuistissa olevaa versiota Flathubista"
 
-#: src/bz-window.blp:253
+#: src/bz-window.blp:235
 msgid "Network connection is metered — automatic refreshes disabled"
-msgstr ""
+msgstr "Verkkoyhteyttä laskutetaan käytön mukaan — automaattiset virkistykset pois käytöstä"
 
-#: src/bz-window.blp:289
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.blp:272
 msgid "_Donate to Bazaar"
 msgstr "_Lahjoita Bazaarille"
 
-#: src/bz-window.blp:295
+#: src/bz-window.blp:278
 msgid "_Refresh"
-msgstr "_Päivitä"
+msgstr "_Virkistä"
 
-#: src/bz-window.blp:299
+#: src/bz-window.blp:282
 msgid "_Login With Flathub"
 msgstr "_Kirjaudu Flathubiin"
 
-#: src/bz-window.blp:305
+#: src/bz-window.blp:288
 msgid "_Manage Leftover User Data"
-msgstr ""
+msgstr "_Hallitse ylijäämäistä käyttäjädataa"
 
-#: src/bz-window.blp:311
+#: src/bz-window.blp:293
+msgid "Manage R_emotes"
+msgstr "Hallitse _etätietovarastoja"
+
+#: src/bz-window.blp:300
 msgid "_Preferences"
 msgstr "_Asetukset"
 
-#: src/bz-window.blp:316
+#: src/bz-window.blp:305
 msgid "_Keyboard Shortcuts"
 msgstr "_Pikanäppäimet"
 
-#: src/bz-window.blp:321
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.blp:311
 msgid "_About Bazaar"
 msgstr "_Tietoja - Bazaar"
 
-#: src/bz-window.blp:327
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.blp:318
 msgid "_Quit Bazaar"
 msgstr "_Lopeta Bazaar"
 
-#: src/bz-window.blp:352
+#: src/bz-window.blp:334
 msgid "Log Out"
 msgstr "Kirjaudu ulos"
 
-#. Translators: %s is the title of the current page
-#: src/bz-window.c:395
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating. %s is the title of the current page.
+#: src/bz-window.c:438
 #, c-format
 msgid "Bazaar — %s"
 msgstr "Bazaar — %s"
 
-#: src/bz-window.c:668 src/bz-window.c:706
+#: src/bz-window.c:726 src/bz-window.c:775
 msgid "Failed to launch application"
 msgstr "Sovelluksen käynnistäminen epäonnistui"
 
-#: src/bz-window.c:962
+#: src/bz-window.c:854
+msgid "Could not open link"
+msgstr "Linkkiä ei voitu avata"
+
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.c:1074
 msgid "You can't remove Bazaar from Bazaar!"
 msgstr "Et voi poistaa Bazaaria Bazaarista!"
 
-#: src/bz-window.c:1298 src/bz-window.c:1332
+#: src/bz-window.c:1463 src/bz-window.c:1497
 msgid "Can't do that right now!"
-msgstr ""
+msgstr "Ei onnistu juuri nyt!"
 
-#. Translators: As in, "1 Install" / "100 Installs"
-#: src/bz-world-map.c:604
-msgid "Install"
-msgid_plural "Installs"
-msgstr[0] "asennus"
-msgstr[1] "asennusta"
+#: src/bz-world-map.vala:51
+#, c-format
+#| msgid "%s Installed"
+msgid "%s, %'u install"
+msgid_plural "%s, %'u installs"
+msgstr[0] "%s, %'u asennus"
+msgstr[1] "%s, %'u asennusta"
+
+#. Translators: accessible description of the world map, like. "Most installs from Germany, 1,200 installs, France, 800 installs"
+#: src/bz-world-map.vala:55
+#, fuzzy, c-format
+#| msgid "Install %s from %s"
+msgid "Most installs from %s"
+msgstr "Asenna %s lähteestä %s"
 
 #: src/context-tile-callbacks.c:68
 msgid "---"
@@ -2972,13 +3116,7 @@ msgstr "---"
 #: src/context-tile-callbacks.c:75
 #, c-format
 msgid "%.*fM"
-msgstr ""
-
-#. Translators: K is the suffix for thousands
-#: src/context-tile-callbacks.c:82
-#, c-format
-msgid "%.*fK"
-msgstr ""
+msgstr "%.*f milj."
 
 #: src/context-tile-callbacks.c:92
 #, c-format
@@ -2986,398 +3124,390 @@ msgid "%d downloads in the last month"
 msgstr "%d latausta viimeisen kuukauden aikana"
 
 #. TRANSLATORS: %s is a formatted file size, for example: "128 MB"
-#: src/context-tile-callbacks.c:133
+#: src/context-tile-callbacks.c:139
 #, c-format
 msgid "+%s Runtime"
-msgstr ""
+msgstr "+%s suoritusaikainen"
 
-#: src/context-tile-callbacks.c:136
-msgid "Download"
-msgstr "Lataus"
-
-#: src/context-tile-callbacks.c:156
+#: src/context-tile-callbacks.c:151 src/context-tile-callbacks.c:163
 msgid "Size information unavailable"
 msgstr "Kokotiedot eivät ole saatavilla"
 
-#: src/context-tile-callbacks.c:159
+#: src/context-tile-callbacks.c:154
 #, c-format
 msgid "Download size of %s"
-msgstr ""
+msgstr "Latauksen koko %s"
 
-#: src/context-tile-callbacks.c:192
+#: src/context-tile-callbacks.c:166
+#, c-format
+msgid "Installed size of %s"
+msgstr "Koko asennettuna %s"
+
+#: src/context-tile-callbacks.c:199
 msgid "All Ages"
-msgstr "Kaikki iät"
+msgstr "Kaikenikäisille"
 
-#: src/context-tile-callbacks.c:204
+#: src/context-tile-callbacks.c:211
 msgid "Age rating information unavailable"
-msgstr ""
+msgstr "Ikärajaan liittyviä tietoja ei ole saatavilla"
 
-#: src/context-tile-callbacks.c:209
+#: src/context-tile-callbacks.c:216
 msgid "Suitable for all ages"
 msgstr "Soveltuu kaikenikäisille"
 
-#: src/context-tile-callbacks.c:211
+#: src/context-tile-callbacks.c:218
 #, c-format
 msgid "Suitable for ages %d and up"
-msgstr ""
+msgstr "Soveltuu %d-vuotiaille ja vanhemmille"
 
-#: src/context-tile-callbacks.c:244 src/context-tile-callbacks.c:249
-#: src/context-tile-callbacks.c:277 src/context-tile-callbacks.c:286
-msgid "Unknown"
-msgstr "Tuntematon"
-
-#: src/context-tile-callbacks.c:254
+#: src/context-tile-callbacks.c:261
 #, c-format
 msgid "Free software licensed under %s"
-msgstr ""
+msgstr "Vapaa ohjelmisto lisenssillä %s"
 
-#: src/context-tile-callbacks.c:259
+#: src/context-tile-callbacks.c:266
 msgid "Free software"
 msgstr "Vapaa ohjelmisto"
 
-#: src/context-tile-callbacks.c:262
+#: src/context-tile-callbacks.c:269
 msgid "Proprietary Software"
 msgstr "Omisteinen ohjelmisto"
 
-#: src/context-tile-callbacks.c:265
+#: src/context-tile-callbacks.c:272
 #, c-format
 msgid "Special License: %s"
 msgstr "Erikoislisenssi: %s"
 
 #. TRANSLATORS: You can omit the "software" part if your translation makes it obvious we're talking about "libre" and not "gratis"
-#: src/context-tile-callbacks.c:283
+#: src/context-tile-callbacks.c:290
 msgid "Free Software"
 msgstr "Vapaa ohjelmisto"
 
-#: src/context-tile-callbacks.c:311
+#: src/context-tile-callbacks.c:318
 msgid "Adaptive"
 msgstr "Mukautuva"
 
-#: src/context-tile-callbacks.c:311
+#: src/context-tile-callbacks.c:318
 msgid "Desktop Only"
 msgstr "Vain työpöytä"
 
-#: src/context-tile-callbacks.c:317
+#: src/context-tile-callbacks.c:324
 msgid "Works on desktop, tablets, and phones"
-msgstr ""
+msgstr "Toimii tietokoneella, tableteilla ja puhelimilla"
 
-#: src/context-tile-callbacks.c:318
+#: src/context-tile-callbacks.c:325
 msgid "May not work on mobile devices"
 msgstr "Ei välttämättä toimi mobiililaitteilla"
 
 #. TRANSLATORS: short app safety rating label
-#: src/context-tile-callbacks.c:405 src/context-tile-callbacks.c:408
+#: src/context-tile-callbacks.c:412 src/context-tile-callbacks.c:415
 msgid "Low Risk"
 msgstr "Matala riski"
 
 #. TRANSLATORS: short app safety rating label
-#: src/context-tile-callbacks.c:411
+#: src/context-tile-callbacks.c:418
 msgid "Medium Risk"
 msgstr "Keskitason riski"
 
 #. TRANSLATORS: short app safety rating label
-#: src/context-tile-callbacks.c:414
+#: src/context-tile-callbacks.c:421
 msgid "High Risk"
 msgstr "Korkea riski"
 
-#: src/safety-calculator.c:87
+#: src/safety-calculator.c:80
 msgid "Unknown Permissions"
 msgstr "Tuntemattomat oikeudet"
 
-#: src/safety-calculator.c:88
+#: src/safety-calculator.c:81
 msgid "Permissions are missing for this app."
-msgstr ""
+msgstr "Tämän sovelluksen käyttöoikeudet puuttuvat."
 
-#: src/safety-calculator.c:101
+#: src/safety-calculator.c:95
 msgid "No Permissions"
 msgstr "Ei oikeuksia"
 
-#: src/safety-calculator.c:102
+#: src/safety-calculator.c:96
 msgid "App is fully sandboxed"
 msgstr "Sovellus on täysin eristetty"
 
-#: src/safety-calculator.c:108
+#: src/safety-calculator.c:103
 msgid "Network Access"
 msgstr "Verkon käyttö"
 
-#: src/safety-calculator.c:109
+#: src/safety-calculator.c:104
 msgid "Can access the internet"
 msgstr "Voi yhdistää internetiin"
 
-#: src/safety-calculator.c:111
+#: src/safety-calculator.c:106
 msgid "No Network Access"
 msgstr "Ei pääsyä verkkoon"
 
-#: src/safety-calculator.c:112
+#: src/safety-calculator.c:107
 msgid "Cannot access the internet"
 msgstr "Ei pääsyä internetiin"
 
-#: src/safety-calculator.c:117
+#: src/safety-calculator.c:114
 msgid "User Device Access"
 msgstr "Pääsy käyttäjälaitteisiin"
 
-#: src/safety-calculator.c:118
+#: src/safety-calculator.c:115
 msgid "Can access devices such as webcams or gaming controllers"
-msgstr ""
+msgstr "Voi käyttää laitteita kuten web-kameroita ja peliohjaimia"
 
-#: src/safety-calculator.c:120
+#: src/safety-calculator.c:117
 msgid "No User Device Access"
 msgstr "Ei pääsyä käyttäjälaitteisiin"
 
-#: src/safety-calculator.c:121
+#: src/safety-calculator.c:118
 msgid "Cannot access devices such as webcams or gaming controllers"
-msgstr ""
+msgstr "Ei voi käyttää laitteita kuten web-kameroita ja peliohjaimia"
 
-#: src/safety-calculator.c:126
+#: src/safety-calculator.c:123
 msgid "Input Device Access"
 msgstr "Pääsy syötelaitteisiin"
 
-#: src/safety-calculator.c:127
+#: src/safety-calculator.c:124
 msgid "Can access input devices"
 msgstr "Voi käyttää syötelaitteita"
 
-#: src/safety-calculator.c:133
+#: src/safety-calculator.c:130
 msgid "Microphone Access and Audio Playback"
 msgstr "Mikrofonin käyttö ja äänen toisto"
 
-#: src/safety-calculator.c:134
+#: src/safety-calculator.c:131
 msgid "Can listen using microphones and play audio without asking permission"
-msgstr ""
+msgstr "Voi kuunnella mikrofonia käyttäen ja toistaa ääntä ilman luvan kysymistä"
 
-#: src/safety-calculator.c:140
+#: src/safety-calculator.c:137
 msgid "System Device Access"
 msgstr "Pääsy järjestelmälaitteisiin"
 
-#: src/safety-calculator.c:141
+#: src/safety-calculator.c:138
 msgid "Can access system devices which require elevated permissions"
-msgstr ""
+msgstr "Voi käyttää järjestelmälaitteita, jotka vaativat korotettuja käyttöoikeuksia"
 
-#: src/safety-calculator.c:147
+#: src/safety-calculator.c:144
 msgid "Screen Contents Access"
 msgstr "Pääsy näytön sisältöön"
 
-#: src/safety-calculator.c:148
+#: src/safety-calculator.c:145
 msgid "Can access the contents of the screen or other windows"
-msgstr ""
+msgstr "Pääsy näytön tai ikkunoiden sisältöön"
 
-#: src/safety-calculator.c:154
+#: src/safety-calculator.c:151
 msgid "Legacy Windowing System"
 msgstr "Vanha ikkunointijärjestelmä"
 
-#: src/safety-calculator.c:155
+#: src/safety-calculator.c:152
 msgid "Always uses a legacy windowing system (X11)"
-msgstr ""
+msgstr "Käyttää aina vanhaa ikkunointijärjestelmää (X11)"
 
-#: src/safety-calculator.c:162
+#: src/safety-calculator.c:159
 msgid "Can acquire arbitrary permissions"
 msgstr "Voi hankkia mielivaltaisia oikeuksia"
 
-#: src/safety-calculator.c:168
+#: src/safety-calculator.c:165
 msgid "User Settings"
 msgstr "Käyttäjäasetukset"
 
-#: src/safety-calculator.c:169
+#: src/safety-calculator.c:166
 msgid "Can access and change user settings"
 msgstr "Voi lukea ja muuttaa käyttäjäasetuksia"
 
-#: src/safety-calculator.c:175
+#: src/safety-calculator.c:172
 msgid "Full File System Read/Write Access"
 msgstr "Täysi luku-/kirjoitusoikeus tiedostojärjestelmään"
 
-#: src/safety-calculator.c:176
+#: src/safety-calculator.c:173
 msgid "Can read and write all data on the file system"
-msgstr ""
+msgstr "Voi lukea kaikkea tiedostojärjestelmän dataa ja kirjoittaa tiedostojärjestelmään"
 
-#: src/safety-calculator.c:183
+#: src/safety-calculator.c:180
 msgid "Home Folder Read/Write Access"
 msgstr "Luku-/kirjoitusoikeus kotikansioon"
 
-#: src/safety-calculator.c:184
+#: src/safety-calculator.c:181
 msgid "Can read and write all data in your home directory"
-msgstr ""
+msgstr "Voi lukea kaikkea kotikansiossasi olevaa sisältöä ja kirjoittaa kotikansioon"
 
-#: src/safety-calculator.c:191
+#: src/safety-calculator.c:188
 msgid "Full File System Read Access"
 msgstr "Täysi lukuoikeus tiedostojärjestelmään"
 
-#: src/safety-calculator.c:192
+#: src/safety-calculator.c:189
 msgid "Can read all data on the file system"
 msgstr "Voi lukea kaiken tiedostojärjestelmän sisällön"
 
-#: src/safety-calculator.c:200
+#: src/safety-calculator.c:197
 msgid "Home Folder Read Access"
 msgstr "Kotikansion lukuoikeus"
 
-#: src/safety-calculator.c:201
+#: src/safety-calculator.c:198
 msgid "Can read all data in your home directory"
 msgstr "Voi lukea kaiken kotikansion sisällön"
 
-#: src/safety-calculator.c:209
+#: src/safety-calculator.c:206
 msgid "Download Folder Read/Write Access"
 msgstr "Luku-/kirjoitusoikeus Lataukset-kansioon"
 
-#: src/safety-calculator.c:210
+#: src/safety-calculator.c:207
 msgid "Can read and write all data in your downloads directory"
-msgstr ""
+msgstr "Voi lukea Lataukset-kansion sisällön ja kirjoittaa kyseiseen kansioon"
 
-#: src/safety-calculator.c:220
+#: src/safety-calculator.c:217
 msgid "Download Folder Read Access"
 msgstr "Lukuoikeus Lataukset-kansioon"
 
-#: src/safety-calculator.c:221
+#: src/safety-calculator.c:218
 msgid "Can read all data in your downloads directory"
 msgstr "Voi lukea Lataukset-kansion kaiken sisällön"
 
-#: src/safety-calculator.c:242
+#: src/safety-calculator.c:235
 msgid "Can read and write all data in the directory"
 msgstr "Voi lukea kaikkea kansiossa olevaa sisältöä ja kirjoittaa kansioon"
 
-#: src/safety-calculator.c:266
+#: src/safety-calculator.c:255
 msgid "Can read all data in the directory"
 msgstr "Voi lukea kaiken kansion sisällön"
 
-#: src/safety-calculator.c:281
+#: src/safety-calculator.c:271
 msgid "No File System Access"
 msgstr "Ei pääsyä tiedostojärjestelmään"
 
-#: src/safety-calculator.c:282
+#: src/safety-calculator.c:272
 msgid "Cannot access the file system at all"
-msgstr ""
+msgstr "Ei lainkaan pääsyä tiedostojärjestelmään"
 
-#: src/safety-calculator.c:289
+#: src/safety-calculator.c:279
 msgid "Uses System Services"
 msgstr "Käyttää järjestelmäpalveluja"
 
-#: src/safety-calculator.c:290
+#: src/safety-calculator.c:280
 msgid "Can request data from non-portal system services"
-msgstr ""
+msgstr "Voi pyytää dataa portaalittomilta järjestelmäpalveluilta"
 
-#: src/safety-calculator.c:296
+#: src/safety-calculator.c:286
 msgid "Uses Session Services"
 msgstr "Käyttää istuntopalveluja"
 
-#: src/safety-calculator.c:297
+#: src/safety-calculator.c:287
 msgid "Can request data from non-portal session services"
-msgstr ""
+msgstr "Voi pyytää dataa portaalittomilta istuntopalveluilta"
 
-#: src/safety-calculator.c:345
+#: src/safety-calculator.c:332
 msgid "No Service Access"
-msgstr ""
+msgstr "Ei palvelupääsyä"
 
-#: src/safety-calculator.c:346
+#: src/safety-calculator.c:333
 msgid "Cannot access non-portal session or system services at all"
-msgstr ""
+msgstr "Ei lainkaan pääsyä portaalittomiin istunto- tai järjestelmäpalveluihin"
 
-#: src/safety-calculator.c:354
+#: src/safety-calculator.c:372
 msgid "Verified App Developer"
 msgstr "Vahvistettu sovelluskehittäjä"
 
-#: src/safety-calculator.c:355
+#: src/safety-calculator.c:373
 msgid "The developer of this app has been verified to be who they say they are"
-msgstr ""
+msgstr "Sovelluksen kehittäjän on vahvistettu olevan se, joka väittää olevansa"
 
-#: src/safety-calculator.c:364
+#: src/safety-calculator.c:382
 msgid "Proprietary Code"
 msgstr "Omisteinen koodi"
 
-#: src/safety-calculator.c:365
-msgid ""
-"The source code is not public, so it cannot be independently audited and "
-"might be unsafe"
-msgstr ""
+#: src/safety-calculator.c:383
+msgid "The source code is not public, so it cannot be independently audited and might be unsafe"
+msgstr "Lähdekoodi ei ole julkista, joten sitä ei voi itsenäisesti auditoida, ja koodi voi olla turvatonta"
 
-#: src/safety-calculator.c:375
+#: src/safety-calculator.c:393
 msgid "Auditable Code"
 msgstr "Koodi auditoitavissa"
 
-#: src/safety-calculator.c:376
-msgid ""
-"The source code is public and can be independently audited, which makes the "
-"app more likely to be safe"
-msgstr ""
+#: src/safety-calculator.c:394
+msgid "The source code is public and can be independently audited, which makes the app more likely to be safe"
+msgstr "Lähdekoodi on julkista ja itsenäisesti auditoitavissa, sovellus on todennäköisesti turvallinen"
 
-#: src/safety-calculator.c:516
+#: src/safety-calculator.c:532
 #, c-format
 msgid "Use the %s System Service"
-msgstr ""
+msgstr "Käytä %s-järjestelmäpalvelua"
 
-#: src/safety-calculator.c:520
+#: src/safety-calculator.c:536
 #, c-format
 msgid "Use the %s Session Service"
-msgstr ""
+msgstr "Käytä %s-istuntopalvelua"
 
-#: src/safety-calculator.c:524
+#: src/safety-calculator.c:540
 #, c-format
 msgid "Use the %s Service"
-msgstr ""
+msgstr "Käytä %s-palvelua"
 
-#: src/safety-calculator.c:534
+#: src/safety-calculator.c:550
 msgid "Can see the non-portal service"
 msgstr "Näkee portaalittoman palvelun"
 
-#: src/safety-calculator.c:536
+#: src/safety-calculator.c:552
 msgid "Can talk to the non-portal service"
 msgstr "Voi puhua portaalittomalle palvelulle"
 
-#: src/safety-calculator.c:538
+#: src/safety-calculator.c:554
 msgid "Can own the non-portal service"
 msgstr "Voi omistaa portaalittoman palvelun"
 
-#: src/safety-calculator.c:553
+#: src/safety-calculator.c:569
 msgid "Global Menu Integration"
-msgstr ""
+msgstr "Yleisvalikon integraatio"
 
-#: src/safety-calculator.c:554
+#: src/safety-calculator.c:570
 msgid "Can display its menus in a global menu bar"
-msgstr ""
+msgstr "Voi näyttää valikkonsa yleisessä valikkopalkissa"
 
-#: src/safety-calculator.c:559
+#: src/safety-calculator.c:575
 msgid "KDE Settings Integration"
-msgstr ""
+msgstr "KDE-asetusten integraatio"
 
-#: src/safety-calculator.c:560
+#: src/safety-calculator.c:576
 msgid "Can detect when KDE desktop settings change"
-msgstr ""
+msgstr "Voi havaita KDE-työpöydän asetusten vaihtumisen"
 
-#: src/safety-calculator.c:565
+#: src/safety-calculator.c:581
 msgid "KDE Global Settings"
-msgstr ""
+msgstr "KDE:n yleisasetukset"
 
-#: src/safety-calculator.c:566
+#: src/safety-calculator.c:582
 msgid "Can read KDE desktop preferences like fonts and colors"
-msgstr ""
+msgstr "Voi lukea KDE-työpöydän asetuksia kuten fontti tai värit"
 
-#: src/safety-calculator.c:571
+#: src/safety-calculator.c:587
 msgid "Secret Storage Service"
-msgstr ""
+msgstr "Salaisuuksien säilöntäpalvelu"
 
-#: src/safety-calculator.c:572
+#: src/safety-calculator.c:588
 msgid "Can store and retrieve its own passwords using the system keyring"
-msgstr ""
+msgstr "Voit tallettaa ja noutaa sen omia salasanoja käyttäen järjestelmän avainnippua"
 
-#: src/safety-calculator.c:577
+#: src/safety-calculator.c:593
 msgid "Desktop Notifications Service"
 msgstr "Työpöytäilmoitusten palvelu"
 
-#: src/safety-calculator.c:578
+#: src/safety-calculator.c:594
 msgid "Can send desktop notifications"
 msgstr "Voi lähettää työpöytäilmoituksia"
 
-#: src/safety-calculator.c:584
+#: src/safety-calculator.c:600
 msgid "System Tray Integration"
-msgstr ""
+msgstr "Ilmoitusalueen integraatio"
 
-#: src/safety-calculator.c:585
+#: src/safety-calculator.c:601
 msgid "Can display an icon in the system tray"
-msgstr ""
+msgstr "Voit näyttää kuvakkeen ilmoitusalueella"
 
-#: src/safety-calculator.c:590
+#: src/safety-calculator.c:606
 msgid "KDE Connect Integration"
-msgstr ""
+msgstr "KDE Connect -integraatio"
 
-#: src/safety-calculator.c:591
+#: src/safety-calculator.c:607
 msgid "Can interact with devices paired via KDE Connect"
-msgstr ""
+msgstr "Voi olla vuorovaikutuksessa KDE Connectin kautta yhdistettyihin laitteisiin"
 
 #: src/shortcuts-dialog.blp:5
 msgctxt "shortcut window"
@@ -3434,6 +3564,12 @@ msgctxt "shortcut window"
 msgid "Quit Bazaar"
 msgstr "Lopeta Bazaar"
 
+#. Translators: The other Linux distributions, in the install statistics
+#: src/stats-types.vala:59
+msgctxt "Distribution"
+msgid "Other"
+msgstr "Muut"
+
 #: src/transaction-notification.c:133
 #, c-format
 msgid "%s Installed"
@@ -3443,32 +3579,78 @@ msgstr "%s asennettu"
 msgid "The app is ready to be used"
 msgstr "Sovellus on valmis käytettäväksi"
 
-#: src/update-worker.c:263
+#: src/update-worker.c:278
 msgid "Updates Are Out of Date"
 msgstr "Päivitykset eivät ole ajan tasalla"
 
-#: src/update-worker.c:264
+#: src/update-worker.c:279
 msgid "Please check for available updates"
 msgstr "Tarkista saatavilla olevat ohjelmistopäivitykset"
 
-#: src/update-worker.c:449
+#: src/update-worker.c:535
 #, c-format
 msgid "%u App Updated"
 msgid_plural "%u Apps Updated"
 msgstr[0] "%u sovellus päivitetty"
 msgstr[1] "%u sovellusta päivitetty"
 
-#: src/update-worker.c:452
+#: src/update-worker.c:538
 #, c-format
 msgid "%s has been updated."
 msgstr "%s on päivitetty."
 
-#: src/update-worker.c:455
+#: src/update-worker.c:541
 #, c-format
 msgid "%s and %s have been updated."
 msgstr "%s ja %s on päviitetty."
 
-#: src/update-worker.c:459
+#: src/update-worker.c:545
 #, c-format
 msgid "Includes %s, %s and %s."
 msgstr "Mukaan lukien %s, %s ja %s."
+
+#~ msgid "Notice for Ubuntu Users"
+#~ msgstr "Huomio Ubuntu-käyttäjille"
+
+#~ msgid "Continue Anyway"
+#~ msgstr "Jatka silti"
+
+#~ msgid "Set Up System Flathub?"
+#~ msgstr "Määritetäänkö järjestelmän Flathub?"
+
+#~ msgid "Inspector Menu"
+#~ msgstr "Tarkistinvalikko"
+
+#~ msgid "Open Screenshot Viewer"
+#~ msgstr "Avaa kuvakaappausnäkymä"
+
+#, c-format
+#~ msgid "%.2fM Total Installs"
+#~ msgstr "%.2fM asennusta yhteensä"
+
+#, c-format
+#~ msgid "%.2fK Total Installs"
+#~ msgstr "%.2fK asennusta yhteensä"
+
+#, c-format
+#~ msgid "%'d Total Installs"
+#~ msgstr "%'d asennusta yhteensä"
+
+#~ msgid "Ubuntu Troubles!"
+#~ msgstr "Ubuntu-ongelmia!"
+
+#~ msgid "For This User Only"
+#~ msgstr "Vain tälle käyttäjälle"
+
+#~ msgid "No Results"
+#~ msgstr "Ei tuloksia"
+
+#~ msgid "Try a different search query"
+#~ msgstr "Kokeile eri hakuehtoja"
+
+#, c-format
+#~ msgid "Install %s?"
+#~ msgstr "Asennetaanko %s?"
+
+#~ msgid "_Install"
+#~ msgstr "_Asenna"

@@ -15,14 +15,15 @@ template $BzRichAppTile: $BzListTile {
       "rich-tile-card",
     ]
 
-    $BzThemedEntryGroupRect picture_box {
+    $BzThemedRect picture_box {
       height-request: 200;
 
       styles [
         "rich-screenshot-box",
       ]
 
-      group: bind template.group as <$BzEntryGroup>;
+      light-color: bind template.group as <$BzEntryGroup>.light-accent-color as <string>;
+      dark-color: bind template.group as <$BzEntryGroup>.dark-accent-color as <string>;
 
       child: Box {
         margin-start: 12;
@@ -67,10 +68,9 @@ template $BzRichAppTile: $BzListTile {
         width-request: 64;
         height-request: 64;
 
-        info: $BzTransactIconInfo transact_icon_info {
-          group: bind template.group as <$BzEntryGroup>;
-          paintable: bind template.ui_entry as <$BzEntry>.icon-paintable;
-        };
+        group: bind template.group as <$BzEntryGroup>;
+
+        paintable: bind template.ui_entry as <$BzEntry>.icon-paintable;
       }
 
       Box {
@@ -214,7 +214,6 @@ template $BzRichAppTile: $BzListTile {
             ]
 
             icon-name: "user-trash-symbolic";
-            has-tooltip: true;
             tooltip-text: _("Uninstall");
             valign: center;
             clicked => $remove_button_clicked_cb(template);
@@ -229,7 +228,6 @@ template $BzRichAppTile: $BzListTile {
             ]
 
             icon-name: "cross-large-circle-filled-symbolic";
-            has-tooltip: true;
             tooltip-text: _("Cancel");
             valign: center;
             clicked => $cancel_button_clicked_cb(template);

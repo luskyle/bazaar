@@ -1,4 +1,5 @@
 [Desktop Entry]
+# Translators: Please treat "Bazaar" as a brand name and avoid translating.
 Name=Bazaar
 GenericName=App Store
 Comment=Add, remove or update flatpak software on this computer
@@ -9,7 +10,7 @@ Type=Application
 Categories=GTK;Utility;
 Keywords=System;Package;Manager;Discover;Flatpak;Software;App;Store;
 StartupNotify=true
-MimeType=x-scheme-handler/appstream;x-scheme-handler/flatpak;x-scheme-handler/flatpak+https;application/vnd.flatpak;application/vnd.flatpak.ref;application/metainfo+xml;
+MimeType=x-scheme-handler/appstream;x-scheme-handler/flatpak;x-scheme-handler/flatpak+https;application/vnd.flatpak;application/vnd.flatpak.ref;application/x-freedesktop-appstream-component;
 Actions=new-window;
 X-Purism-FormFactor=Workstation;Mobile;
 

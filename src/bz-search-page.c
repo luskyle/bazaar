@@ -20,12 +20,13 @@
 
 #include <glib/gi18n.h>
 
+#include <bzvala.h>
+
 #include "bz-apps-page.h"
 #include "bz-async-texture.h"
 #include "bz-category-tile.h"
 #include "bz-dynamic-list-view.h"
 #include "bz-entry-inspector.h"
-#include "bz-finished-search-query.h"
 #include "bz-group-tile-css-watcher.h"
 #include "bz-rich-app-tile.h"
 #include "bz-screenshot.h"
@@ -33,9 +34,11 @@
 #include "bz-search-filter-popover.h"
 #include "bz-search-page.h"
 #include "bz-search-pill-list.h"
-#include "bz-search-result.h"
 #include "template-callbacks.h"
 #include "util.h"
+
+#define SEARCH_PREVIEW_RESULTS            30
+#define SEARCH_REMAINING_RESULTS_DELAY_MS 300
 
 struct _BzSearchPage
 {
@@ -47,12 +50,16 @@ struct _BzSearchPage
   gboolean               search_in_progress;
   BzFinishedSearchQuery *current_query;
 
-  BzContentProvider *blocklists_provider;
-  BzContentProvider *txt_blocklists_provider;
-  GListStore        *search_model;
-  GtkSelectionModel *selection_model;
-  guint              search_update_timeout;
-  DexFuture         *search_query;
+  BzContentProvider     *blocklists_provider;
+  BzContentProvider     *txt_blocklists_provider;
+  GListStore            *search_model;
+  GtkSelectionModel     *selection_model;
+  guint                  remaining_results_timeout;
+  GPtrArray             *remaining_results;
+  DexFuture             *search_query;
+  GCancellable          *search_cancellable;
+  gboolean               skip_debounce;
+  gboolean               setting_text;
 
   /* Template widgets */
   BzSearchBar           *search_bar;
@@ -101,12 +108,22 @@ search_query_then (DexFuture *future,
                    GWeakRef  *wr);
 
 static void
-update_filter (BzSearchPage *self);
+set_model_results (BzSearchPage *self,
+                   GPtrArray    *results,
+                   guint         n_results);
 
 static void
-emit_idx (BzSearchPage *self,
-          GListModel   *model,
-          guint         selected_idx);
+append_remaining_results (BzSearchPage *self);
+
+static void
+commit_pending_results (BzSearchPage          *self,
+                        GPtrArray             *filtered,
+                        BzFinishedSearchQuery *finished,
+                        gboolean               preview);
+
+static void
+update_filter (BzSearchPage *self,
+               gboolean      skip_debounce);
 
 static gboolean
 bz_search_page_grab_focus (GtkWidget *widget)
@@ -128,8 +145,12 @@ bz_search_page_dispose (GObject *object)
   if (self->txt_blocklists_provider != NULL)
     g_signal_handlers_disconnect_by_func (self->txt_blocklists_provider, blocklists_items_changed, self);
 
-  g_clear_handle_id (&self->search_update_timeout, g_source_remove);
+  g_clear_handle_id (&self->remaining_results_timeout, g_source_remove);
   dex_clear (&self->search_query);
+  g_cancellable_cancel (self->search_cancellable);
+  g_clear_object (&self->search_cancellable);
+
+  g_clear_pointer (&self->remaining_results, g_ptr_array_unref);
 
   g_clear_object (&self->state);
   g_clear_object (&self->selected);
@@ -245,8 +266,7 @@ no_results_found_subtitle (gpointer    object,
 {
   if (search_text == NULL || *search_text == '\0')
     return g_strdup ("");
-
-  return g_strdup_printf (_ ("No results found for \"%s\" in Flathub"), search_text);
+  return g_markup_printf_escaped (_ ("No results found for \"%s\" in Flathub"), search_text);
 }
 
 static void
@@ -270,7 +290,7 @@ pill_list_cb (BzSearchPage *self,
               GtkWidget    *pill_list)
 {
   bz_search_page_set_text (self, label);
-  update_filter (self);
+  update_filter (self, TRUE);
 }
 
 static void
@@ -305,20 +325,10 @@ static void
 search_changed (BzSearchPage *self,
                 GtkEditable  *editable)
 {
-  const char *text = NULL;
+  if (self->setting_text)
+    return;
 
-  text = gtk_editable_get_text (editable);
-
-  g_clear_handle_id (&self->search_update_timeout, g_source_remove);
-
-  if (text == NULL || *text == '\0')
-    update_filter (self);
-  else
-    {
-      self->search_update_timeout = g_timeout_add_once (
-          300, (GSourceOnceFunc) update_filter, self);
-      bz_search_bar_set_busy (BZ_SEARCH_BAR (editable), TRUE);
-    }
+  update_filter (self, FALSE);
 }
 
 static void
@@ -331,9 +341,8 @@ search_activate (BzSearchPage *self,
   model   = gtk_grid_view_get_model (self->grid_view);
   n_items = g_list_model_get_n_items (G_LIST_MODEL (model));
 
-  bz_search_bar_set_busy (self->search_bar, FALSE);
-
-  if (n_items > 0)
+  if (n_items > 0 &&
+      g_strcmp0 (gtk_stack_get_visible_child_name (self->search_stack), "results") == 0)
     {
       GtkWidget *cell = NULL;
       GtkWidget *box  = NULL;
@@ -641,7 +650,11 @@ bz_search_page_set_text (BzSearchPage *self,
 {
   g_return_if_fail (BZ_IS_SEARCH_PAGE (self));
 
+  self->setting_text = TRUE;
   gtk_editable_set_text (GTK_EDITABLE (self->search_bar), text);
+  self->setting_text = FALSE;
+  update_filter (self, FALSE);
+
   if (text != NULL)
     gtk_editable_set_position (GTK_EDITABLE (self->search_bar), g_utf8_strlen (text, -1));
 
@@ -659,7 +672,7 @@ void
 bz_search_page_refresh (BzSearchPage *self)
 {
   g_return_if_fail (BZ_IS_SEARCH_PAGE (self));
-  update_filter (self);
+  update_filter (self, TRUE);
 }
 
 gboolean
@@ -681,10 +694,11 @@ grid_activate (GtkGridView  *grid_view,
                guint         position,
                BzSearchPage *self)
 {
-  GtkSelectionModel *model = NULL;
+  g_autoptr (BzSearchResult) result = NULL;
 
-  model = gtk_grid_view_get_model (self->grid_view);
-  emit_idx (self, G_LIST_MODEL (model), position);
+  result = g_list_model_get_item (G_LIST_MODEL (gtk_grid_view_get_model (grid_view)), position);
+  gtk_widget_activate_action (GTK_WIDGET (self), "window.show-group", "(sb)",
+                              bz_entry_group_get_id (bz_search_result_get_group (result)), TRUE);
 }
 
 static void
@@ -692,7 +706,7 @@ invalidating_state_prop_changed (BzSearchPage *self,
                                  GParamSpec   *pspec,
                                  BzStateInfo  *info)
 {
-  update_filter (self);
+  update_filter (self, TRUE);
 }
 
 static void
@@ -702,7 +716,7 @@ blocklists_items_changed (BzSearchPage *self,
                           guint         added,
                           GListModel   *model)
 {
-  update_filter (self);
+  update_filter (self, FALSE);
 }
 
 static DexFuture *
@@ -713,14 +727,11 @@ search_query_then (DexFuture *future,
   g_autoptr (GPtrArray) filtered       = NULL;
   BzFinishedSearchQuery *finished      = NULL;
   GPtrArray             *results       = NULL;
-  guint                  old_length    = 0;
-  const char            *page_name     = NULL;
   BzCategoryFlags        categories    = BZ_CATEGORY_FLAGS_NONE;
   gboolean               only_verified = FALSE;
   gboolean               only_free     = FALSE;
   gboolean               only_non_eol  = FALSE;
   gboolean               only_mobile   = FALSE;
-  const char            *search_text   = NULL;
 
   bz_weak_get_or_return_reject (self, wr);
 
@@ -732,8 +743,7 @@ search_query_then (DexFuture *future,
   only_non_eol  = bz_search_filter_popover_get_only_non_eol (self->filter_popover);
   only_mobile   = bz_search_filter_popover_get_only_mobile (self->filter_popover);
 
-  filtered    = g_ptr_array_new_with_free_func (g_object_unref);
-  search_text = gtk_editable_get_text (GTK_EDITABLE (self->search_bar));
+  filtered = g_ptr_array_new_with_free_func (g_object_unref);
 
   for (guint i = 0; i < results->len; i++)
     {
@@ -763,12 +773,73 @@ search_query_then (DexFuture *future,
       g_ptr_array_add (filtered, g_object_ref (result));
     }
 
+  dex_clear (&self->search_query);
+  commit_pending_results (self, filtered, finished, !self->skip_debounce);
+  self->skip_debounce = FALSE;
+
+  return NULL;
+}
+
+static void
+set_model_results (BzSearchPage *self,
+                   GPtrArray    *results,
+                   guint         n_results)
+{
+  guint old_length = 0;
+  guint n_reused   = 0;
+
   old_length = g_list_model_get_n_items (G_LIST_MODEL (self->search_model));
+  n_reused   = MIN (old_length, n_results);
+
+  for (guint i = 0; i < n_reused; i++)
+    {
+      g_autoptr (BzSearchResult) slot = NULL;
+      BzSearchResult *result          = NULL;
+
+      slot   = g_list_model_get_item (G_LIST_MODEL (self->search_model), i);
+      result = g_ptr_array_index (results, i);
+
+      bz_search_result_set_group (slot, bz_search_result_get_group (result));
+      bz_search_result_set_score (slot, bz_search_result_get_score (result));
+      bz_search_result_set_state (slot, bz_search_result_get_state (result));
+    }
+
   g_list_store_splice (
       self->search_model,
-      0, old_length,
-      (gpointer *) filtered->pdata, filtered->len);
-  bz_search_bar_set_busy (self->search_bar, FALSE);
+      n_reused, old_length - n_reused,
+      (gpointer *) results->pdata + n_reused, n_results - n_reused);
+}
+
+static void
+append_remaining_results (BzSearchPage *self)
+{
+  self->remaining_results_timeout = 0;
+  set_model_results (self, self->remaining_results, self->remaining_results->len);
+  g_clear_pointer (&self->remaining_results, g_ptr_array_unref);
+}
+
+static void
+commit_pending_results (BzSearchPage          *self,
+                        GPtrArray             *filtered,
+                        BzFinishedSearchQuery *finished,
+                        gboolean               preview)
+{
+  guint       n_shown     = 0;
+  const char *page_name   = NULL;
+  const char *search_text = NULL;
+
+  search_text = gtk_editable_get_text (GTK_EDITABLE (self->search_bar));
+
+  n_shown = preview ? MIN (filtered->len, SEARCH_PREVIEW_RESULTS) : filtered->len;
+  set_model_results (self, filtered, n_shown);
+
+  if (n_shown < filtered->len)
+    {
+      self->remaining_results         = g_ptr_array_ref (filtered);
+      self->remaining_results_timeout = g_timeout_add_once (
+          SEARCH_REMAINING_RESULTS_DELAY_MS,
+          (GSourceOnceFunc) append_remaining_results, self);
+    }
 
   if (filtered->len > 0)
     {
@@ -780,110 +851,81 @@ search_query_then (DexFuture *future,
 
   if (search_text && *search_text)
     {
-      const char *message = NULL;
+      g_autofree char *found   = NULL;
+      const char      *message = NULL;
 
-      message = filtered->len == 0
-                    ? _ ("No applications found")
-                    : g_strdup_printf (
-                          ngettext ("One application found", "%u applications found", filtered->len),
-                          filtered->len);
+      if (filtered->len == 0)
+        message = _ ("No applications found");
+      else
+        message = found = g_strdup_printf (
+            ngettext ("One application found", "%u applications found", filtered->len),
+            filtered->len);
 
       gtk_accessible_announce (GTK_ACCESSIBLE (self), message, GTK_ACCESSIBLE_ANNOUNCEMENT_PRIORITY_MEDIUM);
     }
 
+  g_clear_object (&self->current_query);
   self->current_query = g_object_ref (finished);
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CURRENT_QUERY]);
 
   gtk_stack_set_visible_child_name (self->search_stack, page_name);
-
-  dex_clear (&self->search_query);
-  return NULL;
 }
 
 static void
-update_filter (BzSearchPage *self)
+update_filter (BzSearchPage *self,
+               gboolean      skip_debounce)
 {
-  BzSearchEngine *engine           = NULL;
-  const char     *search_text      = NULL;
-  g_autoptr (GStrvBuilder) builder = NULL;
-  guint n_terms                    = 0;
-  g_auto (GStrv) terms             = NULL;
-  g_autoptr (DexFuture) future     = NULL;
-  g_autofree gchar **tokens        = NULL;
+  BzSearchEngine *engine       = NULL;
+  const char     *search_text  = NULL;
+  g_auto (GStrv) terms         = NULL;
+  g_autoptr (DexFuture) future = NULL;
+  g_autofree gchar **tokens    = NULL;
 
-  g_clear_handle_id (&self->search_update_timeout, g_source_remove);
+  g_clear_handle_id (&self->remaining_results_timeout, g_source_remove);
   dex_clear (&self->search_query);
+  g_cancellable_cancel (self->search_cancellable);
+  g_clear_object (&self->search_cancellable);
+
+  g_clear_pointer (&self->remaining_results, g_ptr_array_unref);
+
+  self->skip_debounce = FALSE;
 
   g_clear_object (&self->current_query);
   self->current_query = bz_finished_search_query_new ();
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CURRENT_QUERY]);
 
-  bz_search_bar_set_busy (self->search_bar, FALSE);
-
   if (self->state == NULL)
-    return;
+    goto idle;
   engine = bz_state_info_get_search_engine (self->state);
   if (engine == NULL)
-    return;
+    goto idle;
 
   search_text = gtk_editable_get_text (GTK_EDITABLE (self->search_bar));
 
   if (search_text == NULL || *search_text == '\0')
-    {
-      g_list_store_remove_all (self->search_model);
-      gtk_stack_set_visible_child_name (self->search_stack, "empty");
-      return;
-    }
+    goto idle;
 
-  builder = g_strv_builder_new ();
-
-  tokens = g_strsplit_set (search_text, " \t\n", -1);
-  for (gchar **token = tokens; *token != NULL; token++)
-    {
-      if (**token != '\0')
-        {
-          g_strv_builder_take (builder, *token);
-          n_terms++;
-        }
-      else
-        g_free (*token);
-    }
-
-  if (n_terms == 0)
-    {
-      g_list_store_remove_all (self->search_model);
-      gtk_stack_set_visible_child_name (self->search_stack, "empty");
-      return;
-    }
-
-  terms = g_strv_builder_end (builder);
+  terms = bz_str_split_into_search_terms (search_text);
+  if (terms == NULL)
+    goto idle;
 
   self->search_in_progress = TRUE;
+  self->skip_debounce      = skip_debounce;
+  self->search_cancellable = g_cancellable_new ();
 
   future = bz_search_engine_query (
       engine,
-      (const char *const *) terms);
-
-  bz_search_bar_set_busy (self->search_bar, dex_future_is_pending (future));
+      (const char *const *) terms,
+      self->search_cancellable);
 
   future = dex_future_then (
       future,
       (DexFutureCallback) search_query_then,
       bz_track_weak (self), bz_weak_release);
   self->search_query = g_steal_pointer (&future);
-}
+  return;
 
-static void
-emit_idx (BzSearchPage *self,
-          GListModel   *model,
-          guint         selected_idx)
-{
-  g_autoptr (BzSearchResult) result = NULL;
-  BzEntryGroup *group               = NULL;
-
-  result = g_list_model_get_item (G_LIST_MODEL (model), selected_idx);
-  group  = bz_search_result_get_group (result);
-
-  gtk_widget_activate_action (GTK_WIDGET (self), "window.show-group", "s",
-                              bz_entry_group_get_id (group));
+idle:
+  self->search_in_progress = FALSE;
+  gtk_stack_set_visible_child_name (self->search_stack, "empty");
 }

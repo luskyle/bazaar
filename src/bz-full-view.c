@@ -20,6 +20,7 @@
 
 #define G_LOG_DOMAIN "BAZAAR::FULL-VIEW-WIDGET"
 
+#include <bzvala.h>
 #include <glib/gi18n.h>
 #include <json-glib/json-glib.h>
 
@@ -28,35 +29,30 @@
 #include "bz-age-rating-dialog.h"
 #include "bz-app-size-dialog.h"
 #include "bz-app-tile.h"
+#include "bz-application.h"
 #include "bz-apps-page.h"
 #include "bz-appstream-description-render.h"
-#include "context-tile-callbacks.h"
 #include "bz-context-tile.h"
 #include "bz-developer-badge.h"
 #include "bz-dynamic-list-view.h"
 #include "bz-entry-inspector.h"
-#include "error.h"
-#include "bz-fading-clamp.h"
 #include "bz-favorite-button.h"
 #include "bz-flatpak-entry.h"
 #include "bz-full-view.h"
 #include "bz-hardware-support-dialog.h"
-#include "bz-install-controls.h"
 #include "bz-license-dialog.h"
 #include "bz-metainfo-preview.h"
 #include "bz-releases-list.h"
-#include "safety-calculator.h"
 #include "bz-safety-dialog.h"
-#include "bz-screenshot-page.h"
 #include "bz-screenshots-carousel.h"
 #include "bz-section-view.h"
-#include "bz-share-list.h"
+#include "bz-window.h"
+#include "context-tile-callbacks.h"
+#include "error.h"
+#include "safety-calculator.h"
 #include "spdx.h"
-#include "bz-state-info.h"
-#include "bz-stats-dialog.h"
 #include "template-callbacks.h"
 #include "util.h"
-#include "bz-window.h"
 
 struct _BzFullView
 {
@@ -70,12 +66,15 @@ struct _BzFullView
   BzResult             *runtime;
   BzResult             *group_model;
   gboolean              show_sidebar;
+  guint                 developer_apps_idle;
 
   /* Template widgets */
   GtkScrolledWindow *main_scroll;
   AdwViewStack      *stack;
   GtkWidget         *shadow_overlay;
   GtkToggleButton   *description_toggle;
+  GtkWidget         *wide_install_controls;
+  GtkWidget         *narrow_install_controls;
 };
 
 G_DEFINE_FINAL_TYPE (BzFullView, bz_full_view, ADW_TYPE_BIN)
@@ -106,6 +105,7 @@ bz_full_view_dispose (GObject *object)
   BzFullView *self = BZ_FULL_VIEW (object);
 
   dex_clear (&self->ui_future);
+  g_clear_handle_id (&self->developer_apps_idle, g_source_remove);
   g_clear_object (&self->state);
   g_clear_object (&self->transactions);
   g_clear_object (&self->group);
@@ -204,17 +204,14 @@ static char *
 format_other_apps_label (gpointer object, const char *developer)
 {
   if (!developer || *developer == '\0')
-    return g_strdup (_ ("More Apps"));
-  return g_strdup_printf (_ ("More Apps by %s"), developer);
+    return g_strdup (_ ("Other Apps From This Developer"));
+  return g_strdup_printf (_ ("Other Apps From %s"), developer);
 }
 
 static char *
 format_more_other_apps_label (gpointer object, const char *developer)
 {
-  if (!developer || *developer == '\0')
-    return g_strdup (_ ("Other Apps by this Developer"));
-
-  return g_strdup_printf (_ ("Other Apps by %s"), developer);
+  return g_strdup (_ ("Show All"));
 }
 
 static char *
@@ -227,17 +224,12 @@ format_leftover_label (gpointer object, const char *name, guint64 size)
 }
 
 static gpointer
-filter_own_app_id (BzEntry *entry, GtkStringList *app_ids)
+filter_own_app_id (const char *own_id, GtkStringList *app_ids)
 {
-  const char *own_id;
   g_autoptr (GtkStringList) filtered = NULL;
   guint n_items                      = 0;
 
-  if (!BZ_IS_ENTRY (entry) || !GTK_IS_STRING_LIST (app_ids))
-    return NULL;
-
-  own_id = bz_entry_get_id (entry);
-  if (!own_id)
+  if (!own_id || !GTK_IS_STRING_LIST (app_ids))
     return NULL;
 
   filtered = gtk_string_list_new (NULL);
@@ -259,12 +251,16 @@ filter_own_app_id (BzEntry *entry, GtkStringList *app_ids)
 }
 
 static GListModel *
-get_developer_apps_entries (gpointer object, GtkStringList *app_ids, BzEntry *entry)
+get_developer_apps_entries (gpointer object, GtkStringList *app_ids)
 {
   BzFullView *self                   = BZ_FULL_VIEW (object);
-  g_autoptr (GtkStringList) filtered = filter_own_app_id (BZ_ENTRY (entry), app_ids);
+  g_autoptr (GtkStringList) filtered = NULL;
   BzApplicationMapFactory *factory;
 
+  if (self->group == NULL)
+    return NULL;
+
+  filtered = filter_own_app_id (bz_entry_group_get_id (self->group), app_ids);
   if (!filtered)
     return NULL;
 
@@ -306,9 +302,9 @@ more_apps_button_clicked_cb (BzFullView *self,
 
   developer = bz_entry_get_developer (entry);
   if (developer != NULL && *developer != '\0')
-    title = g_strdup_printf (_ ("Other Apps by %s"), developer);
+    title = g_strdup_printf (_ ("Apps by %s"), developer);
   else
-    title = g_strdup (_ ("Other Apps"));
+    title = g_strdup (_ ("Apps by This Developer"));
 
   subtitle = g_strdup_printf (ngettext ("%d Application", "%d Applications", n_items), n_items);
 
@@ -331,9 +327,7 @@ open_url_cb (BzFullView   *self,
   url   = bz_entry_get_url (entry);
 
   if (url != NULL && *url != '\0')
-    g_app_info_launch_default_for_uri (url, NULL, NULL);
-  else
-    g_warning ("Invalid or empty URL provided for Flathub URL CB");
+    gtk_widget_activate_action (GTK_WIDGET (row), "window.open-uri", "s", url);
 }
 
 static void
@@ -377,7 +371,7 @@ dl_stats_cb (BzFullView *self,
              GtkButton  *button)
 {
   AdwDialog        *dialog   = NULL;
-  AdwBreakpointBin *bin      = NULL;
+  BzStatsDialog    *bin      = NULL;
   BzEntry          *ui_entry = NULL;
 
   if (self->group == NULL)
@@ -385,18 +379,17 @@ dl_stats_cb (BzFullView *self,
 
   ui_entry = bz_result_get_object (self->ui_entry);
 
-  bin    = bz_stats_dialog_new (NULL, NULL, 0);
-  dialog = adw_dialog_new ();
-  adw_dialog_set_content_width (dialog, 1250);
-  adw_dialog_set_content_height (dialog, 750);
+  bin    = bz_stats_dialog_new ();
+  dialog = ADW_DIALOG (bz_dialog_new ());
+  bz_dialog_resize_to (BZ_DIALOG (dialog), 1250, 750);
   adw_dialog_set_child (dialog, GTK_WIDGET (bin));
 
   g_object_bind_property (ui_entry, "download-stats", bin, "model", G_BINDING_SYNC_CREATE);
   g_object_bind_property (ui_entry, "download-stats-per-country", bin, "country-model", G_BINDING_SYNC_CREATE);
+  g_object_bind_property (ui_entry, "download-stats-per-distro", bin, "distro-model", G_BINDING_SYNC_CREATE);
   g_object_bind_property (ui_entry, "total-downloads", bin, "total-downloads", G_BINDING_SYNC_CREATE);
 
   adw_dialog_present (dialog, GTK_WIDGET (self));
-  bz_stats_dialog_animate_open (BZ_STATS_DIALOG (bin));
 }
 
 static void
@@ -497,16 +490,16 @@ static void
 support_cb (BzFullView *self,
             GtkButton  *button)
 {
-  BzEntry *entry = NULL;
+  BzEntry    *entry = NULL;
+  const char *url   = NULL;
 
   entry = bz_result_get_object (self->ui_entry);
-  if (entry != NULL)
-    {
-      const char *url = NULL;
+  if (entry == NULL)
+    return;
 
-      url = bz_entry_get_donation_url (entry);
-      g_app_info_launch_default_for_uri (url, NULL, NULL);
-    }
+  url = bz_entry_get_donation_url (entry);
+  if (url != NULL && *url != '\0')
+    gtk_widget_activate_action (GTK_WIDGET (button), "window.open-uri", "s", url);
 }
 
 static GListModel *
@@ -546,6 +539,31 @@ should_show_addon_overflow (gpointer      object,
     return FALSE;
 
   return g_list_model_get_n_items (ids) > 3;
+}
+
+static void
+other_source_download_cb (BzFullView *self,
+                          BzEntry    *entry)
+{
+  GtkWidget          *window    = NULL;
+  GtkAdjustment      *adj       = NULL;
+  AdwAnimationTarget *target    = NULL;
+  AdwAnimation       *animation = NULL;
+
+  adj       = gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (self->main_scroll));
+  target    = adw_property_animation_target_new (G_OBJECT (adj), "value");
+  animation = adw_timed_animation_new (
+      GTK_WIDGET (self), gtk_adjustment_get_value (adj),
+      0.0, 300, target);
+  adw_timed_animation_set_easing (ADW_TIMED_ANIMATION (animation), ADW_EASE_OUT_CUBIC);
+  adw_animation_play (animation);
+
+  bz_install_controls_focus_button (BZ_INSTALL_CONTROLS (self->narrow_install_controls));
+  bz_install_controls_focus_button (BZ_INSTALL_CONTROLS (self->wide_install_controls));
+
+  window = GTK_WIDGET (gtk_widget_get_root (GTK_WIDGET (self)));
+  if (BZ_IS_WINDOW (window))
+    bz_window_install_entry (BZ_WINDOW (window), entry);
 }
 
 static void
@@ -708,11 +726,12 @@ bz_full_view_class_init (BzFullViewClass *klass)
   g_type_ensure (BZ_TYPE_HARDWARE_SUPPORT_DIALOG);
   g_type_ensure (BZ_TYPE_INSTALL_CONTROLS);
   g_type_ensure (BZ_TYPE_SECTION_VIEW);
-  g_type_ensure (BZ_TYPE_RELEASES_LIST);
+  g_type_ensure (BZ_TYPE_RELEASES_PREVIEW);
   g_type_ensure (BZ_TYPE_SCREENSHOTS_CAROUSEL);
   g_type_ensure (BZ_TYPE_SHARE_LIST);
   g_type_ensure (BZ_TYPE_CONTEXT_TILE);
   g_type_ensure (BZ_TYPE_ADDON_TILE);
+  g_type_ensure (BZ_TYPE_OTHER_SOURCES_LIST);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/io/github/kolunmi/Bazaar/bz-full-view.ui");
   bz_widget_class_bind_all_util_callbacks (widget_class);
@@ -721,6 +740,8 @@ bz_full_view_class_init (BzFullViewClass *klass)
   gtk_widget_class_bind_template_child (widget_class, BzFullView, main_scroll);
   gtk_widget_class_bind_template_child (widget_class, BzFullView, shadow_overlay);
   gtk_widget_class_bind_template_child (widget_class, BzFullView, description_toggle);
+  gtk_widget_class_bind_template_child (widget_class, BzFullView, wide_install_controls);
+  gtk_widget_class_bind_template_child (widget_class, BzFullView, narrow_install_controls);
   gtk_widget_class_bind_template_callback (widget_class, is_scrolled_down);
   gtk_widget_class_bind_template_callback (widget_class, age_rating_cb);
   gtk_widget_class_bind_template_callback (widget_class, format_as_link);
@@ -743,6 +764,7 @@ bz_full_view_class_init (BzFullViewClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, get_addon_groups);
   gtk_widget_class_bind_template_callback (widget_class, should_show_addon_overflow);
   gtk_widget_class_bind_template_callback (widget_class, install_addons_cb);
+  gtk_widget_class_bind_template_callback (widget_class, other_source_download_cb);
   gtk_widget_class_bind_template_callback (widget_class, addon_tile_activated_cb);
   gtk_widget_class_bind_template_callback (widget_class, get_description_max_height);
   gtk_widget_class_bind_template_callback (widget_class, get_description_toggle_text);
@@ -764,6 +786,50 @@ bz_full_view_new (void)
   return g_object_new (BZ_TYPE_FULL_VIEW, NULL);
 }
 
+static gint
+cmp_group_title (BzEntryGroup **a,
+                 BzEntryGroup **b)
+{
+  return g_strcmp0 (bz_entry_group_get_title (*a), bz_entry_group_get_title (*b));
+}
+
+static gboolean
+idle_find_developer_apps (BzFullView *self)
+{
+  BzEntry *entry                    = NULL;
+  g_autoptr (GListModel) existing   = NULL;
+  g_autoptr (GPtrArray) matches     = NULL;
+  g_autoptr (GtkStringList) app_ids = NULL;
+  const char *developer             = NULL;
+  GListModel *groups                = NULL;
+
+  self->developer_apps_idle = 0;
+  entry                     = bz_result_get_object (self->ui_entry);
+  g_object_get (entry, "developer-apps", &existing, NULL);
+  developer = bz_entry_get_developer (entry);
+  if (existing != NULL || developer == NULL || *developer == '\0')
+    return G_SOURCE_REMOVE;
+
+  groups  = bz_state_info_get_all_entry_groups (bz_state_info_get_default ());
+  matches = g_ptr_array_new_with_free_func (g_object_unref);
+  for (guint i = 0; i < g_list_model_get_n_items (groups); i++)
+    {
+      g_autoptr (BzEntryGroup) group = NULL;
+
+      group = g_list_model_get_item (groups, i);
+      if (g_strcmp0 (bz_entry_group_get_developer (group), developer) == 0)
+        g_ptr_array_add (matches, g_steal_pointer (&group));
+    }
+  g_ptr_array_sort (matches, (GCompareFunc) cmp_group_title);
+
+  app_ids = gtk_string_list_new (NULL);
+  for (guint i = 0; i < matches->len; i++)
+    gtk_string_list_append (app_ids, bz_entry_group_get_id (g_ptr_array_index (matches, i)));
+
+  g_object_set (entry, "developer-apps", app_ids, NULL);
+  return G_SOURCE_REMOVE;
+}
+
 static DexFuture *
 on_ui_entry_resolved (DexFuture *future,
                       GWeakRef  *wr)
@@ -782,11 +848,28 @@ on_ui_entry_resolved (DexFuture *future,
 
       if (BZ_IS_FLATPAK_ENTRY (ui_entry))
         self->runtime = bz_flatpak_entry_dup_runtime_result (BZ_FLATPAK_ENTRY (ui_entry));
+
+      self->developer_apps_idle = g_idle_add_full (G_PRIORITY_LOW, (GSourceFunc) idle_find_developer_apps, self, NULL);
     }
 
   adw_view_stack_set_visible_child_name (self->stack, "content");
 
   return dex_future_new_for_boolean (TRUE);
+}
+
+static gboolean
+idle_focus_install (GWeakRef *wr)
+{
+  g_autoptr (BzFullView) self = NULL;
+
+  self = g_weak_ref_get (wr);
+  if (self == NULL)
+    return G_SOURCE_REMOVE;
+
+  bz_install_controls_focus_button (BZ_INSTALL_CONTROLS (self->narrow_install_controls));
+  bz_install_controls_focus_button (BZ_INSTALL_CONTROLS (self->wide_install_controls));
+
+  return G_SOURCE_REMOVE;
 }
 
 void
@@ -800,68 +883,69 @@ bz_full_view_set_entry_group (BzFullView   *self,
   if (group == self->group)
     return;
 
+  if (group == NULL)
+    return;
+
   dex_clear (&self->ui_future);
+  g_clear_handle_id (&self->developer_apps_idle, g_source_remove);
   g_clear_object (&self->group);
   g_clear_object (&self->ui_entry);
   g_clear_object (&self->runtime);
   g_clear_object (&self->group_model);
   gtk_toggle_button_set_active (self->description_toggle, FALSE);
 
-  if (group != NULL)
+  self->group    = g_object_ref (group);
+  self->ui_entry = bz_entry_group_dup_ui_entry (group);
+
+  if (self->ui_entry != NULL && bz_result_get_resolved (self->ui_entry))
     {
-      self->group    = g_object_ref (group);
-      self->ui_entry = bz_entry_group_dup_ui_entry (group);
+      BzEntry *entry                      = NULL;
+      g_autoptr (GListStore) store        = NULL;
+      g_autoptr (DexFuture) future        = NULL;
+      g_autoptr (DexFuture) object_future = NULL;
+      GWeakRef *wr                        = NULL;
 
-      if (self->ui_entry != NULL && bz_result_get_resolved (self->ui_entry))
-        {
-          BzEntry *entry                      = NULL;
-          g_autoptr (GListStore) store        = NULL;
-          g_autoptr (DexFuture) future        = NULL;
-          g_autoptr (DexFuture) object_future = NULL;
-          GWeakRef *wr                        = NULL;
+      entry = bz_result_get_object (self->ui_entry);
+      store = g_list_store_new (BZ_TYPE_ENTRY);
+      g_list_store_append (store, entry);
 
-          entry = bz_result_get_object (self->ui_entry);
-          store = g_list_store_new (BZ_TYPE_ENTRY);
-          g_list_store_append (store, entry);
+      future            = dex_future_new_for_object (store);
+      self->group_model = bz_result_new (future);
 
-          future            = dex_future_new_for_object (store);
-          self->group_model = bz_result_new (future);
-
-          object_future = dex_future_new_for_object (entry);
-          wr            = bz_track_weak (self);
-          dex_unref (on_ui_entry_resolved (object_future, wr));
-          bz_weak_release (wr);
-        }
-      else
-        {
-          g_autoptr (DexFuture) future = NULL;
-
-          future            = bz_entry_group_dup_all_into_store (group);
-          self->group_model = bz_result_new (future);
-
-          if (self->ui_entry != NULL)
-            {
-              g_autoptr (DexFuture) ui_future = NULL;
-
-              adw_view_stack_set_visible_child_name (self->stack, "loading");
-
-              ui_future = bz_result_dup_future (self->ui_entry);
-              ui_future = dex_future_then (
-                  ui_future,
-                  (DexFutureCallback) on_ui_entry_resolved,
-                  bz_track_weak (self),
-                  bz_weak_release);
-              self->ui_future = g_steal_pointer (&ui_future);
-            }
-        }
+      object_future = dex_future_new_for_object (entry);
+      wr            = bz_track_weak (self);
+      dex_unref (on_ui_entry_resolved (object_future, wr));
+      bz_weak_release (wr);
     }
   else
-    adw_view_stack_set_visible_child_name (self->stack, "empty");
+    {
+      g_autoptr (DexFuture) future = NULL;
+
+      future            = bz_entry_group_dup_all_into_store (group);
+      self->group_model = bz_result_new (future);
+
+      if (self->ui_entry != NULL)
+        {
+          g_autoptr (DexFuture) ui_future = NULL;
+
+          adw_view_stack_set_visible_child_name (self->stack, "loading");
+
+          ui_future = bz_result_dup_future (self->ui_entry);
+          ui_future = dex_future_then (
+              ui_future,
+              (DexFutureCallback) on_ui_entry_resolved,
+              bz_track_weak (self),
+              bz_weak_release);
+          self->ui_future = g_steal_pointer (&ui_future);
+        }
+    }
 
   gtk_adjustment_set_value (gtk_scrolled_window_get_vadjustment (GTK_SCROLLED_WINDOW (self->main_scroll)), 0.0);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ENTRY_GROUP]);
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_UI_ENTRY]);
+
+  g_idle_add_full (G_PRIORITY_DEFAULT_IDLE, (GSourceFunc) idle_focus_install, bz_track_weak (self), bz_weak_release);
 }
 
 BzEntryGroup *

@@ -20,19 +20,16 @@
 
 #include <glib/gi18n.h>
 
-#include "bz-app-permissions.h"
 #include "bz-app-size-dialog.h"
 #include "bz-application-map-factory.h"
 #include "bz-application.h"
 #include "bz-async-texture.h"
 #include "bz-bundle-install-dialog.h"
+#include <bzvala.h>
+#include "bz-safety-dialog.h"
 #include "context-tile-callbacks.h"
 #include "env.h"
-#include "bz-flatpak-repo.h"
-#include "bz-release.h"
 #include "safety-calculator.h"
-#include "bz-safety-dialog.h"
-#include "bz-state-info.h"
 #include "template-callbacks.h"
 #include "util.h"
 
@@ -246,6 +243,20 @@ get_safety_icon_name (gpointer object,
 }
 
 static char *
+get_repo_blurb (gpointer    object,
+                const char *comment,
+                const char *description)
+{
+  if (comment != NULL && *comment != '\0')
+    return g_strdup (comment);
+
+  if (description != NULL && *description != '\0')
+    return g_strdup (description);
+
+  return g_strdup ("");
+}
+
+static char *
 format_url (gpointer    object,
             const char *url)
 {
@@ -320,7 +331,7 @@ show_cb (BzBundleInstallDialog *self,
   id = bz_entry_get_id (self->entry);
   adw_dialog_close (ADW_DIALOG (gtk_widget_get_ancestor (GTK_WIDGET (self), ADW_TYPE_DIALOG)));
   gtk_widget_activate_action (GTK_WIDGET (self), "window.show-group",
-                              "s", id);
+                              "(sb)", id, TRUE);
 }
 
 static void
@@ -401,6 +412,7 @@ bz_bundle_install_dialog_class_init (BzBundleInstallDialogClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, get_disk_title);
   gtk_widget_class_bind_template_callback (widget_class, get_safety_subtitle);
   gtk_widget_class_bind_template_callback (widget_class, get_safety_icon_name);
+  gtk_widget_class_bind_template_callback (widget_class, get_repo_blurb);
   gtk_widget_class_bind_template_callback (widget_class, format_url);
   gtk_widget_class_bind_template_callback (widget_class, get_header_halign);
   gtk_widget_class_bind_template_callback (widget_class, get_header_orientation);
@@ -536,8 +548,8 @@ install_fiber (GWeakRef *wr)
   g_autoptr (GError) local_error              = NULL;
   g_autoptr (BzTransaction) transaction       = NULL;
   g_autoptr (BzTransactionManager) ts_manager = NULL;
-  gboolean            success                 = FALSE;
-  g_autofree char    *error_message           = NULL;
+  gboolean         success                    = FALSE;
+  g_autofree char *error_message              = NULL;
 
   bz_weak_get_or_return_reject (self, wr);
 

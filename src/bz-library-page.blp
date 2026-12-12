@@ -232,6 +232,7 @@ template $BzLibraryPage: Adw.Bin {
                     icon-name: "sliders-horizontal-symbolic";
                     popover: sort_popover;
                     tooltip-text: _("Sort Options");
+                    visible: bind template.has-apps;
                     styles ["flat"]
                   }
                 }
@@ -247,15 +248,19 @@ template $BzLibraryPage: Adw.Bin {
                 visible: bind template.has-apps;
 
                 model: NoSelection {
-                  model: FilterListModel filter_model {
-                    filter: CustomFilter filter {};
+                  model: SliceListModel slice_model {
+                    size: 0;
 
-                    model: SortListModel sort_model {
-                      sorter: CustomSorter sorter {};
-                      model: bind template.model;
+                    model: FilterListModel filter_model {
+                      filter: CustomFilter filter {};
+
+                      model: SortListModel sort_model {
+                        sorter: CustomSorter sorter {};
+                        model: bind template.model;
+                      };
+
+                      notify::n-items => $n_filtered_items_changed(template);
                     };
-
-                    notify::n-items => $n_filtered_items_changed(template);
                   };
                 };
 

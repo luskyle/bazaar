@@ -23,13 +23,12 @@
 #define CATEGORY_FETCH_SIZE          48
 #define QUALITY_MODERATION_PAGE_SIZE 300
 #define KEYWORD_SEARCH_PAGE_SIZE     48
-#define ADWAITA_URL                  "https://arewelibadwaitayet.com"
 
 #include <json-glib/json-glib.h>
 #include <libdex.h>
 
 #include "bz-flathub-category.h"
-#include "bz-flathub-curated-selection.h"
+#include <bzvala.h>
 #include "bz-flathub-state.h"
 #include "bz-serializable.h"
 #include "env.h"
@@ -50,13 +49,6 @@ struct _BzFlathubState
 
   DexFuture *initializing;
 };
-
-typedef enum
-{
-  QUALITY_MODE_NONE,
-  QUALITY_MODE_FIRST,
-  QUALITY_MODE_RANDOM
-} QualityMode;
 
 static void
 serializable_iface_init (BzSerializableInterface *iface);
@@ -554,7 +546,7 @@ bz_flathub_state_dup_app_of_the_day_group (BzFlathubState *self)
   g_return_val_if_fail (self->map_factory != NULL, NULL);
 
   string = gtk_string_object_new (self->app_of_the_day);
-  return bz_application_map_factory_convert_one (self->map_factory, string);
+  return bz_application_map_factory_convert_one (self->map_factory, g_steal_pointer (&string));
 }
 
 GListModel *
@@ -693,15 +685,22 @@ bz_flathub_state_set_map_factory (BzFlathubState          *self,
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_MAP_FACTORY]);
 }
 
-static gboolean
-is_kde_plasma (void)
+static const char *
+get_de (void)
 {
-  const char *desktop = g_getenv ("XDG_CURRENT_DESKTOP");
+  const char *desktop = NULL;
 
+  desktop = g_getenv ("XDG_CURRENT_DESKTOP");
   if (desktop == NULL)
-    return FALSE;
+    return "adwaita";
 
-  return g_str_equal (desktop, "KDE") || g_strstr_len (desktop, -1, "KDE") != NULL;
+  if (g_strstr_len (desktop, -1, "KDE") != NULL)
+    return "kde";
+
+  if (g_strstr_len (desktop, -1, "COSMIC") != NULL)
+    return "cosmic";
+
+  return "adwaita";
 }
 
 static void
@@ -709,22 +708,17 @@ add_category (BzFlathubState *self,
               const char     *name,
               JsonNode       *node,
               GHashTable     *quality_set,
-              gboolean        is_json_object,
-              QualityMode     quality_mode,
+              gboolean        is_toplevel_json,
+              gboolean        has_carousel,
               gboolean        is_spotlight)
 {
   JsonObject    *object                   = NULL;
-  JsonObjectIter iter                     = { 0 };
   JsonArray     *hits_array               = NULL;
-  const char    *key                      = NULL;
-  const char    *app                      = NULL;
+  JsonArray     *toplevel_array           = NULL;
   g_autoptr (BzFlathubCategory) category  = NULL;
   g_autoptr (GtkStringList) store         = NULL;
   g_autoptr (GtkStringList) quality_store = NULL;
-  g_autoptr (GPtrArray) quality_apps      = NULL;
   guint app_count                         = 0;
-  guint quality_count                     = 0;
-  guint random_index                      = 0;
   guint i                                 = 0;
   int   total_entries                     = 0;
 
@@ -736,34 +730,26 @@ add_category (BzFlathubState *self,
   bz_flathub_category_set_is_spotlight (category, is_spotlight);
   bz_flathub_category_set_applications (category, G_LIST_MODEL (store));
 
-  object = json_node_get_object (node);
-
-  if (is_json_object)
+  if (is_toplevel_json)
     {
-      if (quality_mode == QUALITY_MODE_RANDOM)
-        quality_apps = g_ptr_array_new_with_free_func (g_free);
+      toplevel_array = json_node_get_array (node);
+      app_count      = json_array_get_length (toplevel_array);
 
-      json_object_iter_init (&iter, object);
-      while (json_object_iter_next (&iter, &key, NULL))
+      for (i = 0; i < app_count; i++)
         {
-          gtk_string_list_append (store, key);
+          const char *app_id = NULL;
 
-          if (g_hash_table_contains (quality_set, key))
-            {
-              if (quality_mode == QUALITY_MODE_RANDOM)
-                g_ptr_array_add (quality_apps, g_strdup (key));
-              else if (quality_mode == QUALITY_MODE_FIRST)
-                gtk_string_list_append (quality_store, key);
-            }
-          app_count++;
+          app_id = json_array_get_string_element (toplevel_array, i);
+          gtk_string_list_append (store, app_id);
+
+          if (has_carousel && g_hash_table_contains (quality_set, app_id))
+            gtk_string_list_append (quality_store, app_id);
         }
-      total_entries = json_object_get_size (object);
+      total_entries = app_count;
     }
   else
     {
-      if (quality_mode == QUALITY_MODE_RANDOM)
-        quality_apps = g_ptr_array_new_with_free_func (g_free);
-
+      object     = json_node_get_object (node);
       hits_array = json_object_get_array_member (object, "hits");
       app_count  = json_array_get_length (hits_array);
 
@@ -776,27 +762,10 @@ add_category (BzFlathubState *self,
           app_id  = json_object_get_string_member (element, "app_id");
           gtk_string_list_append (store, app_id);
 
-          if (g_hash_table_contains (quality_set, app_id))
-            {
-              if (quality_mode == QUALITY_MODE_RANDOM)
-                g_ptr_array_add (quality_apps, g_strdup (app_id));
-              else if (quality_mode == QUALITY_MODE_FIRST)
-                gtk_string_list_append (quality_store, app_id);
-            }
+          if (has_carousel && g_hash_table_contains (quality_set, app_id))
+            gtk_string_list_append (quality_store, app_id);
         }
       total_entries = json_object_get_int_member (object, "totalHits");
-    }
-
-  if (quality_mode == QUALITY_MODE_RANDOM && quality_apps != NULL)
-    {
-      quality_count = MIN (7, quality_apps->len);
-      for (i = 0; i < quality_count; i++)
-        {
-          random_index = g_random_int_range (0, quality_apps->len);
-          app          = g_ptr_array_index (quality_apps, random_index);
-          gtk_string_list_append (quality_store, app);
-          g_ptr_array_remove_index_fast (quality_apps, random_index);
-        }
     }
 
   bz_flathub_category_set_total_entries (category, total_entries);
@@ -843,7 +812,7 @@ initialize_fiber (GWeakRef *wr)
   g_autoptr (BzFlathubState) self    = NULL;
   g_autoptr (GError) local_error     = NULL;
   gboolean result                    = FALSE;
-  gboolean is_kde                    = is_kde_plasma ();
+  const char *de                     = get_de ();
   g_autoptr (GHashTable) quality_set = NULL;
 
   g_autoptr (DexFuture) aotd_f       = NULL;
@@ -856,7 +825,6 @@ initialize_fiber (GWeakRef *wr)
   g_autoptr (DexFuture) trending_f   = NULL;
   g_autoptr (DexFuture) mobile_f     = NULL;
   g_autoptr (DexFuture) passing_f    = NULL;
-  g_autoptr (DexFuture) adwaita_f    = NULL;
   g_autoptr (DexFuture) toolkit_f    = NULL;
   g_autoptr (DexFuture) emulators_f  = NULL;
   g_autoptr (DexFuture) launchers_f  = NULL;
@@ -882,18 +850,18 @@ initialize_fiber (GWeakRef *wr)
   }                                                                                    \
   G_STMT_END
 
-  if (is_kde)
-    ADD_REQUEST (toolkit_f, "/collection/developer/kde?locale=en");
-  else
-    {
-      adwaita_f = bz_https_query_json (ADWAITA_URL "/api/apps");
-      if (!dex_await (dex_ref (adwaita_f), &local_error))
-        {
-          g_warning ("Failed to complete request to arewelibadwaitayet: %s", local_error->message);
-          g_clear_error (&local_error);
-          adwaita_f = NULL;
-        }
-    }
+  {
+    g_autofree char *made_for_route = NULL;
+
+    made_for_route = g_strdup_printf ("/made-for/%s", de);
+    toolkit_f = bz_query_bazaar_json (made_for_route);
+    if (!dex_await (dex_ref (toolkit_f), &local_error))
+      {
+        g_warning ("Failed to complete request to bazaar %s: %s", made_for_route, local_error->message);
+        g_clear_error (&local_error);
+        dex_clear (&toolkit_f);
+      }
+  }
 
   ADD_REQUEST (passing_f, "/quality-moderation/passing-apps?page=1&page_size=%d", QUALITY_MODERATION_PAGE_SIZE);
   ADD_REQUEST (aotd_f, "/app-picks/app-of-the-day/%s", self->for_day);
@@ -904,7 +872,7 @@ initialize_fiber (GWeakRef *wr)
   ADD_REQUEST (added_f, "/collection/recently-added?page=0&per_page=%d", COLLECTION_FETCH_SIZE);
   ADD_REQUEST (popular_f, "/collection/popular?page=0&per_page=%d", COLLECTION_FETCH_SIZE);
   ADD_REQUEST (trending_f, "/collection/trending?page=0&per_page=%d", COLLECTION_FETCH_SIZE);
-  ADD_REQUEST (mobile_f, "/collection/mobile?page=0&per_page=%d", CATEGORY_FETCH_SIZE);
+  ADD_REQUEST (mobile_f, "/collection/mobile?sort_by=trending&page=0&per_page=%d", CATEGORY_FETCH_SIZE);
   ADD_REQUEST (game_only_f, "/collection/category/game?exclude_subcategories=emulator&exclude_subcategories=packageManager&exclude_subcategories=utility&exclude_subcategories=network&exclude_subcategories=gameTool&exclude_subcategories=launcherStore&sort_by=trending&page=0&per_page=%d", CATEGORY_FETCH_SIZE);
   ADD_REQUEST (emulators_f, "/collection/category/game/subcategories?subcategory=emulator&sort_by=trending&page=0&per_page=%d", CATEGORY_FETCH_SIZE);
   ADD_REQUEST (launchers_f, "/collection/category/game/subcategories?subcategory=packageManager&subcategory=launcherStore&sort_by=trending&page=0&per_page=%d", CATEGORY_FETCH_SIZE);
@@ -969,15 +937,15 @@ initialize_fiber (GWeakRef *wr)
       }
   }
 
-  add_category (self, "trending", GET_BOXED (trending_f), quality_set, FALSE, QUALITY_MODE_NONE, TRUE);
-  add_category (self, "popular", GET_BOXED (popular_f), quality_set, FALSE, QUALITY_MODE_NONE, TRUE);
-  add_category (self, "recently-added", GET_BOXED (added_f), quality_set, FALSE, QUALITY_MODE_NONE, TRUE);
-  add_category (self, "recently-updated", GET_BOXED (updated_f), quality_set, FALSE, QUALITY_MODE_NONE, TRUE);
-  add_category (self, "mobile", GET_BOXED (mobile_f), quality_set, FALSE, QUALITY_MODE_NONE, TRUE);
-  add_category (self, "game-only", GET_BOXED (game_only_f), quality_set, FALSE, QUALITY_MODE_NONE, FALSE);
-  add_category (self, "emulators", GET_BOXED (emulators_f), quality_set, FALSE, QUALITY_MODE_NONE, FALSE);
-  add_category (self, "launchers", GET_BOXED (launchers_f), quality_set, FALSE, QUALITY_MODE_NONE, FALSE);
-  add_category (self, "game-tools", GET_BOXED (game_tools_f), quality_set, FALSE, QUALITY_MODE_NONE, FALSE);
+  add_category (self, "trending", GET_BOXED (trending_f), quality_set, FALSE, FALSE, TRUE);
+  add_category (self, "popular", GET_BOXED (popular_f), quality_set, FALSE, FALSE, TRUE);
+  add_category (self, "recently-added", GET_BOXED (added_f), quality_set, FALSE, FALSE, TRUE);
+  add_category (self, "recently-updated", GET_BOXED (updated_f), quality_set, FALSE, FALSE, TRUE);
+  add_category (self, "mobile", GET_BOXED (mobile_f), quality_set, FALSE, FALSE, TRUE);
+  add_category (self, "game-only", GET_BOXED (game_only_f), quality_set, FALSE, FALSE, FALSE);
+  add_category (self, "emulators", GET_BOXED (emulators_f), quality_set, FALSE, FALSE, FALSE);
+  add_category (self, "launchers", GET_BOXED (launchers_f), quality_set, FALSE, FALSE, FALSE);
+  add_category (self, "game-tools", GET_BOXED (game_tools_f), quality_set, FALSE, FALSE, FALSE);
 
   {
     static const char *categories[] = {
@@ -994,7 +962,7 @@ initialize_fiber (GWeakRef *wr)
         g_autoptr (DexFuture) future = NULL;
 
         request = g_strdup_printf (
-            "/collection/category/%s?page=0&per_page=%d",
+            "/collection/category/%s?sort_by=trending&page=0&per_page=%d",
             categories[i], CATEGORY_FETCH_SIZE);
 
         future = bz_query_flathub_v2_json_take (g_steal_pointer (&request));
@@ -1015,14 +983,12 @@ initialize_fiber (GWeakRef *wr)
         future = g_ptr_array_index (category_futures, i);
         node   = GET_BOXED (future);
 
-        add_category (self, categories[i], node, quality_set, FALSE, QUALITY_MODE_FIRST, FALSE);
+        add_category (self, categories[i], node, quality_set, FALSE, TRUE, FALSE);
       }
   }
 
-  if (is_kde)
-    add_category (self, "kde", GET_BOXED (toolkit_f), quality_set, FALSE, QUALITY_MODE_RANDOM, FALSE);
-  else if (adwaita_f != NULL)
-    add_category (self, "adwaita", GET_BOXED (adwaita_f), quality_set, TRUE, QUALITY_MODE_RANDOM, FALSE);
+  if (toolkit_f != NULL)
+    add_category (self, de, GET_BOXED (toolkit_f), quality_set, TRUE, TRUE, FALSE);
 
   return dex_future_new_true ();
 }

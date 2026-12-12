@@ -4,6 +4,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
 
+  <!-- Translators: Please treat "Bazaar" as a brand name and avoid translating. -->
   <name>Bazaar</name>
   <summary>Discover and install apps</summary>
   <description>
@@ -29,18 +30,19 @@
   </requires>
 
   <developer id="io.github.kolunmi">
+    <!-- Translators: Please treat "Bazaar" as a brand name and avoid translating. -->
     <name>The Bazaar Contributors</name>
   </developer>
 
   <url type="homepage">https://usebazaar.org/</url>
-  <url type="vcs-browser">https://github.com/bazaar-org/bazaar</url>
-  <url type="bugtracker">https://github.com/bazaar-org/bazaar/issues</url>
+  <url type="vcs-browser">https://gitlab.gnome.org/World/bazaar</url>
+  <url type="bugtracker">https://gitlab.gnome.org/World/bazaar/-/work_items</url>
   <url type="translate">https://l10n.gnome.org/module/bazaar/</url>
-  <url type="faq">https://github.com/bazaar-org/bazaar/blob/master/README.md</url>
-  <url type="help">https://github.com/bazaar-org/bazaar/discussions</url>
-  <url type="donation">https://github.com/sponsors/kolunmi</url>
-  <url type="contact">https://github.com/kolunmi</url>
-  <url type="contribute">https://github.com/bazaar-org/bazaar</url>
+  <url type="faq">https://gitlab.gnome.org/World/bazaar/-/blob/main/README.md?ref_type=heads</url>
+  <url type="help">https://gitlab.gnome.org/World/bazaar/-/blob/main/README.md?ref_type=heads</url>
+  <url type="donation">https://ko-fi.com/kolunmi</url>
+  <url type="contact">https://gitlab.gnome.org/World/bazaar</url>
+  <url type="contribute">https://gitlab.gnome.org/World/bazaar</url>
 
   <translation type="gettext">bazaar</translation>
   <launchable type="desktop-id">io.github.kolunmi.Bazaar.desktop</launchable>
@@ -75,8 +77,185 @@
   </screenshots>
 
   <releases>
+    <release version="0.10.1" date="2026-11-29">
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.10.1</url>
+      <description translate="no">
+        <p>
+          <em>Changes</em>
+        </p>
+        <ul>
+          <li>Added a distributions page to the download statistics</li>
+          <li>GNOME Shell search results now respect your blocklists and filters</li>
+          <li>Added support for more app permissions</li>
+        </ul>
+        <p>
+          <em>Bug Fixes</em>
+        </p>
+        <ul>
+          <li>Fixed installs failing on some non Systemd systems</li>
+          <li>Fixed the issue where updates could be installed when permission checks failed</li>
+          <li>Fixed several memory leaks and refcounting bugs</li>
+        </ul>
+        <p>
+          Thanks for reading, and have a great day!
+        </p>
+      </description>
+    </release>
+    <release version="0.10.0" date="2026-11-09">
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.10.0</url>
+      <description translate="no">
+        <p>
+          <em>Changes</em>
+        </p>
+        <ul>
+          <li>User remotes now fully work in the Flatpak version of Bazaar</li>
+          <li>Added a dialog to manage and remove remotes</li>
+          <li>Remotes added or removed outside of Bazaar are now detected &amp; handled</li>
+          <li>Redesigned the download statistics, with improved accessibility</li>
+          <li>Improved search speed and added typo tolerance</li>
+          <li>Improved support for regional language variants in app descriptions</li>
+        </ul>
+        <p>
+          Thanks for reading, and have a great day!
+        </p>
+      </description>
+    </release>
+    <release version="0.9.10" date="2026-10-25">
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.9.10</url>
+      <description translate="no">
+        <p>
+          <em>Changes</em>
+        </p>
+        <ul>
+          <li>Automatic updates no longer install app updates that request new permissions</li>
+          <li>All runtime updates are now grouped into a single entry</li>
+          <li>Improved the screenshot page closing gesture</li>
+          <li>The screenshot carousel now makes more effective use of horizontal space</li>
+          <li>Improved search results for queries with typos or common filler words</li>
+        </ul>
+        <p>
+          <em>Bug Fixes</em>
+        </p>
+        <ul>
+          <li>Fixed the title bar glitching on the app page when resizing the window on the app details page</li>
+          <li>Fixed several memory leaks</li>
+        </ul>
+        <p>
+          Thanks for reading, and have a great day!
+        </p>
+      </description>
+    </release>
+    <release version="0.9.9" date="2026-10-16">
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.9.9</url>
+      <description translate="no">
+        <p>
+          <em>Changes</em>
+        </p>
+        <ul>
+          <li>Added a "Finishing Up" label on transaction tiles in the library view to clarify what is happening during the period between the end of a download and the conclusion of the full transaction</li>
+          <li>Reduced download worker subprocess count while increasing the maximum connections allowed, improving memory usage</li>
+        </ul>
+        <p>
+          <em>Bug Fixes</em>
+        </p>
+        <ul>
+          <li>Fixed an issue where available app updates would sometimes duplicate when the app checks for more updates while simultaneously installing updates</li>
+          <li>Fixed a few harmless compilation warnings</li>
+        </ul>
+        <p>
+          Thanks for reading, and have a great day!
+        </p>
+      </description>
+    </release>
+    <release version="0.9.8" date="2026-10-12">
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.9.8</url>
+      <description translate="no">
+        <p>
+          <em>Changes</em>
+        </p>
+        <ul>
+          <li>Improved startup time</li>
+          <li>Closing the screenshot viewer now returns to the screenshot you were viewing</li>
+          <li>System remotes are now preferred over user remotes</li>
+        </ul>
+        <p>
+          <em>Bug Fixes</em>
+        </p>
+        <ul>
+          <li>Fixed an issue where two windows could open when launching the app</li>
+          <li>Fixed app icons not loading for sideloaded apps</li>
+          <li>Fixed an issue where apps could not be installed when using the Flatpak version on Ubuntu</li>
+        </ul>
+        <p>
+          Thanks for reading, and have a great day!
+        </p>
+      </description>
+    </release>
+    <release version="0.9.7" date="2026-10-03">
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.9.7</url>
+      <description translate="no">
+        <p>
+          <em>Changes</em>
+        </p>
+        <ul>
+          <li>Updated to the GNOME 51 Flatpak runtime</li>
+          <li>Reworked the screenshot opening animation</li>
+          <li>Added a warning dialog before updating when an app requests new permissions</li>
+        </ul>
+        <p>
+          Thanks for reading, and have a great day!
+        </p>
+      </description>
+    </release>
+    <release version="0.9.6" date="2026-09-18">
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.9.6</url>
+      <description translate="no">
+        <p>
+          <em>Changes</em>
+        </p>
+        <ul>
+          <li>Added support for installing COSMIC applets </li>
+          <li>Added a new "Made for COSMIC" category for users on that DE</li>
+        </ul>
+        <p>
+          <em>Bug Fixes</em>
+        </p>
+        <ul>
+          <li>Fixed an issue where you could not click anything on the add-ons page</li>
+          <li>Fixed an issue where installing apps straight from search would not mark the app as installed</li>
+        </ul>
+        <p>
+          Thanks for reading, and have a great day!
+        </p>
+      </description>
+    </release>
+    <release version="0.9.5" date="2026-09-08">
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.9.5</url>
+      <description translate="no">
+        <p>
+          <em>Changes</em>
+        </p>
+        <ul>
+          <li>Removed the install selection dialog and moved the other options to the app page</li>
+          <li>Apps are now only marked EOL when all sources are EOL</li>
+          <li>Installed apps are now only marked EOL if the installed source specifically is EOL</li>
+          <li>Categories now show Trending instead of Popular, to match the Flathub site</li>
+          <li>You can now drop <code>.flatpak</code> and <code>.flatpakref</code> files onto a window to open them</li>
+        </ul>
+        <p>
+          <em>Bug Fixes</em>
+        </p>
+        <ul>
+          <li>Fixed the app not launching on Linux Mint, Zorin OS, and some other LTS distros</li>
+          <li>Fixed an issue where the cursor would stay a spinner for a while when opening the app</li>
+        </ul>
+        <p>
+          Thanks for reading, and have a great day!
+        </p>
+      </description>
+    </release>
     <release version="0.9.4" date="2026-08-14">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.9.4</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.9.4</url>
       <description translate="no">
         <p>
           <em>Changes</em>
@@ -92,7 +271,7 @@
       </description>
     </release>
     <release version="0.9.3" date="2026-08-12">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.9.3</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.9.3</url>
       <description translate="no">
         <p>
           <em>Changes</em>
@@ -107,7 +286,7 @@
       </description>
     </release>
     <release version="0.9.2" date="2026-08-03">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.9.2</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.9.2</url>
         <description translate="no">
           <p>
             <em>New Features</em>
@@ -131,7 +310,7 @@
         </description>
     </release>
     <release version="0.9.1" date="2026-07-08">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.9.1</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.9.1</url>
         <description translate="no">
           <p>
             <em>New Features</em>
@@ -153,7 +332,7 @@
         </description>
     </release>
     <release version="0.9.0" date="2026-06-30">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.9.0</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.9.0</url>
       <description translate="no">
         <p>
           <em>New Features</em>
@@ -177,7 +356,7 @@
       </description>
     </release>
     <release version="0.8.2" date="2026-06-07">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.8.2</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.8.2</url>
       <description translate="no">
         <p>
           <em>Maintenance Release</em>
@@ -195,7 +374,7 @@
       </description>
     </release>
     <release version="0.8.1" date="2026-05-22">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.8.1</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.8.1</url>
       <description translate="no">
         <p>
           Hot fix for an issue where updates would not show. Also adds a cancel button to the app tiles on the search page.
@@ -214,7 +393,7 @@
       </description>
     </release>
     <release version="0.8.0" date="2026-05-16">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.8.0</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.8.0</url>
         <description translate="no">
           <p>
             <em>New Features</em>
@@ -239,7 +418,7 @@
         </description>
     </release>
     <release version="0.7.15" date="2026-04-17">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.15</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.15</url>
       <description translate="no">
         <p>
           <em>New Features</em>
@@ -264,7 +443,7 @@
       </description>
     </release>
     <release version="0.7.14" date="2026-04-10">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.14</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.14</url>
         <description translate="no">
           <p>
             <em>New Features</em>
@@ -289,7 +468,7 @@
         </description>
     </release>
     <release version="0.7.13" date="2026-04-1">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.13</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.13</url>
       <description translate="no">
         <p>
           <em>Changes</em>
@@ -317,7 +496,7 @@
       </description>
     </release>
     <release version="0.7.11" date="2026-03-07">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.11</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.11</url>
       <description translate="no">
         <p>
           This release contains many technical improvements. This changelog
@@ -347,7 +526,7 @@
       </description>
     </release>
     <release version="0.7.10" date="2026-02-22">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.10</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.10</url>
       <description translate="no">
         <p>
           This release fixes some bugs and greatly improves search
@@ -366,7 +545,7 @@
       </description>
     </release>
     <release version="0.7.9" date="2026-02-21">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.9</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.9</url>
       <description translate="no">
         <p>**New Features**</p>
         <ul>
@@ -384,7 +563,7 @@
       </description>
     </release>
     <release version="0.7.8" date="2026-02-11">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.8</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.8</url>
       <description translate="no">
         <p>
           This release lets you view and remove user-scoped installed apps from the library page in the Flatpak version of the app.
@@ -393,7 +572,7 @@
       </description>
     </release>
     <release version="0.7.7" date="2026-02-09">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.7</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.7</url>
       <description translate="no">
         <p>This release comes with the following improvements:</p>
         <ul>
@@ -407,7 +586,7 @@
       </description>
     </release>
     <release version="0.7.6" date="2026-01-28">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.6</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.6</url>
       <description translate="no">
         <p>This release comes with the following improvements:</p>
         <ul>
@@ -423,13 +602,13 @@
       </description>
     </release>
     <release version="0.7.5" date="2026-01-18">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.5</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.5</url>
       <description translate="no">
         <p>Minor bugfix release</p>
       </description>
     </release>
     <release version="0.7.4" date="2026-01-18">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.4</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.4</url>
       <description translate="no">
         <p>This release comes with the following improvements:</p>
         <ul>
@@ -441,7 +620,7 @@
       </description>
     </release>
     <release version="0.7.3" date="2026-01-11">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.3</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.3</url>
       <description translate="no">
         <p>This release comes with the following improvements:</p>
         <ul>
@@ -456,13 +635,13 @@
       </description>
     </release>
     <release version="0.7.2" date="2026-01-03">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.2</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.2</url>
       <description translate="no">
         <p>This small release ensures the new icon is rendered correctly on KDE Plasma.</p>
       </description>
     </release>
     <release version="0.7.1" date="2026-01-03">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.1</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.1</url>
       <description translate="no">
         <p>This release comes with the following improvements:</p>
         <ul>
@@ -481,7 +660,7 @@
       </description>
     </release>
     <release version="0.7.0" date="2025-12-31">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.7.0</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.7.0</url>
       <description translate="no">
         <p>This release comes with the following improvements:</p>
         <ul>
@@ -500,19 +679,19 @@
       </description>
     </release>
     <release version="0.6.3" date="2025-12-14">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.6.3</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.6.3</url>
       <description translate="no">
         <p>Another quick release to restore alphabetical sorting on the installed page</p>
       </description>
     </release>
     <release version="0.6.2" date="2025-12-09">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.6.2</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.6.2</url>
       <description translate="no">
         <p>Quick release to allow manual refresh if flathub is being flaky</p>
       </description>
     </release>
     <release version="0.6.1" date="2025-12-09">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.6.1</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.6.1</url>
       <description translate="no">
         <p>This release comes with the following improvements:</p>
         <ul>
@@ -523,7 +702,7 @@
       </description>
     </release>
     <release version="0.6.0" date="2025-12-04">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.6.0</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.6.0</url>
       <description translate="no">
         <p>This release comes with the following improvements:</p>
         <ul>
@@ -541,97 +720,97 @@
       </description>
     </release>
     <release version="0.5.10" date="2025-11-12">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.5.10</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.5.10</url>
     </release>
     <release version="0.5.9" date="2025-11-08">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.5.9</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.5.9</url>
     </release>
     <release version="0.5.8" date="2025-10-29">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.5.8</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.5.8</url>
     </release>
     <release version="0.5.7" date="2025-10-27">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.5.7</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.5.7</url>
     </release>
     <release version="0.5.6" date="2025-10-15">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.5.6</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.5.6</url>
     </release>
     <release version="0.5.5" date="2025-10-09">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.5.5</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.5.5</url>
     </release>
     <release version="0.5.4" date="2025-10-04">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.5.4</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.5.4</url>
     </release>
     <release version="0.5.3" date="2025-10-02">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.5.3</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.5.3</url>
     </release>
     <release version="0.5.2" date="2025-09-29">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.5.2</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.5.2</url>
     </release>
     <release version="0.5.1" date="2025-09-27">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.5.1</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.5.1</url>
     </release>
     <release version="0.5.0" date="2025-09-26">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.5.0</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.5.0</url>
     </release>
     <release version="0.4.11" date="2025-09-15">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.4.11</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.4.11</url>
     </release>
     <release version="0.4.10" date="2025-09-12">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.4.10</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.4.10</url>
     </release>
     <release version="0.4.9" date="2025-09-11">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.4.9</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.4.9</url>
     </release>
     <release version="0.4.8" date="2025-09-08">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.4.8</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.4.8</url>
     </release>
     <release version="0.4.7" date="2025-09-07">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.4.7</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.4.7</url>
     </release>
     <release version="0.4.6" date="2025-09-05">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.4.6</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.4.6</url>
     </release>
     <release version="0.4.5" date="2025-09-01">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.4.5</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.4.5</url>
     </release>
     <release version="0.4.4" date="2025-08-30">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.4.4</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.4.4</url>
     </release>
     <release version="0.4.3" date="2025-08-26">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.4.3</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.4.3</url>
     </release>
     <release version="0.4.2" date="2025-08-26">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.4.2</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.4.2</url>
     </release>
     <release version="0.4.1" date="2025-08-24">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.4.1</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.4.1</url>
     </release>
     <release version="0.4.0" date="2025-08-21">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.4.0</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.4.0</url>
     </release>
     <release version="0.3.2" date="2025-08-17">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.3.2</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.3.2</url>
     </release>
     <release version="0.3.1" date="2025-08-16">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.3.1</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.3.1</url>
     </release>
     <release version="0.3.0" date="2025-08-11">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.3.0</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.3.0</url>
     </release>
     <release version="0.2.3" date="2025-07-14">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.2.3</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.2.3</url>
     </release>
     <release version="0.2.2" date="2025-07-09">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.2.2</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.2.2</url>
     </release>
     <release version="0.2.1" date="2025-07-07">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.2.1</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.2.1</url>
     </release>
     <release version="0.2.0" date="2025-07-07">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.2.0</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.2.0</url>
     </release>
     <release version="0.1.0" date="2025-06-24">
-      <url type="details">https://github.com/bazaar-org/bazaar/releases/tag/v0.1.0</url>
+      <url type="details">https://gitlab.gnome.org/World/bazaar/-/releases/v0.1.0</url>
     </release>
   </releases>
 </component>

@@ -3,6 +3,7 @@
   <gresource prefix="/io/github/kolunmi/Bazaar/">
 
     <file>style.css</file>
+    <file>inspector.css</file>
 
     <file>internal-config.yaml</file>
     <file alias="pride-flags.yaml">progress-bar-designs/pride/pride-flags.yaml</file>
@@ -37,7 +38,6 @@
     <file preprocess="xml-stripblanks">bz-developer-badge.ui</file>
     <file preprocess="xml-stripblanks">bz-donations-dialog.ui</file>
     <file preprocess="xml-stripblanks">bz-entry-inspector.ui</file>
-    <file preprocess="xml-stripblanks">bz-entry-selection-row.ui</file>
     <file preprocess="xml-stripblanks">bz-error-dialog.ui</file>
     <file preprocess="xml-stripblanks">bz-favorite-button.ui</file>
     <file preprocess="xml-stripblanks">bz-favorites-page.ui</file>
@@ -59,7 +59,9 @@
     <file preprocess="xml-stripblanks">bz-preferences-dialog.ui</file>
     <file preprocess="xml-stripblanks">bz-progress-bar.ui</file>
     <file preprocess="xml-stripblanks">bz-releases-dialog.ui</file>
-    <file preprocess="xml-stripblanks">bz-releases-list.ui</file>
+    <file preprocess="xml-stripblanks">bz-releases-preview.ui</file>
+    <file preprocess="xml-stripblanks">bz-remote-app-tile.ui</file>
+    <file preprocess="xml-stripblanks">bz-remotes-dialog.ui</file>
     <file preprocess="xml-stripblanks">bz-rich-app-tile.ui</file>
     <file preprocess="xml-stripblanks">bz-safety-dialog.ui</file>
     <file preprocess="xml-stripblanks">bz-screenshot-page.ui</file>
@@ -72,6 +74,7 @@
     <file preprocess="xml-stripblanks">bz-transaction-list-dialog.ui</file>
     <file preprocess="xml-stripblanks">bz-transaction-tile.ui</file>
     <file preprocess="xml-stripblanks">bz-updates-card.ui</file>
+    <file preprocess="xml-stripblanks">bz-update-history-dialog.ui</file>
     <file preprocess="xml-stripblanks">bz-user-data-page.ui</file>
     <file preprocess="xml-stripblanks">bz-user-data-tile.ui</file>
     <file preprocess="xml-stripblanks">bz-window.ui</file>
@@ -105,6 +108,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/flathub-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/folder-download-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/gamepad-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/ghost-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/globe-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/go-previous-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/graph2-symbolic.svg</file>
@@ -123,9 +127,9 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/open-book-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/parent-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/paintbrush-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/penguin-alt-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/people-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/person-symbolic.svg</file>
-    <file preprocess="xml-stripblanks">icons/scalable/actions/pip-out-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/power-profile-performance-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/proprietary-code-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/puzzle-piece-symbolic.svg</file>
@@ -143,6 +147,7 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/software-update-available-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/star-outline-rounded-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/square-filled-symbolic.svg</file>
+    <file preprocess="xml-stripblanks">icons/scalable/actions/test-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/thumbs-up-outline-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/timer-sand-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/translations-symbolic.svg</file>
@@ -204,6 +209,7 @@
     <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Science.svg</file>
     <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.System.svg</file>
     <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Utilities.svg</file>
+    <file preprocess="xml-stripblanks">icons/system-component-runtime.svg</file>
     <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Mobile.svg</file>
     <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Trending.svg</file>
     <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Popular.svg</file>
@@ -211,15 +217,14 @@
     <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Updated.svg</file>
     <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Adwaita.svg</file>
     <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Kde.svg</file>
+    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Cosmic.svg</file>
 
-    <file preprocess="xml-stripblanks">icons/io.github.kolunmi.Bazaar.github.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolunmi.Bazaar.gitlab.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolunmi.Bazaar.gnome.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolunmi.Bazaar.kde.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolunmi.Bazaar.google.svg</file>
+    <file preprocess="xml-stripblanks">icons/io.github.kolunmi.Bazaar.login-github.svg</file>
+    <file preprocess="xml-stripblanks">icons/io.github.kolunmi.Bazaar.login-gitlab.svg</file>
+    <file preprocess="xml-stripblanks">icons/io.github.kolunmi.Bazaar.login-gnome.svg</file>
+    <file preprocess="xml-stripblanks">icons/io.github.kolunmi.Bazaar.login-kde.svg</file>
+    <file preprocess="xml-stripblanks">icons/io.github.kolunmi.Bazaar.login-google.svg</file>
 
-    <file>bz-install-controls.wdgt</file>
-    <file>bz-transact-icon.wdgt</file>
 
   </gresource>
 </gresources>

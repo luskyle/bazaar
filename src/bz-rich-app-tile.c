@@ -18,12 +18,12 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "bz-rich-app-tile.h"
+#include <bzvala.h>
+
 #include "bz-application.h"
 #include "bz-entry.h"
+#include "bz-rich-app-tile.h"
 #include "bz-rounded-picture.h"
-#include "bz-themed-entry-group-rect.h"
-#include "bz-transact-icon.h"
 #include "util.h"
 
 #include <glib/gi18n.h>
@@ -41,7 +41,6 @@ struct _BzRichAppTile
 
   GtkWidget          *picture_box;
   GtkWidget          *get_button;
-  BzTransactIconInfo *transact_icon_info;
   GtkWidget          *action_stack;
 };
 
@@ -60,6 +59,10 @@ enum
 static GParamSpec *props[LAST_PROP] = { 0 };
 
 static void update_ui_entry (BzRichAppTile *self);
+
+static void restore_action_transition (BzRichAppTile *self,
+                                       GParamSpec    *pspec,
+                                       gpointer       user_data);
 
 static void
 update_tracker (BzRichAppTile *self)
@@ -223,8 +226,8 @@ tile_clicked_cb (GtkButton     *button,
   if (self->group == NULL)
     return;
 
-  gtk_widget_activate_action (GTK_WIDGET (self), "window.show-group", "s",
-                              bz_entry_group_get_id (self->group));
+  gtk_widget_activate_action (GTK_WIDGET (self), "window.show-group", "(sb)",
+                              bz_entry_group_get_id (self->group), TRUE);
 }
 
 static gboolean
@@ -350,7 +353,7 @@ bz_rich_app_tile_class_init (BzRichAppTileClass *klass)
   g_type_ensure (BZ_TYPE_TRANSACT_ICON);
   g_type_ensure (BZ_TYPE_LIST_TILE);
   g_type_ensure (BZ_TYPE_ROUNDED_PICTURE);
-  g_type_ensure (BZ_TYPE_THEMED_ENTRY_GROUP_RECT);
+  g_type_ensure (BZ_TYPE_THEMED_RECT);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/io/github/kolunmi/Bazaar/bz-rich-app-tile.ui");
   gtk_widget_class_bind_template_callback (widget_class, tile_clicked_cb);
@@ -364,7 +367,6 @@ bz_rich_app_tile_class_init (BzRichAppTileClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, cancel_button_clicked_cb);
   gtk_widget_class_bind_template_child (widget_class, BzRichAppTile, picture_box);
   gtk_widget_class_bind_template_child (widget_class, BzRichAppTile, get_button);
-  gtk_widget_class_bind_template_child (widget_class, BzRichAppTile, transact_icon_info);
   gtk_widget_class_bind_template_child (widget_class, BzRichAppTile, action_stack);
 
   gtk_widget_class_set_accessible_role (widget_class, GTK_ACCESSIBLE_ROLE_BUTTON);
@@ -378,6 +380,7 @@ bz_rich_app_tile_init (BzRichAppTile *self)
   const char           *get_label = NULL;
 
   gtk_widget_init_template (GTK_WIDGET (self));
+  g_signal_connect_after (self, "notify::group", G_CALLBACK (restore_action_transition), NULL);
 
   /* Translators: If you can't find a short enough translation, use "/" to use an icon instead. */
   get_label = _ ("Get");
@@ -421,6 +424,8 @@ bz_rich_app_tile_set_group (BzRichAppTile *self,
   g_autofree char *label              = NULL;
 
   g_return_if_fail (BZ_IS_RICH_APP_TILE (self));
+
+  gtk_stack_set_transition_type (GTK_STACK (self->action_stack), GTK_STACK_TRANSITION_TYPE_NONE);
 
   g_clear_object (&self->group);
 
@@ -469,6 +474,14 @@ bz_rich_app_tile_focus_action_button (BzRichAppTile *self)
   visible_child = gtk_stack_get_visible_child (GTK_STACK (self->action_stack));
   if (visible_child != NULL)
     gtk_widget_grab_focus (visible_child);
+}
+
+static void
+restore_action_transition (BzRichAppTile *self,
+                           GParamSpec    *pspec,
+                           gpointer       user_data)
+{
+  gtk_stack_set_transition_type (GTK_STACK (self->action_stack), GTK_STACK_TRANSITION_TYPE_CROSSFADE);
 }
 
 /* End of bz-rich-app-tile.c */

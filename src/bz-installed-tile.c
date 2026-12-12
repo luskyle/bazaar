@@ -18,19 +18,17 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+#include <bzvala.h>
 #include <glib/gi18n.h>
 
 #include "bz-addons-dialog.h"
 #include "bz-entry-group-util.h"
 #include "bz-entry-group.h"
-#include "env.h"
-#include "error.h"
 #include "bz-installed-tile.h"
 #include "bz-library-page.h"
-#include "bz-state-info.h"
-#include "bz-transact-icon.h"
-#include "bz-transact-icon-info.h"
 #include "bz-window.h"
+#include "env.h"
+#include "error.h"
 
 struct _BzInstalledTile
 {
@@ -38,9 +36,9 @@ struct _BzInstalledTile
 
   BzEntryGroup *group;
 
-  GtkLabel   *title_label;
-  GtkButton  *support_button;
-  GtkButton  *remove_button;
+  GtkLabel  *title_label;
+  GtkButton *support_button;
+  GtkButton *remove_button;
 };
 
 G_DEFINE_FINAL_TYPE (BzInstalledTile, bz_installed_tile, BZ_TYPE_LIST_TILE)
@@ -198,7 +196,7 @@ support_cb (BzInstalledTile *self,
   if (url == NULL)
     return;
 
-  g_app_info_launch_default_for_uri (url, NULL, NULL);
+  gtk_widget_activate_action (GTK_WIDGET (button), "window.open-uri", "s", url);
 }
 
 static void
@@ -254,7 +252,6 @@ bz_installed_tile_class_init (BzInstalledTileClass *klass)
   g_type_ensure (BZ_TYPE_LIST_TILE);
   g_type_ensure (BZ_TYPE_ENTRY_GROUP);
   g_type_ensure (BZ_TYPE_TRANSACT_ICON);
-  g_type_ensure (BZ_TYPE_TRANSACT_ICON_INFO);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/io/github/kolunmi/Bazaar/bz-installed-tile.ui");
   gtk_widget_class_bind_template_child (widget_class, BzInstalledTile, title_label);
@@ -272,7 +269,7 @@ bz_installed_tile_class_init (BzInstalledTileClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, permissions_cb);
 
   gtk_widget_class_install_action (widget_class, "installed-tile.install-addons", NULL,
-                                 (GtkWidgetActionActivateFunc) install_addons_cb);
+                                   (GtkWidgetActionActivateFunc) install_addons_cb);
   gtk_widget_class_install_action (widget_class, "installed-tile.permissions", NULL,
                                    (GtkWidgetActionActivateFunc) permissions_cb);
 

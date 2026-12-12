@@ -47,7 +47,13 @@ bz_search_engine_set_biases (BzSearchEngine *self,
 
 DexFuture *
 bz_search_engine_query (BzSearchEngine    *self,
-                        const char *const *terms);
+                        const char *const *terms,
+                        GCancellable      *cancellable);
+
+/* string utils */
+
+GStrv
+bz_str_split_into_search_terms (const char *search_text);
 
 G_END_DECLS
 

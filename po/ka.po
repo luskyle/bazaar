@@ -6,9 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: bazaar main\n"
-"Report-Msgid-Bugs-To: https://github.com/bazaar-org/bazaar/issues\n"
-"POT-Creation-Date: 2026-08-15 06:41+0000\n"
-"PO-Revision-Date: 2026-08-16 18:33+0200\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/bazaar/-/work_items\n"
+"POT-Creation-Date: 2026-11-23 18:56+0000\n"
+"PO-Revision-Date: 2026-11-24 08:26+0100\n"
 "Last-Translator: Ekaterine Papava <papava.e@gtu.ge>\n"
 "Language-Team: Georgian <ka@li.org>\n"
 "Language: ka\n"
@@ -16,82 +16,84 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:2
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:7 src/bz-window.blp:47
-#: src/bz-window.blp:203 src/bz-window.c:391 src/bz-window.c:392
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: data/io.github.kolunmi.Bazaar.desktop.in:3 data/io.github.kolunmi.Bazaar.metainfo.xml.in:8
+#: src/bz-window.blp:55 src/bz-window.blp:192 src/bz-window.c:435 src/bz-window.c:436
 msgid "Bazaar"
 msgstr "Bazaar"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:3
+#: data/io.github.kolunmi.Bazaar.desktop.in:4
 msgid "App Store"
 msgstr "აპლიკაციების მაღაზია"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:4
+#: data/io.github.kolunmi.Bazaar.desktop.in:5
 msgid "Add, remove or update flatpak software on this computer"
 msgstr "დაამატეთ, წაშალეთ და განაახლეთ flatpak-ის პროგრამები ამ კომპიუტერზე"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:10
+#: data/io.github.kolunmi.Bazaar.desktop.in:11
 msgid "System;Package;Manager;Discover;Flatpak;Software;App;Store;"
-msgstr ""
+msgstr "System;Package;Manager;Discover;Flatpak;Software;App;Store;სისტემა;პაკეტები;მართვა;მაღაზია;პროგრამები;"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:17
+#: data/io.github.kolunmi.Bazaar.desktop.in:18
 msgid "New Window"
 msgstr "ახალი ფანჯარა"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:8
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:9
 msgid "Discover and install apps"
 msgstr "აღმოაჩინეთ და დააყენეთ აპები"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:10
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:11
 msgid ""
-"A fast and modern app store for Linux with a focus on discovering and "
-"installing Flatpak apps and add-ons, particularly from Flathub."
+"A fast and modern app store for Linux with a focus on discovering and installing Flatpak apps and add-ons, "
+"particularly from Flathub."
 msgstr ""
-
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:15
-msgid "Queue multiple installs and keep browsing"
-msgstr ""
+"სწრაფი და თანამედროვე აპების მაღაზია Linux-ისთვის Flatpak-ის აპების დამატებების ადვილად დასაყენებლად. "
+"განსაკუთრებით Flathub-იდან."
 
 #: data/io.github.kolunmi.Bazaar.metainfo.xml.in:16
-msgid "Easily view app permissions"
-msgstr ""
+msgid "Queue multiple installs and keep browsing"
+msgstr "ჩააყენეთ რიგში ბევრი რამის დაყენება და გააგრძელეთ თვალიერება"
 
 #: data/io.github.kolunmi.Bazaar.metainfo.xml.in:17
-msgid "Sign in to Flathub to view and manage your favorites"
-msgstr ""
+msgid "Easily view app permissions"
+msgstr "აპის წვდომების იოლი ნახვა"
 
 #: data/io.github.kolunmi.Bazaar.metainfo.xml.in:18
-msgid "Search apps directly from GNOME Shell"
-msgstr ""
+msgid "Sign in to Flathub to view and manage your favorites"
+msgstr "შედით Flathub-ში რჩეულების სამართავად და დასათვალიერებლად"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:30 src/bz-application.c:723
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:19
+msgid "Search apps directly from GNOME Shell"
+msgstr "მოძებნეთ აპები პირდაპირ GNOME Shell-დან"
+
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:34 src/bz-application.c:897
 msgid "The Bazaar Contributors"
 msgstr "Bazaar-ის მოხალისეები"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:55
-msgid "The home page displaying Flathub apps"
-msgstr ""
-
 #: data/io.github.kolunmi.Bazaar.metainfo.xml.in:59
+msgid "The home page displaying Flathub apps"
+msgstr "საწყისი გვერდი აჩვენებს Flathub-ის აპებს"
+
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:63
 msgid "App page for Exhibit"
 msgstr "აპლიკაციის გვერდი გამოფენისთვის"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:63
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:67
 msgid "Library page"
 msgstr "ბიბლიოთეკის გვერდი"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:67
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:71
 msgid "Search page"
 msgstr "გვერდის მოძებნა"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:71
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:75
 msgid "Category page"
 msgstr "კატეგორიის გვერდი"
 
-#: src/bz-addon-tile.blp:64 src/bz-installed-tile.blp:55
-#: src/bz-rich-app-tile.blp:142
+#: src/bz-addon-tile.blp:62 src/bz-installed-tile.blp:53 src/bz-rich-app-tile.blp:142
 msgid "Stopped Receiving Updates"
 msgstr "განახლებების მიღება შეჩერებულია"
 
@@ -100,9 +102,8 @@ msgctxt "Install Controls"
 msgid "Uninstall"
 msgstr "წაშლა"
 
-#: src/bz-addon-tile.c:170 src/bz-bundle-install-dialog.blp:148
-#: src/bz-bundle-install-dialog.blp:162 src/bz-favorites-tile.c:157
-#: src/bz-install-controls.wdgt:29
+#: src/bz-addon-tile.c:170 src/bz-bundle-install-dialog.blp:148 src/bz-bundle-install-dialog.blp:162
+#: src/bz-favorites-tile.c:157 src/bz-install-controls.blp:49
 msgctxt "Install Controls"
 msgid "Install"
 msgstr "დაყენება"
@@ -111,8 +112,8 @@ msgstr "დაყენება"
 msgid "Add-on"
 msgstr "დამატება"
 
-#: src/bz-addons-dialog.blp:15 src/bz-addons-dialog.blp:22
-#: src/bz-addons-dialog.blp:71 src/bz-installed-tile.blp:96
+#: src/bz-addons-dialog.blp:15 src/bz-addons-dialog.blp:22 src/bz-addons-dialog.blp:71
+#: src/bz-installed-tile.blp:93
 msgid "Manage Add-Ons"
 msgstr "დამატებების მართვა"
 
@@ -121,49 +122,60 @@ msgid "No Add-Ons Visible"
 msgstr "ხილული დამატებების გარეშე"
 
 #: src/bz-addons-dialog.blp:82
-msgid ""
-"Your current filter preferences are hiding all known add-ons. Try adjusting "
-"them."
-msgstr ""
+msgid "Your current filter preferences are hiding all known add-ons. Try adjusting them."
+msgstr "თქვენი მიმდინარე ფილტრის პარამეტრები მალავს ყველა ცნობილ დამატებას. სცადეთ, დააზუსტოთ ფილტრები."
 
 #: src/bz-addons-dialog.blp:89
 msgid "Add-on Page"
 msgstr "დამატების გვერდი"
 
-#: src/bz-addons-dialog.blp:205 src/bz-full-view.blp:408
+#: src/bz-addons-dialog.blp:172 src/bz-full-view.blp:266 src/context-tile-callbacks.c:142
+msgid "Download"
+msgstr "გადმოწერა"
+
+#. Translators: As in 'The app is installed'.
+#: src/bz-addons-dialog.blp:187 src/bz-app-tile.c:361 src/bz-full-view.blp:281 src/bz-releases-list.c:203
+msgid "Installed"
+msgstr "დაყენებულია"
+
+#: src/bz-addons-dialog.blp:221 src/bz-full-view.blp:405
 msgid "Downloads/Month"
 msgstr "გადმოწერა/თვე"
 
-#: src/bz-addons-dialog.blp:232 src/bz-full-view.blp:444
+#: src/bz-addons-dialog.blp:247 src/bz-full-view.blp:438
 msgid "Stopped Receiving Core Updates"
 msgstr "ძირითადი განახლებების მიღება გაჩერდა"
 
-#: src/bz-addons-dialog.blp:246
+#: src/bz-addons-dialog.blp:261
 msgid ""
-"This add-on uses a runtime that no longer receives updates or security "
-"fixes. It may become unsafe to use."
+"This add-on uses a runtime that no longer receives updates or security fixes. It may become unsafe to use."
 msgstr ""
+"ეს დამატება იყენებს ბიბლიოთეკას, რომელიც აღარ იღებს განახლებებს და უსაფრთხოების პაჩებს. ის, შეიძლება "
+"სახიფათო გახდეს გამოსაყენებლად."
 
-#: src/bz-addons-dialog.c:346
+#: src/bz-addons-dialog.blp:344 src/bz-full-view.blp:599
+msgid "Other Sources"
+msgstr "სხვა წყაროები"
+
+#: src/bz-addons-dialog.c:331
 #, c-format
 msgid "Add-on for %s"
 msgstr "დამატება %s-ისთვის"
 
-#: src/bz-addons-dialog.c:360 src/bz-full-view.c:590
+#: src/bz-addons-dialog.c:345 src/bz-full-view.c:608
 msgid "Show Less"
 msgstr "ნაკლების ჩვენება"
 
-#: src/bz-addons-dialog.c:360 src/bz-full-view.c:590 src/bz-section-view.blp:72
+#: src/bz-addons-dialog.c:345 src/bz-full-view.c:608 src/bz-section-view.blp:72
 msgid "Show More"
 msgstr "მეტის ჩვენება"
 
-#: src/bz-addons-dialog.c:410
+#: src/bz-addons-dialog.c:395
 msgid "Download Stats"
 msgstr "გადმოწერის სტატისტიკა"
 
-#: src/bz-age-rating-dialog.blp:7 src/bz-age-rating-dialog.blp:31
-#: src/bz-age-rating-dialog.c:737 src/context-tile-callbacks.c:187
-#: src/context-tile-callbacks.c:194
+#: src/bz-age-rating-dialog.blp:7 src/bz-age-rating-dialog.blp:31 src/bz-age-rating-dialog.c:737
+#: src/context-tile-callbacks.c:194 src/context-tile-callbacks.c:201
 msgid "Age Rating"
 msgstr "ასაკის რეიტინგი"
 
@@ -354,12 +366,8 @@ msgstr "კონტაქტის დეტალები"
 
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:198
-msgid ""
-"No information regarding sharing of social network usernames or email "
-"addresses"
-msgstr ""
-"ინფორმაცია სოციალური ქსელის მომხმარებლის ან ელფოსტის მისამართის გაზიარების "
-"შესახებ არ არსებობს"
+msgid "No information regarding sharing of social network usernames or email addresses"
+msgstr "ინფორმაცია სოციალური ქსელის მომხმარებლის ან ელფოსტის მისამართის გაზიარების შესახებ არ არსებობს"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:202
@@ -369,9 +377,7 @@ msgstr "ინფორმაციის იდენტიფიკაცი�
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:204
 msgid "No information regarding sharing of user information with third parties"
-msgstr ""
-"ინფორმაცია მომხმარებლის ინფორმაციის მესამე პირებისთვის გადაცემის შესახებ არ "
-"არსებობს"
+msgstr "ინფორმაცია მომხმარებლის ინფორმაციის მესამე პირებისთვის გადაცემის შესახებ არ არსებობს"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:208
@@ -381,9 +387,7 @@ msgstr "მდებარეობის გაზიარება"
 #. TRANSLATORS: content rating description, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:210
 msgid "No information regarding sharing of physical location with other users"
-msgstr ""
-"ინფორმაცია სხვა მომხმარებლებისთვის ფიზიკური მდებარეობის გაზიარების შესახებ "
-"არ არსებობს"
+msgstr "ინფორმაცია სხვა მომხმარებლებისთვის ფიზიკური მდებარეობის გაზიარების შესახებ არ არსებობს"
 
 #. TRANSLATORS: content rating title, see https://hughsie.github.io/oars/
 #: src/bz-age-rating-dialog.c:214
@@ -450,8 +454,7 @@ msgid "Does not include references to drugs"
 msgstr "ნარკოტიკებზე მიმართვას არ შეიცავს"
 
 #: src/bz-age-rating-dialog.c:426
-msgid ""
-"Does not include swearing, profanity, and other kinds of strong language"
+msgid "Does not include swearing, profanity, and other kinds of strong language"
 msgstr "არ შეიცავს მიმართვას გინებაზე, პროფანულობაზე ან სხვა უხეშ ენაზე"
 
 #: src/bz-age-rating-dialog.c:428
@@ -491,7 +494,7 @@ msgid "Violence"
 msgstr "ძალადობა"
 
 #. Translators: Age rating format, e.g. "12+" for ages 12 and up
-#: src/bz-age-rating-dialog.c:686 src/context-tile-callbacks.c:177
+#: src/bz-age-rating-dialog.c:686 src/context-tile-callbacks.c:184
 #, c-format
 msgid "%d+"
 msgstr "%d+"
@@ -541,129 +544,129 @@ msgstr "%s %s-ს შეეფერება"
 msgid "%s • %s"
 msgstr "%s • %s"
 
-#: src/bz-app-permissions.c:160
+#: src/bz-app-permissions.vala:54
 #, c-format
 msgid "System folder %s"
 msgstr "სისტემური საქაღალდე %s"
 
-#: src/bz-app-permissions.c:162
+#: src/bz-app-permissions.vala:56
 #, c-format
 msgid "Home subfolder %s"
 msgstr "საწყისი ქვესაქაღალდე %s"
 
-#: src/bz-app-permissions.c:164
+#: src/bz-app-permissions.vala:58
 msgid "Host system folders"
 msgstr "ჰოსტი სისტემის საქაღალდეები"
 
-#: src/bz-app-permissions.c:166
+#: src/bz-app-permissions.vala:60
 msgid "Host system configuration from /etc"
 msgstr "ჰოსტი სისტემის კონფიგურაცია /etc-დან"
 
-#: src/bz-app-permissions.c:169
+#: src/bz-app-permissions.vala:62
+msgid "Desktop folder"
+msgstr "სამუშაო მაგიდის საქაღალდე"
+
+#: src/bz-app-permissions.vala:62
 #, c-format
 msgid "Desktop subfolder %s"
 msgstr "სამუშაო მაგიდის ქვესაქაღალდე %s"
 
-#: src/bz-app-permissions.c:170
-msgid "Desktop folder"
-msgstr "სამუშაო მაგიდის საქაღალდე"
+#: src/bz-app-permissions.vala:64
+msgid "Documents folder"
+msgstr "დოკუმენტების საქაღალდე"
 
-#: src/bz-app-permissions.c:173
+#: src/bz-app-permissions.vala:64
 #, c-format
 msgid "Documents subfolder %s"
 msgstr "დოკუმენტების ქვესაქაღალდე %s"
 
-#: src/bz-app-permissions.c:174
-msgid "Documents folder"
-msgstr "დოკუმენტების საქაღალდე"
+#: src/bz-app-permissions.vala:66
+msgid "Music folder"
+msgstr "მუსიკის საქაღალდე"
 
-#: src/bz-app-permissions.c:177
+#: src/bz-app-permissions.vala:66
 #, c-format
 msgid "Music subfolder %s"
 msgstr "მუსიკის საქაღალდე: %s"
 
-#: src/bz-app-permissions.c:178
-msgid "Music folder"
-msgstr "მუსიკის საქაღალდე"
+#: src/bz-app-permissions.vala:68
+msgid "Pictures folder"
+msgstr "სურთების საქაღალდე"
 
-#: src/bz-app-permissions.c:181
+#: src/bz-app-permissions.vala:68
 #, c-format
 msgid "Pictures subfolder %s"
 msgstr "სურათების ქვესაქაღალდე %s"
 
-#: src/bz-app-permissions.c:182
-msgid "Pictures folder"
-msgstr "სურთების საქაღალდე"
+#: src/bz-app-permissions.vala:70
+msgid "Public Share folder"
+msgstr "საჯარო გაზიარების საქაღალდე"
 
-#: src/bz-app-permissions.c:185
+#: src/bz-app-permissions.vala:70
 #, c-format
 msgid "Public Share subfolder %s"
 msgstr "საჯარო გაზიარების ქვესაქაღალდე %s"
 
-#: src/bz-app-permissions.c:186
-msgid "Public Share folder"
-msgstr "საჯარო გაზიარების საქაღალდე"
+#: src/bz-app-permissions.vala:72
+msgid "Videos folder"
+msgstr "ვიდეოების საქაღალდე"
 
-#: src/bz-app-permissions.c:189
+#: src/bz-app-permissions.vala:72
 #, c-format
 msgid "Videos subfolder %s"
 msgstr "ვიდეოების ქვესაქაღალდე %s"
 
-#: src/bz-app-permissions.c:190
-msgid "Videos folder"
-msgstr "ვიდეოების საქაღალდე"
+#: src/bz-app-permissions.vala:74
+msgid "Templates folder"
+msgstr "შაბლონების საქაღალდე"
 
-#: src/bz-app-permissions.c:193
+#: src/bz-app-permissions.vala:74
 #, c-format
 msgid "Templates subfolder %s"
 msgstr "შაბლონების ქვესაქაღალდე %s"
 
-#: src/bz-app-permissions.c:194
-msgid "Templates folder"
-msgstr "შაბლონების საქაღალდე"
+#: src/bz-app-permissions.vala:76
+msgid "User cache folder"
+msgstr "მომხმარებლის ქეშის საქაღალდე"
 
-#: src/bz-app-permissions.c:197
+#: src/bz-app-permissions.vala:76
 #, c-format
 msgid "User cache subfolder %s"
 msgstr "მომხმარებლის ქეშის ქვესაქაღალდე %s"
 
-#: src/bz-app-permissions.c:198
-msgid "User cache folder"
-msgstr "მომხმარებლის ქეშის საქაღალდე"
+#: src/bz-app-permissions.vala:78
+msgid "User configuration folder"
+msgstr "მომხმარებლის კონფიგურაციის საქაღალდე"
 
-#: src/bz-app-permissions.c:201
+#: src/bz-app-permissions.vala:78
 #, c-format
 msgid "User configuration subfolder %s"
 msgstr "მომხმარებლის კონფიგურაციის ქვესაქაღალდე %s"
 
-#: src/bz-app-permissions.c:202
-msgid "User configuration folder"
-msgstr "მომხმარებლის კონფიგურაციის საქაღალდე"
+#: src/bz-app-permissions.vala:80
+msgid "User data folder"
+msgstr "მომხმარებლის მონაცემების საქაღალდე"
 
-#: src/bz-app-permissions.c:205
+#: src/bz-app-permissions.vala:80
 #, c-format
 msgid "User data subfolder %s"
 msgstr "მომხმარებლის მონაცემების ქვესაქაღალდე %s"
 
-#: src/bz-app-permissions.c:206
-msgid "User data folder"
-msgstr "მომხმარებლის მონაცემების საქაღალდე"
+#: src/bz-app-permissions.vala:82
+msgid "User runtime folder"
+msgstr "მომხმარებლის პროგრამების მონაცემების საქაღალდე"
 
-#: src/bz-app-permissions.c:209
+#: src/bz-app-permissions.vala:82
 #, c-format
 msgid "User runtime subfolder %s"
 msgstr "მომხმარებლის გაშვების გარემოს ქვესაქაღალდე %s"
 
-#: src/bz-app-permissions.c:210
-msgid "User runtime folder"
-msgstr "მომხმარებლის პროგრამების მონაცემების საქაღალდე"
-
-#: src/bz-app-permissions.c:212
+#: src/bz-app-permissions.vala:84
 #, c-format
 msgid "Filesystem access to %s"
 msgstr "ფაილური სისტემის წვდომა %s-ზე"
 
-#: src/bz-app-permissions.c:214
+#: src/bz-app-permissions.vala:86
 msgid "Unknown filesystem path"
 msgstr "უცნობი ფაილური სისტემის ბილიკი"
 
@@ -677,33 +680,33 @@ msgstr "დაყენებული ზომა"
 
 #: src/bz-app-size-dialog.blp:72
 msgid "Amount to download from the internet"
-msgstr ""
+msgstr "ინტერნეტიდან გადმოსაწერი ზომა"
 
 #: src/bz-app-size-dialog.blp:100
 msgid "Size on Disk"
 msgstr "ზომა დისკზე"
 
-#: src/bz-app-size-dialog.blp:203
+#: src/bz-app-size-dialog.blp:202
 msgid "Open user data folder"
 msgstr "მომხმარებლის მონაცემების საქაღალდის გახსნა"
 
-#: src/bz-app-size-dialog.blp:213
+#: src/bz-app-size-dialog.blp:212
 msgid "Your User Data"
 msgstr "თქვენი მომხმარებლის მონაცემები"
 
-#: src/bz-app-size-dialog.blp:214
+#: src/bz-app-size-dialog.blp:213
 msgid "Caches, settings, and other app data"
 msgstr "კეშები, პარამეტრები და აპის სხვა მონაცემები"
 
-#: src/bz-app-size-dialog.blp:234
+#: src/bz-app-size-dialog.blp:233
 msgid "Cache"
 msgstr "კეში"
 
-#: src/bz-app-size-dialog.blp:235
+#: src/bz-app-size-dialog.blp:234
 msgid "Temporary cached data"
 msgstr "დროებით ქეში"
 
-#: src/bz-app-size-dialog.blp:247
+#: src/bz-app-size-dialog.blp:246
 msgid "Clear Cache"
 msgstr "კეშის გასუფთავება"
 
@@ -715,9 +718,8 @@ msgstr "დაყენებული გაშვების გარემ�
 msgid "Runtime Download Size"
 msgstr "გაშვების გარემოს გადმოსაწერი ზომა"
 
-#: src/bz-app-size-dialog.c:111 src/bz-bundle-install-dialog.c:185
-#: src/context-tile-callbacks.c:104 src/context-tile-callbacks.c:394
-#: src/context-tile-callbacks.c:416
+#: src/bz-app-size-dialog.c:111 src/bz-bundle-install-dialog.c:182 src/context-tile-callbacks.c:104
+#: src/context-tile-callbacks.c:401 src/context-tile-callbacks.c:423
 msgid "N/A"
 msgstr "ა/მ"
 
@@ -725,149 +727,108 @@ msgstr "ა/მ"
 msgid "Storage"
 msgstr "საცავი"
 
-#: src/bz-app-tile.blp:56 src/bz-developer-badge.c:98
-#: src/bz-rich-app-tile.blp:106 src/bz-rich-app-tile.c:443
+#: src/bz-app-tile.blp:55 src/bz-developer-badge.c:98 src/bz-rich-app-tile.blp:106 src/bz-rich-app-tile.c:448
 msgid "Verified"
 msgstr "დამოწმებულია"
 
-#. Translators: As in 'The app is installed'.
-#: src/bz-app-tile.blp:87 src/bz-releases-list.c:206
-#: src/context-tile-callbacks.c:136
-msgid "Installed"
-msgstr "დაყენებულია"
-
 #. Translators: Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
-#: src/bz-application.c:726
+#: src/bz-application.c:900
 msgid "translator-credits"
 msgstr "ეკატერინე პაპავა"
 
-#: src/bz-application.c:736
+#: src/bz-application.c:910
 msgid "Special Thanks"
 msgstr "განსაკუთრებული მადლობა"
 
-#: src/bz-application.c:794
+#: src/bz-application.c:980
 msgid "Logged Out Successfully!"
 msgstr "გასვლა წარმატებულია!"
 
-#: src/bz-application.c:1000
-msgid "Ubuntu Troubles!"
-msgstr "Ubuntu-ის პრობლემები!"
-
-#: src/bz-application.c:1003
-msgid ""
-"Ubuntu 25.10 and newer have messed up default security rules, making it "
-"<b>impossible to install apps</b> from the Flatpak version of Bazaar, please "
-"just use the normal package for now by using\n"
-"\n"
-"<tt>sudo apt install bazaar</tt>\n"
-"\n"
-"You can then remove this Flatpak version with\n"
-"\n"
-"<tt>flatpak uninstall io.github.kolunmi.Bazaar</tt>"
-msgstr ""
-
-#: src/bz-application.c:1009
-msgid "Continue Anyway"
-msgstr "მაინც გაგრძელება"
-
-#: src/bz-application.c:1025
+#: src/bz-application.c:1153
 msgid "Performing setup…"
 msgstr "მორგების შესრულება…"
 
-#: src/bz-application.c:1124
-msgid "Set Up System Flathub?"
-msgstr "გნებავთ სისტემური Flathub-ის მორგება?"
-
-#: src/bz-application.c:1127
-msgid ""
-"The system Flathub remote is not set up. Bazaar requires Flathub to be "
-"configured on the system Flatpak installation to browse and install "
-"applications.\n"
-"\n"
-"You can still use Bazaar to browse and remove already installed apps."
-msgstr ""
-
-#: src/bz-application.c:1134
+#: src/bz-application.c:1195
 msgid "Set Up Flathub?"
 msgstr "გნებავთ Flathub-ის მორგება?"
 
-#: src/bz-application.c:1137
+#: src/bz-application.c:1198
 msgid ""
-"Flathub is not set up on this system. You will not be able to browse and "
-"install applications in Bazaar if its unavailable.\n"
+"Flathub is not set up on this system. You will not be able to browse and install applications in Bazaar if "
+"its unavailable.\n"
 "\n"
 "You can still use Bazaar to browse and remove already installed apps."
 msgstr ""
+"Flathub ამ სისტემაზე მორგებული არაა. თუ ის ხელმისაწვდომი არაა, Bazaar-ით პროგრამების ძებნას და დაყენებას ვერ "
+"შეძლებთ.\n"
+"\n"
+"Bazaar-ის გამოყენება ჯერ კიდევ შეგიძლიათ უკვე დაყენებული აპების დასათვალიერებლად და წასაშლელად."
 
-#: src/bz-application.c:1143
+#: src/bz-application.c:1203
 msgid "Later"
 msgstr "მოგვიანებით"
 
-#: src/bz-application.c:1144
+#: src/bz-application.c:1204
 msgid "Set Up Flathub"
 msgstr "Flathub-ის მორგება"
 
-#: src/bz-application.c:1675
+#: src/bz-application.c:1844
 msgid "A backend error occurred"
-msgstr ""
+msgstr "აღმოჩენილია უკანაბოლოს შეცდომა"
 
-#: src/bz-application.c:1883 src/bz-application.c:4148
+#: src/bz-application.c:2051 src/bz-application.c:4506
 msgid "Refreshing…"
 msgstr "განახლება…"
 
-#: src/bz-application.c:2042
+#: src/bz-application.c:2217
 #, c-format
 msgid "Loading %d apps…"
 msgstr "%d აპის ჩატვირთვა…"
 
-#: src/bz-application.c:2095 src/bz-application.c:2169
+#: src/bz-application.c:2278 src/bz-application.c:2355
 msgid "Failed to open file"
 msgstr "ფაილის გახსნის შეცდომა"
 
-#: src/bz-application.c:2183
+#: src/bz-application.c:2369
 msgid "Failed to load metainfo"
 msgstr "მეტაინფორმაციის ჩატვირთვა ჩავარდა"
 
-#: src/bz-application.c:2277
+#: src/bz-application.c:2495
 msgid "An initialization error occurred"
 msgstr "აღმოჩენილია ინიციალიზაციის შეცდომა"
 
-#: src/bz-application.c:2673
+#: src/bz-application.c:2936
 msgid "Checking for updates…"
 msgstr "განახლებების შემოწმება…"
 
-#: src/bz-application.c:2729
+#: src/bz-application.c:3051
 msgid "Failed to check for updates"
 msgstr "განახლებების შემოწმება ჩავარდა"
 
-#: src/bz-application.c:3916
-msgid "Malformed Link"
-msgstr "არასწორი ბმული"
-
-#: src/bz-application.c:3917
-msgid ""
-"The link used to open this app has incorrect capitalization and may stop "
-"working in the future.\n"
-"\n"
-"This is most likely caused by KRunner sending incorrect app IDs"
-msgstr ""
-
-#: src/bz-application.c:3925
+#: src/bz-application.c:4275
 msgid "Could not find app"
 msgstr "აპის პოვნა ვერ შეუძლებელია"
 
-#: src/bz-application.c:4145
+#: src/bz-application.c:4501
 #, c-format
 msgid "Loading %d app…"
 msgid_plural "Loading %d apps…"
 msgstr[0] "%d აპის ჩატვირთვა…"
 msgstr[1] "%d აპის ჩატვირთვა…"
 
-#: src/bz-application.c:4150
+#: src/bz-application.c:4508
 msgid "Writing to cache…"
 msgstr "კეშში ჩაწერა…"
 
-#: src/bz-apps-page.blp:97
+#: src/bz-application.c:4542
+msgid "Removing remote…"
+msgstr "დაშორებულის წაშლა…"
+
+#: src/bz-application.c:4559
+msgid "Could not remove remote"
+msgstr "დაშორებულის წაშლის შეცდომა"
+
+#: src/bz-apps-page.blp:97 src/bz-full-view.c:214
 msgid "Show All"
 msgstr "ყველას ჩვენება"
 
@@ -876,7 +837,7 @@ msgstr "ყველას ჩვენება"
 msgid "All \"%s\""
 msgstr "ყველა \"%s\""
 
-#: src/bz-apps-page.c:462 src/bz-subcategory-list.c:89
+#: src/bz-apps-page.c:462 src/bz-subcategory-list.c:88
 #, c-format
 msgid "%d Applications"
 msgstr "%d აპლიკაცია"
@@ -885,66 +846,125 @@ msgstr "%d აპლიკაცია"
 msgid "Failed to Load Article"
 msgstr "სტატიის ჩატვირთვის შეცდომა"
 
-#: src/bz-bundle-install-dialog.blp:21 src/bz-bundle-install-dialog.blp:27
+#: src/bz-bulk-install-dialog.c:88
+msgid "All apps are already installed"
+msgstr "ყველა აპი უკვე დაყენებულია"
+
+#: src/bz-bulk-install-dialog.c:90
+msgid "_OK"
+msgstr "_დიახ"
+
+#: src/bz-bulk-install-dialog.c:106
+#, c-format
+msgid "Install %u App?"
+msgid_plural "Install %u Apps?"
+msgstr[0] "დავაყენო %u აპლიკაცია?"
+msgstr[1] "დავაყენო %u აპლიკაცია?"
+
+#: src/bz-bulk-install-dialog.c:114
+msgid "The following will be installed. Additional shared components may also be installed"
+msgstr "მოხდება შემდეგის დაყენება. ასევე, შეიძლება, მოხდეს დამატებითი გაზიარებული კომპონენტების დაყენება"
+
+#: src/bz-bulk-install-dialog.c:115
+#, c-format
+msgid "%d addons will be installed."
+msgstr "მოხდება %d დამატების დაყენება."
+
+#: src/bz-bulk-install-dialog.c:116
+msgid "Additionally, addons will be installed."
+msgstr "დამატებით მოხდება დამატებების დაყენება."
+
+#: src/bz-bulk-install-dialog.c:117 src/bz-remotes-dialog.vala:179 src/bz-transaction-dialog.c:199
+#: src/bz-transaction-dialog.c:244
+msgid "_Cancel"
+msgstr "გაუ_ქმება"
+
+#: src/bz-bulk-install-dialog.c:118
+msgid "_Install All"
+msgstr "_ყველას დაყენება"
+
+#: src/bz-bundle-install-dialog.blp:20 src/bz-bundle-install-dialog.blp:26
 msgid "Bundle Installation"
 msgstr "პაკეტის დაყენება"
 
 #: src/bz-bundle-install-dialog.blp:198
 msgid "Additional dependencies may take extra space"
-msgstr ""
+msgstr "დამატებით დამოკიდებულებებს, შეიძლება, დამატებითი ადგილი დასჭირდეს"
 
 #: src/bz-bundle-install-dialog.blp:232
 msgid ""
-"Installing this app may require adding a new software source. Other apps "
-"from this source will show up in Bazaar.\n"
+"Installing this app may require adding a new software source. Other apps from this source will show up in "
+"Bazaar.\n"
 "\n"
 "Only add this source if you're sure you trust it."
 msgstr ""
+"ამ აპის დაყენებას, შეიძლება, ახალი პროგრამების დაყენების წყაროს დამატება დასჭირდეთ. Bazaar-ში ამ წყაროდან "
+"სხვა აპებიც გამოჩნდება.\n"
+"\n"
+"დაამატეთ წყარო, მხოლოდ, მაშინ, თუ მას ენდობით."
 
-#: src/bz-bundle-install-dialog.blp:412
+#: src/bz-bundle-install-dialog.blp:414
 msgid "Successfully Installed!"
 msgstr "დაყენება წარმატებულია!"
 
 #. TRANSLATORS: Button to launch an installed app
-#: src/bz-bundle-install-dialog.blp:438 src/bz-bundle-install-dialog.blp:524
-#: src/bz-rich-app-tile.blp:199 src/bz-transaction-tile.blp:300
+#: src/bz-bundle-install-dialog.blp:440 src/bz-bundle-install-dialog.blp:526 src/bz-rich-app-tile.blp:199
+#: src/bz-transaction-tile.blp:328
 msgid "Open"
 msgstr "გახსნა"
 
-#: src/bz-bundle-install-dialog.blp:448 src/bz-bundle-install-dialog.blp:534
+#: src/bz-bundle-install-dialog.blp:450 src/bz-bundle-install-dialog.blp:536
 msgid "Show App Details"
 msgstr "აპის დეტალების ჩვენება"
 
-#: src/bz-bundle-install-dialog.blp:499
+#: src/bz-bundle-install-dialog.blp:501
 msgid "Already Installed"
 msgstr "უკვე დაყენებულია"
 
-#: src/bz-bundle-install-dialog.blp:546
+#: src/bz-bundle-install-dialog.blp:548
 msgid "Installation Failed"
 msgstr "დაყენების შეცდომა"
 
-#: src/bz-bundle-install-dialog.c:168
+#: src/bz-bundle-install-dialog.c:165
 msgid "Unknown install size"
 msgstr "უცნობი დაყენების ზომა"
 
-#: src/bz-bundle-install-dialog.c:171
+#: src/bz-bundle-install-dialog.c:168
 #, c-format
 msgid "About %s to install"
 msgstr "დასაყენებლად საჭიროა დაახლ %s"
 
-#: src/bz-bundle-install-dialog.c:214
+#: src/bz-bundle-install-dialog.c:211
 msgid "No special permissions"
 msgstr "სპეციალური წვდომების გარეშე"
+
+#: src/bz-cosmic-place-applet-dialog.vala:25
+msgid "Place Applet"
+msgstr "აპლეტის მოთავსება"
+
+#: src/bz-cosmic-place-applet-dialog.vala:26
+msgid "Choose where to add this applet."
+msgstr "აირჩიეთ, სად დაემატება ეს აპლეტი."
+
+#: src/bz-cosmic-place-applet-dialog.vala:29 src/bz-entry-group-util.c:80 src/bz-rich-app-tile.blp:231
+msgid "Cancel"
+msgstr "გაუქმება"
+
+#: src/bz-cosmic-place-applet-dialog.vala:30
+msgid "Panel"
+msgstr "პანელი"
+
+#: src/bz-cosmic-place-applet-dialog.vala:31
+msgid "Dock"
+msgstr "დოკი"
 
 #: src/bz-curated-view.blp:27
 msgid "No Curation"
 msgstr "კურაციის გარეშე"
 
 #: src/bz-curated-view.blp:29
-msgid ""
-"There is no curation information provided on this system. You can still "
-"browse apps on Flathub"
-msgstr ""
+msgid "There is no curation information provided on this system. You can still browse apps on Flathub"
+msgstr "ამ სისტემაზე კურაციის ინფორმაცია მოწოდებული არაა. Flathub-ზე პროგრამების დათვალიერება მაინც შეგიძლიათ"
 
 #: src/bz-curated-view.blp:33
 msgid "Browse Flathub"
@@ -954,46 +974,75 @@ msgstr "Flathub-ის დათვალიერება"
 msgid "Offline"
 msgstr "ინტერნეტგარეშე"
 
+#. TRANSLATORS: accessible description of the installs graph, like "14 May to 31 Oct, highest on 30 Oct with 4,600"
+#: src/bz-data-graph.vala:44
+#, c-format
+msgid "%s to %s, highest on %s with %s"
+msgstr "%s-დან %s-მდე, უმაღლესი %s-ზე %s-ით"
+
+#. Translators: K is the suffix for thousands
+#: src/bz-data-graph.vala:243 src/context-tile-callbacks.c:82
+#, c-format
+msgid "%.*fK"
+msgstr "%.*fათ"
+
+#. TRANSLATORS: label prefix shown in graph tooltips, for example: "Installs: 42"
+#: src/bz-data-graph.vala:481
+msgid "Installs:"
+msgstr "აყენებს:"
+
 #: src/bz-developer-badge.c:94 src/bz-developer-badge.c:98
 msgid "Not Verified"
 msgstr "გადამოწმებული არაა"
 
 #: src/bz-developer-badge.c:213
 msgid "Developer information not available."
-msgstr ""
+msgstr "პროგრამისტის ინფორმაცია ხელმისაწვდომი არაა."
 
 #: src/bz-developer-badge.c:219 src/bz-developer-badge.c:233
 #, c-format
-msgid ""
-"The ownership of the %s app ID has not been verified and it may be a "
-"community package."
-msgstr ""
+msgid "The ownership of the %s app ID has not been verified and it may be a community package."
+msgstr "%s აპის ID-ის მფლობელობა გადამოწმებული არაა და ის შეიძლება, საზოგადოებრივი პაკეტი იყოს."
 
 #: src/bz-developer-badge.c:237
 #, c-format
-msgid ""
-"The ownership of the %s app ID has been manually verified by the Flathub "
-"team."
-msgstr ""
+msgid "The ownership of the %s app ID has been manually verified by the Flathub team."
+msgstr "%s აპის ID-ის მფლობელობა ხელით იქნა გადამოწმებული Flathub-ის გუნდის მიერ."
 
 #: src/bz-developer-badge.c:253
 #, c-format
-msgid ""
-"The ownership of the %1$s app ID has been verified by <b>%2$s</b> on "
-"<b>%3$s</b>."
-msgstr ""
+msgid "The ownership of the %1$s app ID has been verified by <b>%2$s</b> on <b>%3$s</b>."
+msgstr "%1$s აპის ID-ის მფლობელობა ხელით იქნა გადამოწმებული <b>%2$s</b>-ის მიერ <b>%3$s</b>-ზე."
 
 #: src/bz-developer-badge.c:260
 #, c-format
 msgid "The ownership of the %1$s app ID has been verified using %2$s."
-msgstr ""
+msgstr "%1$s აპის ID-ის მფლობელობა გადამოწმებული %2$s-ის გამოყენებით."
 
 #: src/bz-developer-badge.c:264
 #, c-format
 msgid "The ownership of the %s app ID has been verified."
-msgstr ""
+msgstr "%s app ID-ის მფლობელობა გადამოწმებულია."
 
-#: src/bz-donations-dialog.blp:7
+#. Translators: A row of the install statistics, for example: Fedora, 28%
+#: src/bz-distro-chart.vala:40
+#, c-format
+msgid "%s, %s"
+msgstr "%s, %s"
+
+#. Translators: Shown for values smaller than 1 percent
+#: src/bz-distro-chart.vala:161
+msgid "<1%"
+msgstr "<1%"
+
+#. Translators: A percentage, for example: 42%
+#: src/bz-distro-chart.vala:163
+#, c-format
+msgid "%.0f%%"
+msgstr "%.0f%%"
+
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-donations-dialog.blp:8
 msgid "Bazaar Release"
 msgstr "Bazaar-ის ვერსია"
 
@@ -1003,26 +1052,27 @@ msgstr "ვერსიის შენიშვნები"
 
 #: src/bz-donations-dialog.blp:112
 msgid "This release was made possible by users like you!"
-msgstr ""
+msgstr "ამ ვერსიის არსებობა შესაძლებელია ისეთი მომხმარებლების არსებობით, როგორიც თქვენ ბრძანდებით!"
 
-#: src/bz-donations-dialog.blp:121
-msgid ""
-"I love making Bazaar, but I cannot do it alone. Help support further "
-"development by donating on Ko-Fi."
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-donations-dialog.blp:122
+msgid "I love making Bazaar, but I cannot do it alone. Help support further development by donating on Ko-Fi."
 msgstr ""
+"მე მიყვარს Bazaar-ის შექმნა, მაგრამ ამას მარტო ვერ ვიზამ. დაგვეხმარეთ მის განვითარებაში Ko-Fi-ზე შეწირვით."
 
-#: src/bz-donations-dialog.blp:136
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-donations-dialog.blp:137
 msgid "Donate to Bazaar"
 msgstr "შესწირეთ Bazaar-ს"
 
 #. Translators: the %s format specifier will be something along the lines of "0.7.6" etc
-#: src/bz-donations-dialog.c:228
+#: src/bz-donations-dialog.c:227
 #, c-format
 msgid "What's New in %s?"
 msgstr "რა არის ახალი %s-ში?"
 
 #. Translators: this is a release date label, like "Released February 9, 2026"
-#: src/bz-donations-dialog.c:244
+#: src/bz-donations-dialog.c:243
 msgid "Released %B %-e, %Y"
 msgstr "გამოსვლის დრო %B %-e, %Y"
 
@@ -1031,29 +1081,11 @@ msgid "Choose an Installation"
 msgstr "დაყენების არჩევა"
 
 #: src/bz-entry-group-util.c:76
-msgid ""
-"You have multiple versions of this app installed. Which one would you like "
-"to proceed with?"
-msgstr ""
+msgid "You have multiple versions of this app installed. Which one would you like to proceed with?"
+msgstr "გაქვთ ამ აპის ერზე მეტი ვერსია დაყენებული. რომელზე გნებავთ მუშაობა?"
 
-#: src/bz-entry-group-util.c:80 src/bz-rich-app-tile.blp:233
-msgid "Cancel"
-msgstr "გაუქმება"
-
-#: src/bz-entry-selection-row.blp:17
-msgid "For This User Only"
-msgstr "მხოლოდ ამ მომხმარებლისთვის"
-
-#: src/bz-entry-selection-row.c:112
-msgid "this user"
-msgstr "ეს მომხმარებელი"
-
-#: src/bz-entry-selection-row.c:112
-msgid "all users"
-msgstr "ყველა მომხმარებელი"
-
-#: src/bz-error-dialog.blp:36 src/bz-safety-dialog.blp:100 src/error.c:69
-#: src/error.c:88
+#: src/bz-error-dialog.blp:36 src/bz-safety-dialog.blp:100 src/error.c:69 src/error.c:88
+#: src/update-worker.c:502
 msgid "Details"
 msgstr "დეტალები"
 
@@ -1062,48 +1094,47 @@ msgstr "დეტალები"
 msgid "Copy"
 msgstr "კოპირება"
 
-#: src/bz-error-dialog.c:56 src/bz-screenshot-page.c:461
-#: src/bz-share-list.c:364
+#: src/bz-error-dialog.c:56 src/bz-screenshot-page.vala:532 src/bz-share-list.vala:58
 msgid "Copied!"
 msgstr "კოპირებულია!"
 
-#: src/bz-favorite-button.blp:14
+#: src/bz-favorite-button.blp:13
 msgid "Favorite Count"
 msgstr "რჩეულების რაოდენობა"
 
-#: src/bz-favorite-button.c:388
+#: src/bz-favorite-button.c:391
 msgid "Failed to update favorite"
 msgstr "რჩეულის განახლება ჩავარდა"
 
-#: src/bz-favorite-button.c:434
+#: src/bz-favorite-button.c:438
 msgid "Log in with Flathub to manage favorites"
-msgstr ""
+msgstr "შედით Flathub-ში რჩეულების სამართავად"
 
-#: src/bz-favorite-button.c:440
+#: src/bz-favorite-button.c:444
 msgid "Log In"
 msgstr "შესვლა"
 
-#: src/bz-favorites-page.blp:5 src/bz-window.blp:338
+#: src/bz-favorites-page.blp:5 src/bz-window.blp:327
 msgid "Favorites"
 msgstr "რჩეულები"
 
-#: src/bz-favorites-page.blp:17 src/bz-section-view.blp:87
+#: src/bz-favorites-page.blp:16 src/bz-section-view.blp:87
 msgid "Install All"
 msgstr "ყველას დაყენება"
 
-#: src/bz-favorites-page.blp:47
+#: src/bz-favorites-page.blp:46
 msgid "No Favorites"
 msgstr "რჩეულების გარეშე"
 
-#: src/bz-favorites-page.blp:48
+#: src/bz-favorites-page.blp:47
 msgid "Applications you mark as favorite will appear here"
-msgstr ""
+msgstr "აპლიკაციები, რომლებსაც რჩეულად მონიშნავთ, აქ გამოჩნდება"
 
-#: src/bz-favorites-tile.blp:60
+#: src/bz-favorites-tile.blp:57
 msgid "Support This Application"
 msgstr "მხარი დაუჭირეთ ამ აპლიკაციას"
 
-#: src/bz-favorites-tile.blp:109
+#: src/bz-favorites-tile.blp:104
 msgid "Remove From Favorites"
 msgstr "რჩეულებიდან წაშლა"
 
@@ -1111,11 +1142,11 @@ msgstr "რჩეულებიდან წაშლა"
 msgid "Failed to remove favorite"
 msgstr "რჩეულის წაშლის შეცდომა"
 
-#: src/bz-featured-carousel.blp:32
+#: src/bz-featured-carousel.blp:33
 msgid "Previous"
 msgstr "წინა"
 
-#: src/bz-featured-carousel.blp:55
+#: src/bz-featured-carousel.blp:57
 msgid "Next"
 msgstr "შემდეგი"
 
@@ -1335,7 +1366,7 @@ msgstr "მეტი სისტემური"
 msgid "Utilities"
 msgstr "ხელსაწყოები"
 
-#: src/bz-flathub-category.c:143 src/bz-flathub-page.blp:436
+#: src/bz-flathub-category.c:143 src/bz-flathub-page.blp:434
 msgid "Tools"
 msgstr "ხელსაწყოები"
 
@@ -1343,8 +1374,7 @@ msgstr "ხელსაწყოები"
 msgid "More Utilities"
 msgstr "მეტი ხელსაწყო"
 
-#: src/bz-flathub-category.c:144 src/bz-flathub-page.blp:111
-#: src/bz-flathub-page.blp:143
+#: src/bz-flathub-category.c:144 src/bz-flathub-page.blp:106 src/bz-flathub-page.blp:138
 msgid "Trending"
 msgstr "ტრენდები"
 
@@ -1352,8 +1382,7 @@ msgstr "ტრენდები"
 msgid "More Trending"
 msgstr "მეტი ტენდენცია"
 
-#: src/bz-flathub-category.c:145 src/bz-flathub-page.blp:117
-#: src/bz-flathub-page.blp:176
+#: src/bz-flathub-category.c:145 src/bz-flathub-page.blp:112 src/bz-flathub-page.blp:173
 msgid "Popular"
 msgstr "პოპულარული"
 
@@ -1361,11 +1390,11 @@ msgstr "პოპულარული"
 msgid "More Popular"
 msgstr "მეტი პოპულარული"
 
-#: src/bz-flathub-category.c:146 src/bz-flathub-page.blp:165
+#: src/bz-flathub-category.c:146 src/bz-flathub-page.blp:161
 msgid "Recently Added"
 msgstr "ახლახან დამატებული"
 
-#: src/bz-flathub-category.c:146 src/bz-flathub-page.blp:123
+#: src/bz-flathub-category.c:146 src/bz-flathub-page.blp:118
 msgid "New"
 msgstr "ახალი"
 
@@ -1373,11 +1402,11 @@ msgstr "ახალი"
 msgid "More New"
 msgstr "მეტი ახალი"
 
-#: src/bz-flathub-category.c:147 src/bz-flathub-page.blp:154
+#: src/bz-flathub-category.c:147 src/bz-flathub-page.blp:149
 msgid "Recently Updated"
 msgstr "ახლახანს განახლებული"
 
-#: src/bz-flathub-category.c:147 src/bz-flathub-page.blp:129
+#: src/bz-flathub-category.c:147 src/bz-flathub-page.blp:124
 msgid "Updated"
 msgstr "განახლებულია"
 
@@ -1409,139 +1438,151 @@ msgstr "KDE -ის აპები"
 msgid "More KDE Apps"
 msgstr "მეტი KDE-ის აპლიკაცია"
 
-#: src/bz-flathub-category.c:151 src/bz-flathub-page.blp:418
+#: src/bz-flathub-category.c:151
+msgid "Made for COSMIC™"
+msgstr "დამზადებულია COSMIC™-ისთვის"
+
+#: src/bz-flathub-category.c:151
+msgid "For COSMIC™"
+msgstr "COSMIC™-ისთვის"
+
+#: src/bz-flathub-category.c:151
+msgid "More COSMIC Apps"
+msgstr "COSMIC-ის მეტი აპი"
+
+#: src/bz-flathub-category.c:152 src/bz-flathub-page.blp:416
 msgid "Games"
 msgstr "თამაშები"
 
-#: src/bz-flathub-category.c:151 src/bz-flathub-page.blp:475
+#: src/bz-flathub-category.c:152 src/bz-flathub-page.blp:461
 msgid "More Games"
 msgstr "მეტი თამაში"
 
-#: src/bz-flathub-category.c:152 src/bz-flathub-page.blp:424
+#: src/bz-flathub-category.c:153 src/bz-flathub-page.blp:422
 msgid "Emulators"
 msgstr "ემულატორები"
 
-#: src/bz-flathub-category.c:152
+#: src/bz-flathub-category.c:153
 msgid "More Emulators"
 msgstr "მეტი ემულატორი"
 
-#: src/bz-flathub-category.c:153 src/bz-flathub-page.blp:430
+#: src/bz-flathub-category.c:154 src/bz-flathub-page.blp:428
 msgid "Launchers"
 msgstr "გამშვებები"
 
-#: src/bz-flathub-category.c:153
+#: src/bz-flathub-category.c:154
 msgid "More Game Launchers"
 msgstr "მეტი თამაშის გამშვები"
 
-#: src/bz-flathub-category.c:154
+#: src/bz-flathub-category.c:155
 msgid "Game Tools"
 msgstr "თამაშის ხელსაწყოები"
 
-#: src/bz-flathub-category.c:154
+#: src/bz-flathub-category.c:155
 msgid "More Game Tools"
 msgstr "მეტი თამაშის ხელსაწყო"
 
-#: src/bz-flathub-curated-section.c:65
+#: src/bz-flathub-curated-section.vala:41
 msgid "New Year, New Workflows"
 msgstr "ახალი წელი, ახალი სამუშაო ნაკადები"
 
-#: src/bz-flathub-curated-section.c:65
+#: src/bz-flathub-curated-section.vala:41
 msgid "Apps to take notes, track tasks, and make plans"
-msgstr ""
+msgstr "აპლიკაციები შენიშვნების გასაკეთებლად, ამოცანების თვალყურის დევნებისთვის და გეგმების შედგენისთვის"
 
-#: src/bz-flathub-curated-section.c:66
+#: src/bz-flathub-curated-section.vala:42
 msgid "Staff Picks"
 msgstr "პერსონალის არჩევანი"
 
-#: src/bz-flathub-curated-section.c:66
+#: src/bz-flathub-curated-section.vala:42
 msgid "Apps we love right now"
 msgstr "აპლიკაციები, რომლებიც ახლა გვიყვარს"
 
-#: src/bz-flathub-curated-section.c:67
+#: src/bz-flathub-curated-section.vala:43
 msgid "Get Creative"
 msgstr "იყავით კრეატიული"
 
-#: src/bz-flathub-curated-section.c:67
+#: src/bz-flathub-curated-section.vala:43
 msgid "Essential apps for drawing, editing photos, and digital design"
-msgstr ""
+msgstr "აუცილებელი აპლიკაციები ხატვის, ფოტოების რედაქტირებისა და ციფრული დიზაინისთვის"
 
-#: src/bz-flathub-curated-section.c:68
+#: src/bz-flathub-curated-section.vala:44
 msgid "Build Native Apps"
 msgstr "ააგეთ ლოკალური აპლიკაციები"
 
-#: src/bz-flathub-curated-section.c:68
+#: src/bz-flathub-curated-section.vala:44
 msgid "Develop apps that feel at home on your system"
-msgstr ""
+msgstr "დაწერეთ პროგრამები, რომლებიც თავს სახლში გაგრძნობინებთ"
 
-#: src/bz-flathub-curated-section.c:69
+#: src/bz-flathub-curated-section.vala:45
 msgid "Stay in Touch"
 msgstr "იყავით კონტაქტში"
 
-#: src/bz-flathub-curated-section.c:69
+#: src/bz-flathub-curated-section.vala:45
 msgid "Essential collaboration and communication apps"
-msgstr ""
+msgstr "აუცილებელი თანამშრომლობისა და კომუნიკაციის აპლიკაციები"
 
-#: src/bz-flathub-curated-section.c:70
+#: src/bz-flathub-curated-section.vala:46
 msgid "Ready for Vacations"
 msgstr "მზად დასვენებისთვის"
 
-#: src/bz-flathub-curated-section.c:70
+#: src/bz-flathub-curated-section.vala:46
 msgid "Maps, transit, weather, and trip planning apps"
-msgstr ""
+msgstr "რუკების, მოგზაურობის და ამინდის აპები"
 
-#: src/bz-flathub-curated-section.c:71
+#: src/bz-flathub-curated-section.vala:47
 msgid "Smarter Every Day"
 msgstr "ყოველდღე უფრო ჭკვიანი"
 
-#: src/bz-flathub-curated-section.c:71
+#: src/bz-flathub-curated-section.vala:47
 msgid "Apps to help you study, research, and write"
-msgstr ""
+msgstr "აპები, რომლებიც დაგეხმარებათ სწავლაში, კვლევაში და წერაში"
 
-#: src/bz-flathub-curated-section.c:72
+#: src/bz-flathub-curated-section.vala:48
 msgid "Get Cozy"
 msgstr "გახდით მყუდრო"
 
-#: src/bz-flathub-curated-section.c:72
+#: src/bz-flathub-curated-section.vala:48
 msgid "Great apps for reading, watching movies, and playing games"
-msgstr ""
+msgstr "შესანიშნავი აპლიკაციები კითხვისთვის, ფილმების ყურებისთვის და თამაშების სათამაშოდ"
 
-#: src/bz-flathub-curated-section.c:73
+#: src/bz-flathub-curated-section.vala:49
 msgid "Web Developer Essentials"
 msgstr "ვებ დეველოპერის საფუძვლები"
 
-#: src/bz-flathub-curated-section.c:73
+#: src/bz-flathub-curated-section.vala:49
 msgid "Making websites is more fun with these apps"
-msgstr ""
+msgstr "ამ აპებით ვებსაიტების შექმნა უფრო სახალისოა"
 
-#: src/bz-flathub-curated-section.c:74
+#: src/bz-flathub-curated-section.vala:50
 msgid "Take Better Notes"
 msgstr "გააკეთეთ უკეთესი შენიშვნები"
 
-#: src/bz-flathub-curated-section.c:74
+#: src/bz-flathub-curated-section.vala:50
 msgid "Find your new favorite note taking tool"
-msgstr ""
+msgstr "იპოვეთ თქვენი ახალი რჩეული შენიშვნების ჩაწერის პროგრამა"
 
-#: src/bz-flathub-curated-section.c:75
+#: src/bz-flathub-curated-section.vala:51
 msgid "Get Focused"
 msgstr "კონცენტრირება"
 
-#: src/bz-flathub-curated-section.c:75
+#: src/bz-flathub-curated-section.vala:51
 msgid "Great apps for task management"
 msgstr "შესანიშნავი აპლიკაციები ამოცანების მართვისთვის"
 
-#: src/bz-flathub-curated-section.c:76
+#: src/bz-flathub-curated-section.vala:52
 msgid "Make Some Noise"
 msgstr "ახმაურება"
 
-#: src/bz-flathub-curated-section.c:76
+#: src/bz-flathub-curated-section.vala:52
 msgid "Apps for creating and producing music"
 msgstr "პროგრამები მუსიკის შესაქმნელად და წარმოებისთვის"
 
-#: src/bz-flathub-curated-section.c:77
+#: src/bz-flathub-curated-section.vala:53
 msgid "Get To Work"
 msgstr "სამსახურს დაუბრუნდით"
 
-#: src/bz-flathub-curated-section.c:77
+#: src/bz-flathub-curated-section.vala:53
 msgid "Essential office apps"
 msgstr "აუცილებელი საოფისე აპლიკაციები"
 
@@ -1551,7 +1592,7 @@ msgstr "Flathub დამატებული არაა"
 
 #: src/bz-flathub-page.blp:23
 msgid "The Flathub remote was not found on any of your Flatpak installations"
-msgstr ""
+msgstr "Flathub-ის დაშორებული თქვენს არცერთ Flatpak-ის ვერსიაშია ხელმისაწვდომი"
 
 #: src/bz-flathub-page.blp:32
 msgid "Can't Reach Flathub"
@@ -1559,7 +1600,7 @@ msgstr "Flathub-მდე მიღწევა შეუძლებელი�
 
 #: src/bz-flathub-page.blp:33
 msgid "You can still manage and search for apps."
-msgstr ""
+msgstr "აპების მართვა და ძებნა მაინც შეგიძლიათ."
 
 #: src/bz-flathub-page.blp:39
 msgid "Search Apps"
@@ -1569,74 +1610,65 @@ msgstr "აპების ძებნა"
 msgid "Reconnect"
 msgstr "თავიდან დაკავშირება"
 
-#: src/bz-flathub-page.blp:204
+#: src/bz-flathub-page.blp:207
 msgid "App of the Day"
 msgstr "დღის აპლიკაცია"
 
-#: src/bz-flathub-page.blp:267
+#: src/bz-flathub-page.blp:272
 msgid "On the Go"
 msgstr "ყოველთვის თან"
 
-#: src/bz-flathub-page.blp:279
+#: src/bz-flathub-page.blp:284
 msgid "Apps for your Linux phones and tablets"
 msgstr "აპები თქვენი Linux ტელეფონებისა და ტაბლეტებისთვის"
 
-#: src/bz-flathub-page.blp:290 src/bz-flathub-page.blp:322
+#: src/bz-flathub-page.blp:295 src/bz-flathub-page.blp:318
 msgid "More Mobile Apps"
 msgstr "მეტი მობილური აპლიკაცია"
 
-#: src/bz-flathub-page.blp:380
+#: src/bz-flathub-page.blp:378
 msgid "We​ ♥​ Games"
 msgstr "ჩვენ ♥ თამაშები"
 
-#: src/bz-flathub-page.blp:393
+#: src/bz-flathub-page.blp:391
 msgid "Games and apps to run your favorite titles"
-msgstr ""
+msgstr "თამაშები და პროგრამები თქვენი რჩეული პროგრამების გასაშვებად"
 
-#: src/bz-full-view.blp:33
-msgid "No Results"
-msgstr "შედეგების გარეშე"
+#: src/bz-full-view.blp:94
+msgid "This is a local preview, some details may differ from the published listing"
+msgstr "ეს ლოკალური მინიატურაა. ზოგიერთი დეტალები შეიძლება განსხვავდებოდეს გამოქვეყნებული სიისგან"
 
-#: src/bz-full-view.blp:34
-msgid "Try a different search query"
-msgstr "სცადეთ შეცვალოთ ძებნის მოთხოვნა"
-
-#: src/bz-full-view.blp:103
-msgid ""
-"This is a local preview, some details may differ from the published listing"
-msgstr ""
-
-#: src/bz-full-view.blp:106
+#: src/bz-full-view.blp:97
 msgid "Preview Store Appearance"
 msgstr "მაღაზიის გარეგნობის გადახედვა"
 
-#: src/bz-full-view.blp:233
+#: src/bz-full-view.blp:223
 msgid "_Support"
 msgstr "მხარდა_ჭერა"
 
-#: src/bz-full-view.blp:458
-msgid ""
-"This app uses a runtime that no longer receives updates or security fixes. "
-"It may become unsafe to use."
+#: src/bz-full-view.blp:452
+msgid "This app uses a runtime that no longer receives updates or security fixes. It may become unsafe to use."
 msgstr ""
+"ეს აპი იყენებს ბიბლიოთეკას, რომელიც აღარ იღებს განახლებებს და უსაფრთხოების პაჩებს. ის, შეიძლება სახიფათო "
+"გახდეს გამოსაყენებლად."
 
-#: src/bz-full-view.blp:536
+#: src/bz-full-view.blp:530
 msgid "Trash Data"
 msgstr "გადატანა ნაგვის ყუთში"
 
-#: src/bz-full-view.blp:599
+#: src/bz-full-view.blp:627
 msgid "Add-ons"
 msgstr "დამატებები"
 
-#: src/bz-full-view.blp:634
+#: src/bz-full-view.blp:662
 msgid "More Add-Ons"
 msgstr "მეტი დამატება"
 
-#: src/bz-full-view.blp:645
+#: src/bz-full-view.blp:673
 msgid "Links"
 msgstr "ბმულები"
 
-#: src/bz-full-view.blp:676
+#: src/bz-full-view.blp:704
 msgid "Similar Apps"
 msgstr "მსგავსი პროგრამები"
 
@@ -1645,52 +1677,48 @@ msgid "No URL"
 msgstr "ბმულის გარეშე"
 
 #: src/bz-full-view.c:199
-msgid ""
-"This app has a FLOSS license, meaning the source code can be audited for "
-"safety."
-msgstr ""
+msgid "This app has a FLOSS license, meaning the source code can be audited for safety."
+msgstr "ამ აპს აქვს FLOSS ლიცენზია, რას ნიშნავს, რომ შესაძლებელია მისი წყარო კოდის აუდიტი უსაფრთხოებაზე."
 
 #: src/bz-full-view.c:200
 msgid ""
-"This app has a proprietary license, meaning the source code is developed "
-"privately and cannot be audited by an independent third party."
+"This app has a proprietary license, meaning the source code is developed privately and cannot be audited by "
+"an independent third party."
 msgstr ""
+"ამ აპს აქვს საკუთრების ლიცენზია, რას ნიშნავს, რომ მისი წყარო კოდი შემუშავებულია კონფიდენციალურად და მისი "
+"აუდიტი დამოუკიდებელ მესამე პირს არ შეუძლია."
 
 #: src/bz-full-view.c:207
-msgid "More Apps"
-msgstr "მეტი აპი"
+msgid "Other Apps From This Developer"
+msgstr "სხვა აპები ამ პროგრამისტისგან"
 
 #: src/bz-full-view.c:208
 #, c-format
-msgid "More Apps by %s"
-msgstr "მეტი აპლიკაცია %s-ისგან"
-
-#: src/bz-full-view.c:215
-msgid "Other Apps by this Developer"
-msgstr "სხვა აპები ამ პროგრამისტისგან"
-
-#: src/bz-full-view.c:217 src/bz-full-view.c:309
-#, c-format
-msgid "Other Apps by %s"
+msgid "Other Apps From %s"
 msgstr "სხვა აპები %s-სგან"
 
-#: src/bz-full-view.c:226
+#: src/bz-full-view.c:223
 #, c-format
 msgid "%s is not installed, but it still has <b>%s</b> of data present."
-msgstr ""
+msgstr "%s არ არის დაინსტალირებული, მაგრამ მას ჯერ კიდევ აქვს <b>%s</b> მონაცემები."
 
-#: src/bz-full-view.c:311
-msgid "Other Apps"
-msgstr "სხვა აპები"
+#: src/bz-full-view.c:305
+#, c-format
+msgid "Apps by %s"
+msgstr "აპლიკაციები %s-ისგან"
 
-#: src/bz-full-view.c:313
+#: src/bz-full-view.c:307
+msgid "Apps by This Developer"
+msgstr "აპები ამ პროგრამისტისგან"
+
+#: src/bz-full-view.c:309
 #, c-format
 msgid "%d Application"
 msgid_plural "%d Applications"
 msgstr[0] "%d აპლიკაცია"
 msgstr[1] "%d აპლიკაცია"
 
-#: src/bz-full-view.c:470 src/bz-user-data-tile.c:160
+#: src/bz-full-view.c:463 src/bz-user-data-tile.c:160
 msgid "Failed to Remove User Data"
 msgstr "მომხმარებლის მონაცემების წაშლა ჩავარდა"
 
@@ -1728,7 +1756,7 @@ msgstr "სჭირდება თაგუნა, ან მაჩვენ�
 
 #: src/bz-hardware-support-dialog.c:72
 msgid "Recommends mice or pointing devices"
-msgstr ""
+msgstr "რეკომენდაციას უწევს თაგუნებს, ან საჩვენებელ მოწყობილობებს"
 
 #: src/bz-hardware-support-dialog.c:73
 msgid "Supports mice or pointing devices"
@@ -1768,7 +1796,7 @@ msgstr "მუშაობს მობილურ მოწყობილო�
 
 #: src/bz-hardware-support-dialog.c:161
 msgid "May not work well on mobile devices"
-msgstr ""
+msgstr "შეიძლება, კარგად არ იმუშაოს მობილურ მოწყობილობებზე"
 
 #: src/bz-hardware-support-dialog.c:166
 msgid "Desktop support"
@@ -1788,52 +1816,48 @@ msgstr "%s საუკეთესოდ სპეციფიკურ აპ�
 msgid "%s works on most devices"
 msgstr "%s უმეტეს მოწყობილობაზე მუშაობს"
 
-#: src/bz-inspector.blp:23
-msgid "Inspector Menu"
-msgstr "ინსპექტორის მენიუ"
-
-#: src/bz-install-controls.blp:58
-msgid "_Open"
-msgstr "_გახსნა"
-
-#: src/bz-install-controls.blp:73 src/bz-install-controls.blp:128
-msgid "Uninstall Application"
-msgstr "აპლიკაციის წაშლა"
-
-#: src/bz-install-controls.blp:83 src/bz-transaction-dialog.c:230
-msgid "_Remove"
-msgstr "_წაშლა"
-
-#: src/bz-install-controls.blp:115 src/bz-updates-card.c:168
-#: src/bz-updates-card.c:187
-msgid "Update"
-msgstr "განახლება"
-
-#: src/bz-install-controls.blp:138 src/bz-installed-tile.blp:109
-msgid "Remove"
-msgstr "წაშლა"
-
-#: src/bz-install-controls.c:638
-#, c-format
-msgid "Install %s from %s"
-msgstr "%s-ის დაყენება %s-დან"
-
-#: src/bz-install-controls.c:640
-#, c-format
-msgid "Install %s"
-msgstr "%s-ის დაყენება"
-
-#: src/bz-install-controls.wdgt:32
+#: src/bz-install-controls.blp:57
 msgctxt "Install Controls"
 msgid "Cancel"
 msgstr "გაუქმება"
 
-#: src/bz-install-controls.wdgt:35
+#: src/bz-install-controls.blp:65
 msgctxt "Install Controls"
 msgid "Cancelling"
 msgstr "გაუქმება"
 
-#: src/bz-installed-tile.blp:80
+#: src/bz-install-controls.blp:94
+msgid "_Open"
+msgstr "_გახსნა"
+
+#: src/bz-install-controls.blp:107 src/bz-install-controls.blp:160
+msgid "Uninstall Application"
+msgstr "აპლიკაციის წაშლა"
+
+#: src/bz-install-controls.blp:117 src/bz-remotes-dialog.blp:123 src/bz-remotes-dialog.vala:180
+#: src/bz-transaction-dialog.c:200
+msgid "_Remove"
+msgstr "_წაშლა"
+
+#: src/bz-install-controls.blp:148 src/bz-updates-card.vala:178 src/bz-updates-card.vala:201
+msgid "Update"
+msgstr "განახლება"
+
+#: src/bz-install-controls.blp:170 src/bz-installed-tile.blp:106
+msgid "Remove"
+msgstr "წაშლა"
+
+#: src/bz-install-controls.vala:306
+#, c-format
+msgid "Install %s from %s"
+msgstr "%s-ის დაყენება %s-დან"
+
+#: src/bz-install-controls.vala:306
+#, c-format
+msgid "Install %s"
+msgstr "%s-ის დაყენება"
+
+#: src/bz-installed-tile.blp:77
 msgid "Donate"
 msgstr "შემოწირულობა"
 
@@ -1869,42 +1893,42 @@ msgstr "დასრულებული ამოცანების გა�
 msgid "Sort Options"
 msgstr "დალაგების მორგება"
 
-#: src/bz-library-page.blp:293
+#: src/bz-library-page.blp:298
 msgid "Sort By"
 msgstr "დახარისხება"
 
-#: src/bz-library-page.blp:307
+#: src/bz-library-page.blp:312
 msgid "Name"
 msgstr "სახელი"
 
-#: src/bz-library-page.blp:313
+#: src/bz-library-page.blp:318
 msgid "Size"
 msgstr "ზომა"
 
-#: src/bz-library-page.c:181
+#: src/bz-library-page.c:184
 #, c-format
 msgid "No matches found for \"%s\" in the list of installed apps"
-msgstr ""
+msgstr "დაყენებული პროგრამების სიაში \"%s\"-ს არაფერი ემთხვევა"
 
-#: src/bz-library-page.c:194 src/bz-updates-card.c:437
+#: src/bz-library-page.c:197 src/bz-updates-card.vala:51
 #, c-format
 msgid "%u Available Update"
 msgid_plural "%u Available Updates"
 msgstr[0] "%u ხელმისაწვდომი განახლება"
 msgstr[1] "%u ხელმისაწვდომი განახლება"
 
-#: src/bz-library-page.c:204
+#: src/bz-library-page.c:207
 #, c-format
 msgid "%u Installed App"
 msgid_plural "%u Installed Apps"
 msgstr[0] "%u დაყენებული აპლიკაცია"
 msgstr[1] "%u დაყენებული აპლიკაცია"
 
-#: src/bz-library-page.c:629 src/bz-search-page.c:786
+#: src/bz-library-page.c:664 src/bz-search-page.c:858
 msgid "No applications found"
 msgstr "აპლიკაციები ნაპოვნი არაა"
 
-#: src/bz-library-page.c:629 src/bz-search-page.c:788
+#: src/bz-library-page.c:664 src/bz-search-page.c:861
 #, c-format
 msgid "One application found"
 msgid_plural "%u applications found"
@@ -1927,11 +1951,11 @@ msgstr "უცნობი ლიცენზია"
 msgid "Community Built"
 msgstr "საზოგადოების მიერ აგებული"
 
-#: src/bz-license-dialog.c:133 src/context-tile-callbacks.c:289
+#: src/bz-license-dialog.c:133 src/context-tile-callbacks.c:296
 msgid "Proprietary"
 msgstr "დახურული კოდი"
 
-#: src/bz-license-dialog.c:135 src/context-tile-callbacks.c:291
+#: src/bz-license-dialog.c:135 src/context-tile-callbacks.c:298
 msgid "Special License"
 msgstr "სპეციალური ლიცენზია"
 
@@ -1941,32 +1965,36 @@ msgid ""
 "\n"
 "You can participate and help make it even better."
 msgstr ""
+"ეს აპი დაწერილია ღიად, საერთაშორისო საზოგადოების მიერ.\n"
+"\n"
+"შეგიძლიათ, მიიღოთ მონაწილეობა და ის კიდევ უფრო უკეთესი გახადოთ."
 
 #: src/bz-license-dialog.c:206
 msgid "The license of this app is not known"
-msgstr ""
+msgstr "ამ პროგრამის ლიცენზია უცნობია"
 
 #: src/bz-license-dialog.c:212
 #, c-format
 msgid ""
-"This app is developed in the open by an international community, and "
-"released under the %s license.\n"
+"This app is developed in the open by an international community, and released under the %s license.\n"
 "\n"
 "You can participate and help make it even better."
 msgstr ""
-"ეს აპი დაწერილია ღიად, საერთაშორისო საზოგადოების მიერ და ვრცელდება %s "
-"ლიცენზიით.\n"
+"ეს აპი დაწერილია ღიად, საერთაშორისო საზოგადოების მიერ და ვრცელდება %s ლიცენზიით.\n"
 "\n"
 "შეგიძლიათ, მონაწილეობა მიიღოთ და დაგვეხმაროთ, ის კიდევ უფრო უკეთესო გავხადოთ."
 
 #: src/bz-license-dialog.c:220
 msgid ""
-"This app is not developed in the open, so only its developers know how it "
-"works. It may be insecure in ways that are hard to detect, and it may change "
-"without oversight.\n"
+"This app is not developed in the open, so only its developers know how it works. It may be insecure in ways "
+"that are hard to detect, and it may change without oversight.\n"
 "\n"
 "You may or may not be able to contribute to this app."
 msgstr ""
+"ეს პროგრამა არ დაწერილა ღიად და მხოლოდ მისმა ავტორმა იცის, როგორ მუშაობს. ის შეიძლება მოწყვლადი იყოს ძნელად "
+"აღმოსაჩენი შეცდომებით, და შეიძლება, გაუფრთხილებლად შეიცვალოს.\n"
+"\n"
+"აპისთვის შეწირვა ან შეგიძლიათ, ან არა."
 
 #: src/bz-license-dialog.c:226
 #, c-format
@@ -1975,9 +2003,11 @@ msgid ""
 "\n"
 "You may or may not be able to contribute to this app."
 msgstr ""
+"ეს აპი დაწერილია სპეციალური ლიცენზიით \"%s\".\n"
+"\n"
+"აპისთვის შეწირვა ან შეგიძლიათ, ან არა."
 
-#: src/bz-license-dialog.c:345 src/bz-license-dialog.c:364
-#: src/bz-safety-dialog.blp:103
+#: src/bz-license-dialog.c:346 src/bz-license-dialog.c:365 src/bz-safety-dialog.blp:103
 msgid "License"
 msgstr "ლიცენზია"
 
@@ -1991,7 +2021,7 @@ msgstr "რაღაც არასწორად წავიდა"
 
 #: src/bz-login-page.blp:46
 msgid "Log in to sync your favorited apps across devices"
-msgstr ""
+msgstr "შედით თქვენი რჩეული აპების ყველა თქვენს მოწყობილობაზე სინქრონიზაციისთვის"
 
 #: src/bz-login-page.blp:113
 msgid "Finish"
@@ -2004,13 +2034,11 @@ msgstr "გამარჯობა, %s!"
 
 #: src/bz-metainfo-preview.c:105
 msgid "Add Icon to Metainfo Preview?"
-msgstr ""
+msgstr "დაემატოს ხატულა მეტაინფორმაციიის მინიატურას?"
 
 #: src/bz-metainfo-preview.c:108
-msgid ""
-"Metainfo files don't include app icons by themselves. Would you like to "
-"select one manually?"
-msgstr ""
+msgid "Metainfo files don't include app icons by themselves. Would you like to select one manually?"
+msgstr "მეტაინფორმაციის ფაილები თავის ტავში აპის ხატულებს არ შეიცავენ. გნებავთ მისი ხელით არჩევა?"
 
 #: src/bz-metainfo-preview.c:111
 msgid "Skip"
@@ -2024,15 +2052,55 @@ msgstr "არჩიეთ ხატულა"
 msgid "Image Files"
 msgstr "გამოსახულების ფაილები"
 
+#: src/bz-new-permissions-dialog.vala:30
+msgid "New Permissions"
+msgstr "ახალი წვდომები"
+
+#: src/bz-new-permissions-dialog.vala:51
+msgid "_Accept"
+msgstr "_თანხმობა"
+
+#: src/bz-new-permissions-dialog.vala:103
+#, c-format
+msgid "New Permission for %s"
+msgid_plural "New Permissions for %s"
+msgstr[0] "ახალი წვდომა %s-სთვის"
+msgstr[1] "ახალი წვდომები %s-სთვის"
+
+#: src/bz-new-permissions-dialog.vala:108
+msgid "This update requires the following additional permission"
+msgid_plural "This update requires the following additional permissions"
+msgstr[0] "ამ განახლებას შემდეგი დამატებითი წვდომა სჭირდება"
+msgstr[1] "ამ განახლებას შემდეგი დამატებითი წვდომები სჭირდება"
+
+#: src/bz-other-sources-list.vala:54
+msgid "User"
+msgstr "მომხმარებელი"
+
+#: src/bz-other-sources-list.vala:57
+msgid "Beta"
+msgstr "ბეტა"
+
+#: src/bz-other-sources-list.vala:60
+msgid "End-Of-Life"
+msgstr "მხარდაჭერა-დასრულებული"
+
+#. Translators: As in, "1 Install" / "100 Installs"
+#: src/bz-other-sources-list.vala:78 src/bz-world-map.vala:203
+msgid "Install"
+msgid_plural "Installs"
+msgstr[0] "დაყენება"
+msgstr[1] "დაყენებები"
+
 #: src/bz-preferences-dialog.blp:19
 msgid "Preferences"
 msgstr "მორგება"
 
 #: src/bz-preferences-dialog.blp:25
 msgid "Network connection is metered — automatic store data refresh is paused"
-msgstr ""
+msgstr "ქსელთან კავშირი გაზომვადია — მაღაზიის მონაცემების ავტომატური განახლება შეჩერდა"
 
-#: src/bz-preferences-dialog.blp:26 src/bz-window.blp:236 src/bz-window.blp:247
+#: src/bz-preferences-dialog.blp:26 src/bz-window.blp:225 src/bz-window.blp:236
 msgid "Refresh Manually"
 msgstr "ხელით განახლება"
 
@@ -2041,10 +2109,8 @@ msgid "App Updates"
 msgstr "აპლიკაციის განახლებები"
 
 #: src/bz-preferences-dialog.blp:33
-msgid ""
-"Auto-updates will pause on metered networks or when power saving is on to "
-"save data and battery."
-msgstr ""
+msgid "Auto-updates will pause on metered networks or when power saving is on to save data and battery."
+msgstr "ავტომატური განახლებები, მათი დაზოგვის მიზნით, შეჩერდება გაზომვად ქსელებზე, ან ელემენტზე მუშაობისას."
 
 #: src/bz-preferences-dialog.blp:36
 msgid "_Automatic"
@@ -2052,7 +2118,7 @@ msgstr "_ავტომატური"
 
 #: src/bz-preferences-dialog.blp:37
 msgid "Automatically check for and download app updates"
-msgstr ""
+msgstr "აპის განახლებების ავტომატურად შემოწმება და გადმოწერა"
 
 #: src/bz-preferences-dialog.blp:49
 msgid "_Manual"
@@ -2060,7 +2126,7 @@ msgstr "_ხელით"
 
 #: src/bz-preferences-dialog.blp:50
 msgid "Checking for and downloading app updates must be done manually"
-msgstr ""
+msgstr "აპის განახლებების შემოწმება და გადმოწერა ხელით უნდა მოხდეს"
 
 #: src/bz-preferences-dialog.blp:69
 msgid "Automatic Update _Notifications"
@@ -2080,7 +2146,7 @@ msgstr "მხოლოდ თავისუფალი _პროგრამ
 
 #: src/bz-preferences-dialog.blp:79
 msgid "Hide proprietary apps when browsing and searching"
-msgstr ""
+msgstr "ფასიანი პროგრამების დამალვა ძებნისას და თვალიერებისას"
 
 #: src/bz-preferences-dialog.blp:84
 msgid "F_lathub Results Only"
@@ -2088,7 +2154,7 @@ msgstr "მხოლოდ F_lathub-ის შედეგები"
 
 #: src/bz-preferences-dialog.blp:85
 msgid "Limit search and browse results to apps only available on Flathub"
-msgstr ""
+msgstr "ძებნისა და თვალიერების შეზღუდვა აპებზე, რომლებიც, მხოლოდ, Flathub-ზეა ხელმისაწვდომი"
 
 #: src/bz-preferences-dialog.blp:90
 msgid "_Verified Results Only"
@@ -2096,7 +2162,7 @@ msgstr "მხოლოდ, გადამო_წმებული შედ�
 
 #: src/bz-preferences-dialog.blp:91
 msgid "Hide results that are not verified on Flathub"
-msgstr ""
+msgstr "Flathub-ზე არგადამოწმებული შედეგების დამალვა"
 
 #: src/bz-preferences-dialog.blp:96
 msgid "Hide _End-of-Life Apps"
@@ -2104,124 +2170,121 @@ msgstr "მხარდაჭ_ერის არმქონი პროგრ
 
 #: src/bz-preferences-dialog.blp:97
 msgid "Hide apps which are no longer supported by their developers"
-msgstr ""
+msgstr "დამალვა აპებისა, რომლებიც მათი ავტორების მიერ მხარდაჭერილი აღარაა"
 
 #: src/bz-preferences-dialog.blp:103
 msgid "Progress Bar Theme"
 msgstr "მიმდინარეობის ზოლის თემა"
 
-#: src/bz-preferences-dialog.c:42
+#: src/bz-preferences-dialog.c:43
 msgid "Accent Color"
 msgstr "აქცენტის ფერი"
 
-#: src/bz-preferences-dialog.c:43
+#: src/bz-preferences-dialog.c:44
 msgid "Pride Colors"
 msgstr "სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:44
+#: src/bz-preferences-dialog.c:45
 msgid "Lesbian Pride Colors"
 msgstr "ლესბოსელების სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:45
+#: src/bz-preferences-dialog.c:46
 msgid "Male Homosexual Pride Colors"
 msgstr "მამრი ჰომოსექსუალების სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:46
+#: src/bz-preferences-dialog.c:47
 msgid "Transgender Pride Colors"
 msgstr "ტრანსგენდერების სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:47
+#: src/bz-preferences-dialog.c:48
 msgid "Nonbinary Pride Colors"
 msgstr "არაბინარულების სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:48
+#: src/bz-preferences-dialog.c:49
 msgid "Bisexual Pride Colors"
 msgstr "ბისექსუალების სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:49
+#: src/bz-preferences-dialog.c:50
 msgid "Asexual Pride Colors"
 msgstr "ასექსუალების სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:50
+#: src/bz-preferences-dialog.c:51
 msgid "Pansexual Pride Colors"
 msgstr "პანსექსუალების სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:51
+#: src/bz-preferences-dialog.c:52
 msgid "Aromantic Pride Colors"
 msgstr "არომანტიკულების სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:52
+#: src/bz-preferences-dialog.c:53
 msgid "Genderfluid Pride Colors"
 msgstr "ცვლადი სქესის სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:53
+#: src/bz-preferences-dialog.c:54
 msgid "Polysexual Pride Colors"
 msgstr "პოლისექსუალურების სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:54
+#: src/bz-preferences-dialog.c:55
 msgid "Omnisexual Pride Colors"
 msgstr "ომნისექსუალურების სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:55
+#: src/bz-preferences-dialog.c:56
 msgid "Aroace Pride Colors"
 msgstr "არომანტიკული ასექსუალობის ფერები"
 
-#: src/bz-preferences-dialog.c:56
+#: src/bz-preferences-dialog.c:57
 msgid "Agender Pride Colors"
 msgstr "აგენდერული სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:57
+#: src/bz-preferences-dialog.c:58
 msgid "Genderqueer Pride Colors"
 msgstr "გენდერქვიარის სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:58
+#: src/bz-preferences-dialog.c:59
 msgid "Intersex Pride Colors"
 msgstr "ინტერსექსის სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:59
+#: src/bz-preferences-dialog.c:60
 msgid "Demigender Pride Colors"
 msgstr "დემიგენდერის სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:60
+#: src/bz-preferences-dialog.c:61
 msgid "Biromantic Pride Colors"
 msgstr "ბირომანტიკულის სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:61
+#: src/bz-preferences-dialog.c:62
 msgid "Disability Pride Colors"
 msgstr "შეზღუდული შესაძლებლობის მქონე პირთა სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:62
+#: src/bz-preferences-dialog.c:63
 msgid "Femboy Pride Colors"
 msgstr "ფემბოიების სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:63
+#: src/bz-preferences-dialog.c:64
 msgid "Neutrois Pride Colors"
 msgstr "ნიუტრას სიამაყის ფერები"
 
-#: src/bz-preferences-dialog.c:285
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-preferences-dialog.c:287
 msgid "Bazaar needs to run in the background to check for app updates"
-msgstr ""
+msgstr "პროგრამის განახლებების შესამოწმებლად Bazaar-ს ფონურად გაშვება სჭირდება"
 
-#: src/bz-releases-dialog.blp:5 src/bz-updates-card.c:159
+#: src/bz-releases-dialog.blp:5 src/bz-updates-card.vala:167
 msgid "Version History"
 msgstr "ვერსიის ისტორია"
 
-#: src/bz-releases-list.blp:27
-msgid "_Version History"
-msgstr "_ვერსიის ისტორია"
-
 #. Translators: something happened less than a day ago
-#: src/bz-releases-list.c:122
+#: src/bz-releases-list.c:119
 msgid "Today"
 msgstr "დღეს"
 
 #. Translators: something happened more than a day ago but less than 2 days ago
-#: src/bz-releases-list.c:125
+#: src/bz-releases-list.c:122
 msgid "Yesterday"
 msgstr "გუშინ"
 
 #. Translators: something happened days ago
-#: src/bz-releases-list.c:128
+#: src/bz-releases-list.c:125
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -2229,7 +2292,7 @@ msgstr[0] "%d დღის წინ"
 msgstr[1] "%d დღის წინ"
 
 #. Translators: something happened weeks ago
-#: src/bz-releases-list.c:131
+#: src/bz-releases-list.c:128
 #, c-format
 msgid "%d week ago"
 msgid_plural "%d weeks ago"
@@ -2237,7 +2300,7 @@ msgstr[0] "%d კვირის წინ"
 msgstr[1] "%d კვირის წინ"
 
 #. Translators: something happened months ago
-#: src/bz-releases-list.c:134
+#: src/bz-releases-list.c:131
 #, c-format
 msgid "%d month ago"
 msgid_plural "%d months ago"
@@ -2245,7 +2308,7 @@ msgstr[0] "%d თვის წინ"
 msgstr[1] "%d თვის წინ"
 
 #. Translators: something happened years ago
-#: src/bz-releases-list.c:137
+#: src/bz-releases-list.c:134
 #, c-format
 msgid "%d year ago"
 msgid_plural "%d years ago"
@@ -2254,55 +2317,141 @@ msgstr[1] "%d წლის წინ"
 
 #. TRANSLATORS: This is the date string with: day number, month name, year.
 #. i.e. "22 March 2026"
-#: src/bz-releases-list.c:155
+#: src/bz-releases-list.c:152
 msgid "%e %B %Y"
 msgstr "%e %B %Y"
 
-#: src/bz-releases-list.c:196
+#: src/bz-releases-list.c:193
 #, c-format
 msgid "Version %s"
 msgstr "ვერისა %s"
 
-#: src/bz-releases-list.c:251
+#: src/bz-releases-list.c:248
 msgid "No details for this release"
 msgstr "ამ რელიზის დეტალები ვერ მოიძებნა"
 
-#: src/bz-releases-list.c:264
+#: src/bz-releases-list.c:261
 msgid "Get More Information"
 msgstr "მეტი ინფორმაციის მიღება"
 
-#: src/bz-rich-app-tile.blp:218
+#: src/bz-releases-preview.blp:30
+msgid "_Version History"
+msgstr "_ვერსიის ისტორია"
+
+#: src/bz-remotes-dialog.blp:5 src/bz-remotes-dialog.blp:24
+msgid "Remotes"
+msgstr "დაშორებულები"
+
+#: src/bz-remotes-dialog.blp:49
+msgid "System Installation"
+msgstr "სისტემაში დაყენება"
+
+#: src/bz-remotes-dialog.blp:50
+msgid "Available to all users on this computer"
+msgstr "ხელმისაწვდომია ამ კომპიუტერზე არსებული ყველა მომხმარებლისთვის"
+
+#: src/bz-remotes-dialog.blp:55
+msgid "User Installation"
+msgstr "მომხმარებლისთვის დაყენება"
+
+#: src/bz-remotes-dialog.blp:56
+msgid "Only available to you"
+msgstr "ხელმისაწვდომია, მხოლოდ, თქვენთვის"
+
+#: src/bz-remotes-dialog.blp:65
+msgid "Remove Remote"
+msgstr "დაშორებულის წაშლა"
+
+#: src/bz-remotes-dialog.vala:31
+#, c-format
+msgid "Remove %s"
+msgstr "%s-ის წაშლა"
+
+#: src/bz-remotes-dialog.vala:42
+msgid "Unused"
+msgstr "გამოუყენებელი"
+
+#: src/bz-remotes-dialog.vala:42
+#, c-format
+msgid "%u app installed"
+msgid_plural "%u apps installed"
+msgstr[0] "დაყენებულია %u პროგრამა"
+msgstr[1] "დაყენებულია %u პროგრამა"
+
+#: src/bz-remotes-dialog.vala:174 src/bz-remotes-dialog.vala:193
+#, c-format
+msgid "Remove “%s”?"
+msgstr "წავშალო '%s'?"
+
+#: src/bz-remotes-dialog.vala:176
+msgid "You will no longer be able to install apps from this user remote."
+msgstr "თქვენ ვეღარ შეძლებთ, დააყენოთ აპლიკაციები ამ მომხმარებლის დაშორებულიდან."
+
+#: src/bz-remotes-dialog.vala:177
+msgid "You will no longer be able to install apps from this system remote."
+msgstr "თქვენ ვეღარ შეძლებთ, დააყენოთ აპლიკაციები ამ სისტემური დაშორებულიდან."
+
+#: src/bz-remotes-dialog.vala:194
+#, c-format
+msgid "%u App to Remove"
+msgid_plural "%u Apps to Remove"
+msgstr[0] "წაიშლება %u აპლიკაცია"
+msgstr[1] "წაიშლება %u აპლიკაცია"
+
+#: src/bz-remotes-dialog.vala:197
+msgid "The app below was installed from this remote and will be removed from your account along with it."
+msgid_plural "These apps were installed from this remote and will be removed from your account along with it."
+msgstr[0] ""
+"ქვემოთ მოყვანილი აპლიკაცია დაყენებული იყო ამ დაშორებულიდან და წაიშლება თქვენი ანგარიშიდან მასთან ერთად."
+msgstr[1] ""
+"ქვემოთ მოყვანილი აპლიკაციები დაყენებული იყო ამ დაშორებულიდან და წაიშლება თქვენი ანგარიშიდან მასთან ერთად."
+
+#: src/bz-remotes-dialog.vala:201
+msgid "The app below was installed from this remote and will be removed for all users along with it."
+msgid_plural "These apps were installed from this remote and will be removed for all users along with it."
+msgstr[0] ""
+"ქვემოთ მოყვანილი აპლიკაცია დაყენებული იყო ამ დაშორებულიდან და წაიშლება თქვენი მომხმარებლისთვის მასთან ერთად."
+msgstr[1] ""
+"ქვემოთ მოყვანილი აპლიკაციები დაყენებული იყო ამ დაშორებულიდან და წაიშლება თქვენი მომხმარებლისთვის მასთან "
+"ერთად."
+
+#: src/bz-rich-app-tile.blp:217
 msgid "Uninstall"
 msgstr "წაშლა"
 
 #. Translators: If you can't find a short enough translation, use "/" to use an icon instead.
-#: src/bz-rich-app-tile.c:383
+#: src/bz-rich-app-tile.c:386
 msgid "Get"
 msgstr "გადმოწერა"
 
-#: src/bz-safety-dialog.blp:32 src/bz-safety-dialog.c:297
-#: src/safety-calculator.c:161
+#: src/bz-safety-dialog.blp:30 src/bz-safety-dialog.c:236 src/safety-calculator.c:191
 msgid "Arbitrary Permissions"
 msgstr "ჩვეულებრივი წვდომები"
 
-#: src/bz-safety-dialog.blp:49
+#: src/bz-safety-dialog.blp:47
 msgid ""
-"This app has a permission that indirectly allows it to grant itself <b>any "
-"other permission it wants</b>, bypassing the Flatpak sandbox.\n"
+"This app has a permission that indirectly allows it to grant itself <b>any other permission it wants</b>, "
+"bypassing the Flatpak sandbox.\n"
 "\n"
-"It can therefore do anything a privileged, non-sandboxed application can do, "
-"such as accessing all your files and connecting to the internet.\n"
+"It can therefore do anything a privileged, non-sandboxed application can do, such as accessing all your "
+"files and connecting to the internet.\n"
 "\n"
-"Viewing the other permissions may still give a better idea of what the app "
-"is likely to do."
+"Viewing the other permissions may still give a better idea of what the app is likely to do."
 msgstr ""
+"ამ აპს აქვს ნებართვა, რომელიც ირიბად აძლევს საშუალებას მას მისცეს <b>საკუთარ თავს ნებისმიერი სხვა ნებართვა, "
+"რომელიც მას სურს</b>, Flatpak-ის სენდბოქსის გვერდის ავლით.\n"
+"\n"
+"ამიტომ მას შეუძლია გააკეთოს ყველაფერი, რისი გაკეთებაც პრივილეგირებული, არა-სენდბოქსში გაშვებულ აპლიკაციას "
+"შეუძლია, როგორიცაა თქვენს ყველა ფაილზე წვდომა და ინტერნეტთან დაკავშირება.\n"
+"\n"
+"სხვა ნებართვების ნახვამ, შეიძლება, მაინც უკეთესი წარმოდგენა მოგცეთ იმის შესახებ, თუ რას გააკეთებს აპლიკაცია."
 
-#: src/bz-safety-dialog.blp:53
+#: src/bz-safety-dialog.blp:51
 msgid "View Other Permissions"
 msgstr "სხვა ნებართვების ნახვა"
 
 #. TRANSLATORS: short app safety rating label
-#: src/bz-safety-dialog.blp:81 src/context-tile-callbacks.c:402
+#: src/bz-safety-dialog.blp:81 src/context-tile-callbacks.c:409
 msgid "Safe"
 msgstr "უსაფრთხო"
 
@@ -2314,39 +2463,39 @@ msgstr "App ID"
 msgid "SDK"
 msgstr "SDK"
 
-#: src/bz-safety-dialog.blp:158
+#: src/bz-safety-dialog.blp:157
 msgid ""
-"This app uses an outdated version of the software platform (SDK) and might "
-"contain bugs or security vulnerabilities which will not be fixed."
+"This app uses an outdated version of the software platform (SDK) and might contain bugs or security "
+"vulnerabilities which will not be fixed."
 msgstr ""
-"ეს აპი პროგრამული პლატფორმის (SDK) მოძველებულ ვერსიას იყენებს და შეიძლება, "
-"შეცდომებს და უსაფრთხოების მოწყვლადობებს შეიცავდეს, რომლებიც აღარ გასწორდება."
+"ეს აპი პროგრამული პლატფორმის (SDK) მოძველებულ ვერსიას იყენებს და შეიძლება, შეცდომებს და უსაფრთხოების "
+"მოწყვლადობებს შეიცავდეს, რომლებიც აღარ გასწორდება."
 
-#: src/bz-safety-dialog.c:283 src/bz-safety-dialog.c:317
+#: src/bz-safety-dialog.c:227 src/bz-safety-dialog.c:255
 msgid "Safety"
 msgstr "უსაფრთხოება"
 
-#: src/bz-safety-dialog.c:377
+#: src/bz-safety-dialog.c:315
 #, c-format
 msgid "%s is Safe"
 msgstr "%s უსაფრთხოა"
 
-#: src/bz-safety-dialog.c:382
+#: src/bz-safety-dialog.c:320
 #, c-format
 msgid "%s has no Unsafe Permissions"
 msgstr "%s-ის წვდომები სახიფათოა"
 
-#: src/bz-safety-dialog.c:387
+#: src/bz-safety-dialog.c:325
 #, c-format
 msgid "%s is Probably Safe"
 msgstr "%s ალბათ უსაფრთხოა"
 
-#: src/bz-safety-dialog.c:392
+#: src/bz-safety-dialog.c:330
 #, c-format
 msgid "%s is Possibly Unsafe"
 msgstr "%s ალბათ სახიფათოა"
 
-#: src/bz-safety-dialog.c:397
+#: src/bz-safety-dialog.c:335
 #, c-format
 msgid "%s is Unsafe"
 msgstr "%s სახიფათოა"
@@ -2355,11 +2504,11 @@ msgstr "%s სახიფათოა"
 msgid "Back"
 msgstr "უკან"
 
-#: src/bz-screenshot-page.blp:103
+#: src/bz-screenshot-page.blp:101
 msgid "Previous Screenshot"
 msgstr "წინა ეკრანის ანაბეჭდი"
 
-#: src/bz-screenshot-page.blp:113
+#: src/bz-screenshot-page.blp:112
 msgid "Next Screenshot"
 msgstr "შემდეგი ეკრანის ანაბეჭდი"
 
@@ -2367,41 +2516,44 @@ msgstr "შემდეგი ეკრანის ანაბეჭდი"
 msgid "Copy Image"
 msgstr "გამოსახულების კოპირება"
 
-#: src/bz-screenshot-page.blp:192
+#: src/bz-screenshot-page.blp:190
 msgid "Reset View"
 msgstr "ხედის საწყის მნიშვნელობაზე დაბრუნება"
 
-#: src/bz-screenshot-page.blp:203
+#: src/bz-screenshot-page.blp:201
 msgid "Zoom Out"
 msgstr "დაპატარავება"
 
-#: src/bz-screenshot-page.blp:213
+#: src/bz-screenshot-page.blp:211
 msgid "Zoom In"
 msgstr "გადიდება"
+
+#: src/bz-runtime-updates-entry.vala:30 src/bz-updates-card.vala:199
+#, c-format
+msgid "%u Runtime Update"
+msgid_plural "%u Runtime Updates"
+msgstr[0] "%u გაშვების გარემოს განახლება"
+msgstr[1] "%u გაშვების გარემოს განახლება"
 
 #: src/bz-screenshots-carousel.blp:6
 msgid "Screenshots Carousel"
 msgstr "ეკრანის ანაბეჭდების კარუსელი"
 
-#: src/bz-screenshots-carousel.blp:104
+#: src/bz-screenshots-carousel.blp:108
 msgid "No Screenshots"
 msgstr "ეკრანის ანაბეჭდების გარეშე"
 
-#: src/bz-screenshots-carousel.blp:128
-msgid "Open Screenshot Viewer"
-msgstr ""
-
-#: src/bz-screenshots-carousel.c:308
+#: src/bz-screenshots-carousel.c:304
 #, c-format
 msgid "Screenshot %u %s"
 msgstr "ეკრანის ანაბეჭდი %u %s"
 
-#: src/bz-screenshots-carousel.c:310
+#: src/bz-screenshots-carousel.c:306
 #, c-format
 msgid "Screenshot %u"
 msgstr "ეკრანის ანაბეჭდი %u"
 
-#: src/bz-search-bar.blp:55
+#: src/bz-search-bar.blp:41 src/bz-search-bar.blp:51
 msgid "Clear Search"
 msgstr "ძებნის გასუფთავება"
 
@@ -2423,7 +2575,7 @@ msgstr "არა-_EOL"
 
 #: src/bz-search-filter-popover.blp:52
 msgid "Filter out End-of-Life apps"
-msgstr ""
+msgstr "მკვდარი პროგრამების გაფილტვრა"
 
 #: src/bz-search-filter-popover.blp:57
 msgid "_Mobile Friendly"
@@ -2435,32 +2587,32 @@ msgstr "კატეგორიები"
 
 #: src/bz-search-page.blp:45
 msgid "Search Apps, Games, Software"
-msgstr ""
+msgstr "მოძებნეთ აპლიკაციები, თამაშები, პროგრამები"
 
 #: src/bz-search-page.blp:52
 msgid "Search Filters"
 msgstr "ფილტრების ძებნა"
 
-#: src/bz-search-page.blp:170
+#: src/bz-search-page.blp:171
 msgid "Browse Categories"
-msgstr ""
-
-#: src/bz-search-page.blp:206
-msgid "Categories Unavailable"
-msgstr ""
+msgstr "კატეგორიების დათვალიერება"
 
 #: src/bz-search-page.blp:207
+msgid "Categories Unavailable"
+msgstr "კატეგორიები ხელმიუწვდომელია"
+
+#: src/bz-search-page.blp:208
 msgid "Search for apps using the search bar above."
-msgstr ""
+msgstr "მოძებნეთ აპები ზემორე ძებნის ზოლით."
 
-#: src/bz-search-page.blp:325
+#: src/bz-search-page.blp:326
 msgid "No Applications Found"
-msgstr ""
+msgstr "აპლიკაციები ნაპოვნი არაა"
 
-#: src/bz-search-page.c:249
+#: src/bz-search-page.c:269
 #, c-format
 msgid "No results found for \"%s\" in Flathub"
-msgstr ""
+msgstr "Flathub-ზე \"%s\"-ის ძებნას შედეგები არ აქვს"
 
 #. Translators: Search suggestion: the english text will be used for the
 #. search regardless of what you put here, so don't worry about the string
@@ -2542,231 +2694,201 @@ msgstr "Torrent"
 msgid "Emulator"
 msgstr "ემულატორი"
 
-#: src/bz-share-list.c:58
+#: src/bz-share-list.vala:53
+msgid "Copy Link"
+msgstr "ბმულის კოპირება"
+
+#: src/bz-share-list.vala:101
 msgctxt "Project URL Type"
 msgid "Flathub Page"
 msgstr "Flathub-ის გვერდი"
 
-#: src/bz-share-list.c:59
+#: src/bz-share-list.vala:102
 msgctxt "Project URL Type"
 msgid "Project Website"
 msgstr "პროექტის ვებგვერდი"
 
-#: src/bz-share-list.c:60
+#: src/bz-share-list.vala:103
 msgctxt "Project URL Type"
 msgid "Issue Tracker"
 msgstr "შეცდომების ტრეკერი"
 
-#: src/bz-share-list.c:61
+#: src/bz-share-list.vala:104
 msgctxt "Project URL Type"
 msgid "FAQ"
 msgstr "ხდკ"
 
-#: src/bz-share-list.c:62
+#: src/bz-share-list.vala:105
 msgctxt "Project URL Type"
 msgid "Help"
 msgstr "დახმარება"
 
-#: src/bz-share-list.c:63
+#: src/bz-share-list.vala:106
 msgctxt "Project URL Type"
 msgid "Donate"
 msgstr "შემოწირულობა"
 
-#: src/bz-share-list.c:64
+#: src/bz-share-list.vala:107
 msgctxt "Project URL Type"
 msgid "Translate"
 msgstr "ბრუნვითი გადატანა"
 
-#: src/bz-share-list.c:65
+#: src/bz-share-list.vala:108
 msgctxt "Project URL Type"
 msgid "Contact"
 msgstr "კონტაქტი"
 
-#: src/bz-share-list.c:66
+#: src/bz-share-list.vala:109
 msgctxt "Project URL Type"
 msgid "Source Code"
 msgstr "საწყისი კოდი"
 
-#: src/bz-share-list.c:67
+#: src/bz-share-list.vala:110
 msgctxt "Project URL Type"
 msgid "Contribute"
 msgstr "შემოგვწირეთ"
 
-#: src/bz-share-list.c:68
+#: src/bz-share-list.vala:111
 msgctxt "Project URL Type"
 msgid "Manifest"
 msgstr "მანიფესტი"
 
-#: src/bz-share-list.c:326
-msgid "Copy Link"
-msgstr "ბმულის კოპირება"
-
 #. TRANSLATORS: page in the statistics dialog
-#: src/bz-stats-dialog.blp:28
+#: src/bz-stats-dialog.blp:30
 msgid "Timeline"
 msgstr "დროის ხაზი"
 
-#. TRANSLATORS: label prefix shown in graph tooltips, for example: "Installs: 42"
-#: src/bz-stats-dialog.blp:48
-msgid "Installs:"
-msgstr "აყენებს:"
+#. TRANSLATORS: total number of installs of an app, shown in the statistics dialog
+#: src/bz-stats-dialog.blp:49
+msgid "Total"
+msgstr "სულ"
+
+#. TRANSLATORS: installs in the last 7 days, shown in the statistics dialog
+#: src/bz-stats-dialog.blp:80
+msgid "This Week"
+msgstr "ამ კვირაში"
+
+#: src/bz-stats-dialog.blp:117
+msgid "Installs per day"
+msgstr "დაყენება დღეში"
 
 #. TRANSLATORS: page in the statistics dialog
-#: src/bz-stats-dialog.blp:58
+#: src/bz-stats-dialog.blp:126
 msgid "World"
 msgstr "სამყარო"
 
-#: src/bz-stats-dialog.blp:72
+#: src/bz-stats-dialog.blp:139
+msgid "Installs per country"
+msgstr "დაყენება ქვეყნის მიხედვით"
+
+#: src/bz-stats-dialog.blp:144
 msgid "Since 4/15/2024"
 msgstr "4/15/20240-დან"
 
-#. Translators: M is the suffix for millions
-#: src/bz-stats-dialog.c:126
-#, c-format
-msgid "%.2fM Total Installs"
-msgstr "%.2fმლნ დაყენება სულ"
+#: src/bz-stats-dialog.blp:157
+msgid "Distros"
+msgstr "დისტრიბუტივები"
 
-#. Translators: K is the suffix for thousands
-#: src/bz-stats-dialog.c:129
-#, c-format
-msgid "%.2fK Total Installs"
-msgstr "%.2fათ დაყენება სულ"
+#: src/bz-stats-dialog.blp:183
+msgid "Installs per distro"
+msgstr "დაყენება დისტროზე"
 
-#: src/bz-stats-dialog.c:131
-#, c-format
-msgid "%'d Total Installs"
-msgstr "%'d დაყენება სულ"
+#: src/bz-stats-dialog.vala:106
+msgid "Last 30 days"
+msgstr "ბოლო 30 დღე"
 
-#: src/bz-subcategory-list.c:78
+#. Translators: Shown below the install statistics, for example: Last 30 days, 42% of installs don't yet report a distro
+#: src/bz-stats-dialog.vala:108
+#, c-format
+msgid "Last 30 days, %.0f%% of installs don't yet report a distro"
+msgstr "ბოლო 30 დღე. %.0f%% დაყენებას ჯერ დისტრიბუტივის შესახებ ანგარიში არ აქვს"
+
+#: src/bz-subcategory-list.c:77
 msgid "No Results Found"
 msgstr "შედეგების გარეშე"
 
-#: src/bz-subcategory-list.c:100
+#: src/bz-subcategory-list.c:99
 msgid "Search failed"
 msgstr "ძებნის შეცდომა"
 
-#: src/bz-transaction-dialog.c:154
+#: src/bz-transaction-dialog.c:117 src/context-tile-callbacks.c:251 src/context-tile-callbacks.c:256
+#: src/context-tile-callbacks.c:284 src/context-tile-callbacks.c:293
+msgid "Unknown"
+msgstr "უცნობი"
+
+#: src/bz-transaction-dialog.c:147
 msgid "Keep User Data"
 msgstr "მომხმარებლის მონაცემების შენარჩუნება"
 
-#: src/bz-transaction-dialog.c:155
+#: src/bz-transaction-dialog.c:148
 msgid "Allow restoring personal settings &amp; content"
-msgstr ""
+msgstr "პირადი პარამეტრების და შემცველობის აღდგენის დაშვება"
 
-#: src/bz-transaction-dialog.c:164
+#: src/bz-transaction-dialog.c:157
 msgid "Delete All Data"
 msgstr "ყველა მონაცემის წაშლა"
 
-#: src/bz-transaction-dialog.c:165
+#: src/bz-transaction-dialog.c:158
 msgid "Permanently erase user data to save space"
-msgstr ""
+msgstr "მომხმარებლის მონაცემების სამუდამოდ წაშლა ადგილის დასაზოგად"
 
-#: src/bz-transaction-dialog.c:190
-#, c-format
-msgid "Install %s?"
-msgstr "დავაყენო %s?"
-
-#: src/bz-transaction-dialog.c:195
-msgid ""
-"Select which version to install. May install additional shared components"
-msgstr ""
-
-#: src/bz-transaction-dialog.c:197
-msgid "May install additional shared components"
-msgstr ""
-
-#: src/bz-transaction-dialog.c:200 src/bz-transaction-dialog.c:229
-#: src/bz-transaction-dialog.c:274 src/bz-transaction-dialog.c:576
-msgid "_Cancel"
-msgstr "გაუ_ქმება"
-
-#: src/bz-transaction-dialog.c:201
-msgid "_Install"
-msgstr "_დაყენება"
-
-#: src/bz-transaction-dialog.c:218
+#: src/bz-transaction-dialog.c:188
 #, c-format
 msgid "Remove %s?"
 msgstr "წავშალო %s?"
 
-#: src/bz-transaction-dialog.c:221
+#: src/bz-transaction-dialog.c:191
 msgid "Select which version to remove."
 msgstr "აირჩიეთ წასაშლელი ვერსია."
 
-#: src/bz-transaction-dialog.c:223
+#: src/bz-transaction-dialog.c:193
 #, c-format
 msgid "It will not be possible to use %s after it is uninstalled."
-msgstr ""
+msgstr "%s-ის გამოყენება შეუძლებელია მისი წაშლის შემდეგ."
 
-#: src/bz-transaction-dialog.c:246
+#: src/bz-transaction-dialog.c:216
 #, c-format
 msgid "“%s” is High Risk"
 msgstr "“%s” მაღალი რისკითაა"
 
-#: src/bz-transaction-dialog.c:250
+#: src/bz-transaction-dialog.c:220
 msgid ""
-"This app has full access to your system, including all <b>your files, "
-"browser history, saved passwords</b>, and more. It also has access to the "
-"internet, meaning it could send your data to outside parties.\n"
+"This app has full access to your system, including all <b>your files, browser history, saved passwords</b>, "
+"and more. It also has access to the internet, meaning it could send your data to outside parties.\n"
 "\n"
-"Because the app is proprietary, it can not be audited for what it does with "
-"these permissions."
+"Because the app is proprietary, it can not be audited for what it does with these permissions."
 msgstr ""
+"ამ აპს აქვს სრული წვდომა თქვენს სისტემაზე, მათ შორის <b>ყველა თქვენს ფაილზე, ბრაუზერის ისტორიაზე, შენახულ "
+"პაროლებზე</b> და სხვ. მას ასევე აქვს წვდომა ინტერნეტზე, რაც იმას ნიშნავს, რომ მას შეუძლია თქვენი მონაცემების "
+"გაგზავნა მესამე პირებისთვის.\n"
+"\n"
+"იმის გამო, რომ აპლიკაცია დახურული კოდითაა, მისი აუდიტი შეუძლებელია იმის შესახებ, თუ რას აკეთებს ის ამ "
+"ნებართვებით."
 
-#: src/bz-transaction-dialog.c:259
+#: src/bz-transaction-dialog.c:229
 msgid ""
-"This app uses the legacy X11 windowing system, which allows it to <b>record "
-"all keystrokes, capture screenshots, and monitor other applications</b>. It "
-"also has access to the internet, meaning it could send your data to outside "
-"parties.\n"
+"This app uses the legacy X11 windowing system, which allows it to <b>record all keystrokes, capture "
+"screenshots, and monitor other applications</b>. It also has access to the internet, meaning it could send "
+"your data to outside parties.\n"
 "\n"
-"Because the app is proprietary, it can not be audited for what it does with "
-"these permissions."
+"Because the app is proprietary, it can not be audited for what it does with these permissions."
 msgstr ""
+"ეს აპლიკაცია იყენებს ძველ X11 ფანჯრის სისტემას, რომელიც საშუალებას აძლევს მას <b>ჩაიწეროს ყველა ღილაკის "
+"დაჭერა, გადაიღოს ეკრანის ანაბეჭდები და აკონტროლოს სხვა აპლიკაციები</b>. მას ასევე აქვს წვდომა ინტერნეტზე, "
+"რაც იმას ნიშნავს, რომ მას შეუძლია თქვენი მონაცემების გაგზავნა მესამე პირებისთვის.\n"
+"\n"
+"იმის გამო, რომ აპლიკაცია დახურული კოდითაა, შეუძლებელია მისი აუდიტი იმის შესახებ, თუ რას აკეთებს ის ამ "
+"ნებართვებით."
 
-#: src/bz-transaction-dialog.c:275
+#: src/bz-transaction-dialog.c:245
 msgid "_Install Anyway"
 msgstr "მა_ინც დაყენება"
 
-#: src/bz-transaction-dialog.c:330
+#: src/bz-transaction-dialog.c:297 src/bz-transaction-dialog.c:325
 msgid "Failed to load transaction dialog"
-msgstr ""
+msgstr "ტრანზაქციის დიალოგის ჩატვირთვა ჩავარდა"
 
-#: src/bz-transaction-dialog.c:547
-msgid "All apps are already installed"
-msgstr "ყველა აპი უკვე დაყენებულია"
-
-#: src/bz-transaction-dialog.c:549
-msgid "_OK"
-msgstr "_დიახ"
-
-#: src/bz-transaction-dialog.c:565
-#, c-format
-msgid "Install %u App?"
-msgid_plural "Install %u Apps?"
-msgstr[0] "დავაყენო %u აპლიკაცია?"
-msgstr[1] "დავაყენო %u აპლიკაცია?"
-
-#: src/bz-transaction-dialog.c:573
-msgid ""
-"The following will be installed. Additional shared components may also be "
-"installed"
-msgstr ""
-
-#: src/bz-transaction-dialog.c:574
-#, c-format
-msgid "%d addons will be installed."
-msgstr "მოხდება %d დამატების დაყენება."
-
-#: src/bz-transaction-dialog.c:575
-msgid "Additionally, addons will be installed."
-msgstr "დამატებით მოხდება დამატებების დაყენება."
-
-#: src/bz-transaction-dialog.c:577
-msgid "_Install All"
-msgstr "_ყველას დაყენება"
-
-#: src/bz-transaction-manager.c:796
+#: src/bz-transaction-manager.c:835
 #, c-format
 msgid "Finished in %.02f seconds"
 msgstr "დასრულდა %.02f წამში"
@@ -2783,27 +2905,31 @@ msgstr "გაშვების დრო"
 msgid "In Queue"
 msgstr "რიგშია"
 
-#: src/bz-transaction-tile.blp:207
+#: src/bz-transaction-tile.blp:211
+msgid "Finishing Up"
+msgstr "სრულდება"
+
+#: src/bz-transaction-tile.blp:235
 msgid "Done"
 msgstr "მზადაა"
 
-#: src/bz-transaction-tile.blp:231
+#: src/bz-transaction-tile.blp:259
 msgid "Cancelled"
 msgstr "გაუქმებულია"
 
-#: src/bz-transaction-tile.blp:255
+#: src/bz-transaction-tile.blp:283
 msgid "Error"
 msgstr "შეცდომა"
 
-#: src/bz-transaction-tile.blp:314
+#: src/bz-transaction-tile.blp:341
 msgid "Cancel Transaction"
 msgstr "ტრანზაქციის გაუქმება"
 
-#: src/bz-transaction-tile.blp:324
+#: src/bz-transaction-tile.blp:351
 msgid "Show Details"
 msgstr "დეტალების ჩვენება"
 
-#: src/bz-transaction-tile.blp:439
+#: src/bz-transaction-tile.blp:464
 msgid "Show Error Info"
 msgstr "შეცდომის ინფორმაციის ჩვენება"
 
@@ -2816,20 +2942,29 @@ msgstr "%s გათავისუფლდა"
 msgid "Transaction Error"
 msgstr "ტრანზაქციის შეცდომა"
 
-#: src/bz-transaction.c:344
+#: src/bz-transaction.c:345
 msgid "Pending"
 msgstr "დარჩენილი"
+
+#: src/bz-update-history-dialog.blp:5 src/bz-update-history-dialog.blp:11
+msgid "Installed Updates"
+msgstr "დაყენებული განახლებები"
+
+#: src/bz-update-history-dialog.blp:128 src/bz-update-history-dialog.c:99
+msgid "Release Notes"
+msgstr "გამოცემის შენიშვნები"
+
+#: src/bz-update-history-dialog.blp:143
+msgid "No Release Info"
+msgstr "გამოცემის ინფორმაციის გარეშე"
 
 #: src/bz-updates-card.blp:23
 msgid "_Update All"
 msgstr "ყველას განა_ხლება"
 
-#: src/bz-updates-card.c:215
-#, c-format
-msgid "%u Runtime Update"
-msgid_plural "%u Runtime Updates"
-msgstr[0] "%u გაშვების გარემოს განახლება"
-msgstr[1] "%u გაშვების გარემოს განახლება"
+#: src/bz-updates-card.vala:159
+msgid "This update requests new permissions"
+msgstr "ამ განახლებას ახალი წვდომები სჭირდება"
 
 #: src/bz-user-data-page.blp:5
 msgid "Manage Leftover User Data"
@@ -2841,130 +2976,148 @@ msgstr "მომხმარებლის დარჩენილი მო�
 
 #: src/bz-user-data-page.blp:33
 msgid "Personal data left behind by apps that were removed will show up here"
-msgstr ""
+msgstr "წაშლილი აპების მიერ დატოვები პირადი მონაცემები აქ გამოჩნდება"
 
-#: src/bz-user-data-page.c:229
+#: src/bz-user-data-page.c:230
 #, c-format
 msgid "Trashed User Data for %u App"
 msgid_plural "Trashed User Data for %u Apps"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "ნაგავში გადატანილია მომხმარებლის მონაცემები %u აპლიკაციისთვის"
+msgstr[1] "ნაგავში გადატანილია მომხმარებლის მონაცემები %u აპლიკაციისთვის"
 
-#: src/bz-user-data-page.c:233
+#: src/bz-user-data-page.c:234
 #, c-format
 msgid "Trashed User Data for %s"
-msgstr ""
+msgstr "ნაგავში გადატანილია მომხმარებლის მონაცემები %s-ისთვის"
 
-#: src/bz-user-data-tile.blp:92
+#: src/bz-user-data-tile.blp:91
 msgid "Open User Data Folder"
 msgstr "მომხმარებლის მონაცემების საქაღალდის გახსნა"
 
-#: src/bz-user-data-tile.blp:103
+#: src/bz-user-data-tile.blp:102
 msgid "Trash User Data"
 msgstr "მომხმარებლის მონაცემების გადატანა ნაგვის ყუთში"
 
-#: src/bz-window.blp:72
+#: src/bz-window.blp:79
 msgid "Refreshing"
 msgstr "განახლება"
 
-#: src/bz-window.blp:90
+#: src/bz-window.blp:97
 msgid "Curated"
 msgstr "კურირებული"
 
-#: src/bz-window.blp:102
+#: src/bz-window.blp:109
 msgid "Explore"
 msgstr "დათვალიერება"
 
 #. Translators: .
-#: src/bz-window.blp:114
+#: src/bz-window.blp:121
 msgid "Library"
 msgstr "ბიბლიოთეკა"
 
-#: src/bz-window.blp:129
+#: src/bz-window.blp:136
 msgid "Search"
 msgstr "ძებნა"
 
-#: src/bz-window.blp:216
+#: src/bz-window.blp:204
 msgid "Main Menu"
 msgstr "მთავარი მენიუ"
 
-#: src/bz-window.blp:227
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.blp:216
 msgid "You are running a new version of Bazaar!"
 msgstr "გაშვებული გაქვთ Bazaar-ის ახალი ვერსია!"
 
-#: src/bz-window.blp:228
+#: src/bz-window.blp:217
 msgid "See What's New"
 msgstr "ნახეთ, რა არის ახალი"
 
+#: src/bz-window.blp:224
+msgid "You have a network connection but are viewing a cached version of Flathub"
+msgstr "თქვენ გაქვთ ქსელთან კავშირი, მაგრამ ათვალიერებთ Flathub-ის დაკეშილ ვერსიას"
+
 #: src/bz-window.blp:235
-msgid ""
-"You have a network connection but are viewing a cached version of Flathub"
-msgstr ""
-
-#: src/bz-window.blp:246
 msgid "Network connection is metered — automatic refreshes disabled"
-msgstr ""
+msgstr "ქსელთან კავშირი გაზომვადია — ავტომატური განახლებები გაითიშა"
 
-#: src/bz-window.blp:282
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.blp:272
 msgid "_Donate to Bazaar"
 msgstr "_შესწირეთ Bazaar-ს"
 
-#: src/bz-window.blp:288
+#: src/bz-window.blp:278
 msgid "_Refresh"
 msgstr "_განახლება"
 
-#: src/bz-window.blp:292
+#: src/bz-window.blp:282
 msgid "_Login With Flathub"
 msgstr "შესვ_ლა Flathub-ით"
 
-#: src/bz-window.blp:298
+#: src/bz-window.blp:288
 msgid "_Manage Leftover User Data"
 msgstr ")მომხმარებლის დარჩენილი მონაცემების მართვა"
 
-#: src/bz-window.blp:304
+#: src/bz-window.blp:293
+msgid "Manage R_emotes"
+msgstr "დაშორ_ებულების მართვა"
+
+#: src/bz-window.blp:300
 msgid "_Preferences"
 msgstr "_მორგება"
 
-#: src/bz-window.blp:309
+#: src/bz-window.blp:305
 msgid "_Keyboard Shortcuts"
 msgstr "_კლავიატურის მალსახმობები"
 
-#: src/bz-window.blp:314
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.blp:311
 msgid "_About Bazaar"
 msgstr "Bazaar-ის შეს_ახებ"
 
-#: src/bz-window.blp:320
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.blp:318
 msgid "_Quit Bazaar"
 msgstr "_გასვლა Bazaar-დან"
 
-#: src/bz-window.blp:345
+#: src/bz-window.blp:334
 msgid "Log Out"
 msgstr "გასვლა"
 
-#. Translators: %s is the title of the current page
-#: src/bz-window.c:394
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating. %s is the title of the current page.
+#: src/bz-window.c:438
 #, c-format
 msgid "Bazaar — %s"
 msgstr "Bazaar — %s"
 
-#: src/bz-window.c:639 src/bz-window.c:677
+#: src/bz-window.c:726 src/bz-window.c:775
 msgid "Failed to launch application"
 msgstr "აპლიკაციის გაშვება ჩავარდა"
 
-#: src/bz-window.c:929
+#: src/bz-window.c:854
+msgid "Could not open link"
+msgstr "ბმულის გახსნა შეუძლებელია"
+
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.c:1074
 msgid "You can't remove Bazaar from Bazaar!"
 msgstr "Bazaar-ს Bazaar-დან ვერ წაშლით!"
 
-#: src/bz-window.c:1265 src/bz-window.c:1299
+#: src/bz-window.c:1463 src/bz-window.c:1497
 msgid "Can't do that right now!"
 msgstr "ამჟამად ამას ვერ იზამთ!"
 
-#. Translators: As in, "1 Install" / "100 Installs"
-#: src/bz-world-map.c:604
-msgid "Install"
-msgid_plural "Installs"
-msgstr[0] "დაყენება"
-msgstr[1] ""
+#: src/bz-world-map.vala:51
+#, c-format
+msgid "%s, %'u install"
+msgid_plural "%s, %'u installs"
+msgstr[0] "%s, %'u დაყენება"
+msgstr[1] "%s, %'u დაყენება"
+
+#. Translators: accessible description of the world map, like. "Most installs from Germany, 1,200 installs, France, 800 installs"
+#: src/bz-world-map.vala:55
+#, c-format
+msgid "Most installs from %s"
+msgstr "ყველზე მეტი დაყენება %s-დან"
 
 #: src/context-tile-callbacks.c:68
 msgid "---"
@@ -2976,416 +3129,446 @@ msgstr "---"
 msgid "%.*fM"
 msgstr "%.*fმლნ"
 
-#. Translators: K is the suffix for thousands
-#: src/context-tile-callbacks.c:82
-#, c-format
-msgid "%.*fK"
-msgstr "%.*fათ"
-
 #: src/context-tile-callbacks.c:92
 #, c-format
 msgid "%d downloads in the last month"
 msgstr "%d გადმოწერა გასულ თვეში"
 
 #. TRANSLATORS: %s is a formatted file size, for example: "128 MB"
-#: src/context-tile-callbacks.c:133
+#: src/context-tile-callbacks.c:139
 #, c-format
 msgid "+%s Runtime"
 msgstr "+%s გაშვების გარემო"
 
-#: src/context-tile-callbacks.c:136
-msgid "Download"
-msgstr "გადმოწერა"
-
-#: src/context-tile-callbacks.c:156
+#: src/context-tile-callbacks.c:151 src/context-tile-callbacks.c:163
 msgid "Size information unavailable"
 msgstr "ინფორმაცია ზომის შესახებ ხელმიუწვდომელია"
 
-#: src/context-tile-callbacks.c:159
+#: src/context-tile-callbacks.c:154
 #, c-format
 msgid "Download size of %s"
 msgstr "%s-ის გადმოსაწერი ზომა"
 
-#: src/context-tile-callbacks.c:192
+#: src/context-tile-callbacks.c:166
+#, c-format
+msgid "Installed size of %s"
+msgstr "%s-ის დაყენებული ზომა"
+
+#: src/context-tile-callbacks.c:199
 msgid "All Ages"
 msgstr "ყველა ასაკი"
 
-#: src/context-tile-callbacks.c:204
+#: src/context-tile-callbacks.c:211
 msgid "Age rating information unavailable"
 msgstr "ასაკის რეიტინგის ინფორმაცია ხელმისაწვდომი არაა"
 
-#: src/context-tile-callbacks.c:209
+#: src/context-tile-callbacks.c:216
 msgid "Suitable for all ages"
 msgstr "ვარგისია ყველა ასაკისთვის"
 
-#: src/context-tile-callbacks.c:211
+#: src/context-tile-callbacks.c:218
 #, c-format
 msgid "Suitable for ages %d and up"
 msgstr "ვარგისია %d და უფროსი ასაკისთვის"
 
-#: src/context-tile-callbacks.c:244 src/context-tile-callbacks.c:249
-#: src/context-tile-callbacks.c:277 src/context-tile-callbacks.c:286
-msgid "Unknown"
-msgstr "უცნობი"
-
-#: src/context-tile-callbacks.c:254
+#: src/context-tile-callbacks.c:261
 #, c-format
 msgid "Free software licensed under %s"
-msgstr ""
+msgstr "უფასო პროგრამული უზრუნველყოფა ლიცენზირებული %s-ით"
 
-#: src/context-tile-callbacks.c:259
+#: src/context-tile-callbacks.c:266
 msgid "Free software"
 msgstr "უფასო პროგრამული უზრუნველყოფა"
 
-#: src/context-tile-callbacks.c:262
+#: src/context-tile-callbacks.c:269
 msgid "Proprietary Software"
 msgstr "საკუთრების პროგრამული უზრუნველყოფა"
 
-#: src/context-tile-callbacks.c:265
+#: src/context-tile-callbacks.c:272
 #, c-format
 msgid "Special License: %s"
 msgstr "სპეციალური ლიცენზია: %s"
 
 #. TRANSLATORS: You can omit the "software" part if your translation makes it obvious we're talking about "libre" and not "gratis"
-#: src/context-tile-callbacks.c:283
+#: src/context-tile-callbacks.c:290
 msgid "Free Software"
 msgstr "თავისუფალი პროგრამული უზრუნველყოფა"
 
-#: src/context-tile-callbacks.c:311
+#: src/context-tile-callbacks.c:318
 msgid "Adaptive"
 msgstr "შეგუებადი"
 
-#: src/context-tile-callbacks.c:311
+#: src/context-tile-callbacks.c:318
 msgid "Desktop Only"
 msgstr "მხოლოდ სამუშაო მაგიდა"
 
-#: src/context-tile-callbacks.c:317
+#: src/context-tile-callbacks.c:324
 msgid "Works on desktop, tablets, and phones"
-msgstr ""
+msgstr "მუშაობს კომპიუტერებზე, ტაბლეტებზე და ტელეფონებზე"
 
-#: src/context-tile-callbacks.c:318
+#: src/context-tile-callbacks.c:325
 msgid "May not work on mobile devices"
-msgstr ""
+msgstr "შეიძლება, არ იმუშაოს მობილურ მოწყობილობებზე"
 
 #. TRANSLATORS: short app safety rating label
-#: src/context-tile-callbacks.c:405 src/context-tile-callbacks.c:408
+#: src/context-tile-callbacks.c:412 src/context-tile-callbacks.c:415
 msgid "Low Risk"
 msgstr "დაბალი რისკი"
 
 #. TRANSLATORS: short app safety rating label
-#: src/context-tile-callbacks.c:411
+#: src/context-tile-callbacks.c:418
 msgid "Medium Risk"
 msgstr "საშუალო რისკი"
 
 #. TRANSLATORS: short app safety rating label
-#: src/context-tile-callbacks.c:414
+#: src/context-tile-callbacks.c:421
 msgid "High Risk"
 msgstr "მაღალი რისკი"
 
-#: src/safety-calculator.c:87
+#: src/safety-calculator.c:78
 msgid "Unknown Permissions"
 msgstr "საქაღალდის უფლებების შეცვლის გაუქმება"
 
-#: src/safety-calculator.c:88
+#: src/safety-calculator.c:79
 msgid "Permissions are missing for this app."
 msgstr "ამ აპისთვის უფლებები აკლია."
 
-#: src/safety-calculator.c:101
+#: src/safety-calculator.c:93
 msgid "No Permissions"
 msgstr "წვდომების გარეშე"
 
-#: src/safety-calculator.c:102
+#: src/safety-calculator.c:94
 msgid "App is fully sandboxed"
 msgstr "აპი მთლიანად შემოსაზღვრულია"
 
-#: src/safety-calculator.c:108
+#: src/safety-calculator.c:101
 msgid "Network Access"
 msgstr "ქსელური წვდომა"
 
-#: src/safety-calculator.c:109
+#: src/safety-calculator.c:102
 msgid "Can access the internet"
 msgstr "წვდომა ინტერნეტთან"
 
-#: src/safety-calculator.c:111
+#: src/safety-calculator.c:104
 msgid "No Network Access"
 msgstr "ქსელთან წვდომის გარეშე"
 
-#: src/safety-calculator.c:112
+#: src/safety-calculator.c:105
 msgid "Cannot access the internet"
 msgstr "არ აქვს ინტერნეტთან წვდომა"
 
-#: src/safety-calculator.c:117
+#: src/safety-calculator.c:112
 msgid "User Device Access"
 msgstr "მომხმარებლის მოწყობილობასთან წვდომა"
 
-#: src/safety-calculator.c:118
+#: src/safety-calculator.c:113
 msgid "Can access devices such as webcams or gaming controllers"
 msgstr "აქვს ისეთ მოწყობილობებთან წვდომა, როგორიცაა ვებკამერა ან ჯოისტიკი"
 
-#: src/safety-calculator.c:120
+#: src/safety-calculator.c:115
 msgid "No User Device Access"
 msgstr "მომხმარებლის მოწყობილობებთან წვდომის გარეშე"
 
-#: src/safety-calculator.c:121
+#: src/safety-calculator.c:116
 msgid "Cannot access devices such as webcams or gaming controllers"
 msgstr "არ აქვს ისეთ მოწყობილობებთან წვდომა, როგორიცაა ვებკამერა ან ჯოისტიკი"
 
-#: src/safety-calculator.c:126
+#: src/safety-calculator.c:121
 msgid "Input Device Access"
 msgstr "შეყვანის მოწყობილობასთან წვდომა"
 
-#: src/safety-calculator.c:127
+#: src/safety-calculator.c:122
 msgid "Can access input devices"
 msgstr "აქვს წვდომა შეყვანის მოწყობილობებთან"
 
-#: src/safety-calculator.c:133
+#: src/safety-calculator.c:128
 msgid "Microphone Access and Audio Playback"
 msgstr "მიკროფონთან წვდომა და ხმის დაკვრა"
 
-#: src/safety-calculator.c:134
+#: src/safety-calculator.c:129
 msgid "Can listen using microphones and play audio without asking permission"
 msgstr "შეუძლია მოსმენა მიკროფონით და ხმის დაკვრა, ნებართვის კითხვის გარეშე"
 
-#: src/safety-calculator.c:140
+#: src/safety-calculator.c:135
 msgid "System Device Access"
 msgstr "სისტემურ მოწყობილობასთან წვდომა"
 
-#: src/safety-calculator.c:141
+#: src/safety-calculator.c:136
 msgid "Can access system devices which require elevated permissions"
-msgstr ""
-"აქვს წვდომა სისტემურ მოწყობილობებთან, რომლებსაც დამატებითი წვდომები "
-"ესაჭიროება"
+msgstr "აქვს წვდომა სისტემურ მოწყობილობებთან, რომლებსაც დამატებითი წვდომები ესაჭიროება"
 
-#: src/safety-calculator.c:147
+#: src/safety-calculator.c:142
+msgid "Printer Access"
+msgstr "პრინტერთან წვდომა"
+
+#: src/safety-calculator.c:143
+msgid "Can print and manage print jobs without asking"
+msgstr "შეუძლია, დაბეჭდოს და მართოს ბეჭდვის დავალებები კითხვის გარეშე"
+
+#: src/safety-calculator.c:149
+msgid "Smart Card Access"
+msgstr "ჭკვიანი ბარათით წვდომა"
+
+#: src/safety-calculator.c:150
+msgid "Can use smart cards and security keys"
+msgstr "შეუძლია ჭკვიანი ბარათებისა და უსაფრთხოების გასაღებების გამოყენება"
+
+#: src/safety-calculator.c:156
+msgid "Bluetooth Access"
+msgstr "Bluetooth-თან წვდომა"
+
+#: src/safety-calculator.c:157
+msgid "Can communicate with Bluetooth devices directly"
+msgstr "შეუძლია ბლუთუზის მოწყობილობებთან პირდაპირი კომუნიკაცია"
+
+#: src/safety-calculator.c:163
+msgid "CAN Bus Access"
+msgstr "წვდომა CAN სალტესთან"
+
+#: src/safety-calculator.c:164
+msgid "Can communicate with devices on a CAN bus network"
+msgstr "შეუძლია CAN სალტის ქსელში მოწყობილობებთან კომუნიკაცია"
+
+#: src/safety-calculator.c:170
+msgid "Development Tools"
+msgstr "პროგრამისტის ხელსაწყოები"
+
+#: src/safety-calculator.c:171
+msgid "Can use debugging and profiling tools on processes in its sandbox"
+msgstr "შეუძლია გამართვისა და პროფილირების ხელსაწყოების გამოყენება მის სენდბოქსში არსებულ პროცესებზე"
+
+#: src/safety-calculator.c:177
 msgid "Screen Contents Access"
 msgstr "წვდომა ეკრანის შემცველობასთან"
 
-#: src/safety-calculator.c:148
+#: src/safety-calculator.c:178
 msgid "Can access the contents of the screen or other windows"
 msgstr "ეკრანის ან სხვა ფანჯრების შემცველობასთან წვდომა აკრძალულია"
 
-#: src/safety-calculator.c:154
+#: src/safety-calculator.c:184
 msgid "Legacy Windowing System"
 msgstr "მოძველებული ფანჯრული სისტემა"
 
-#: src/safety-calculator.c:155
+#: src/safety-calculator.c:185
 msgid "Always uses a legacy windowing system (X11)"
-msgstr ""
+msgstr "ყოველთვის მოძველებული ფანჯრული სისტემის (X11) გამოყენება"
 
-#: src/safety-calculator.c:162
+#: src/safety-calculator.c:192
 msgid "Can acquire arbitrary permissions"
 msgstr "შეუძლია ჩვეულებრივი წვდომების მიღება"
 
-#: src/safety-calculator.c:168
+#: src/safety-calculator.c:198
+msgid "SSH Key Access"
+msgstr "წვდომა SSH-ის გასაღებებთან"
+
+#: src/safety-calculator.c:199
+msgid "Can use your SSH keys to log into other computers"
+msgstr "შეუძლია თქვენი SSH გასაღებების გამოყენება სხვა კომპიუტერებში შესასვლელად"
+
+#: src/safety-calculator.c:205
 msgid "User Settings"
 msgstr "მომხმარებლის მორგება"
 
-#: src/safety-calculator.c:169
+#: src/safety-calculator.c:206
 msgid "Can access and change user settings"
 msgstr "შეუძლია წვდომა ჰქონდეს და შეცვალოს მომხმარებლის პარამეტრები"
 
-#: src/safety-calculator.c:175
+#: src/safety-calculator.c:212
 msgid "Full File System Read/Write Access"
 msgstr "სრული ფაილური სისტემის ჩაწერა/წაკითხვის წვდომა"
 
-#: src/safety-calculator.c:176
+#: src/safety-calculator.c:213
 msgid "Can read and write all data on the file system"
 msgstr "შეუძლია ფაილური სისტემიდან წაკთხვა და მასზე ჩაწერა"
 
-#: src/safety-calculator.c:183
+#: src/safety-calculator.c:220
 msgid "Home Folder Read/Write Access"
 msgstr "საწყისი საქაღალდის ჩაწერა/წაკითხვის წვდომა"
 
-#: src/safety-calculator.c:184
+#: src/safety-calculator.c:221
 msgid "Can read and write all data in your home directory"
 msgstr "შეუძლია ჩაწეროს თქვენს საწყის საქაღალდეში"
 
-#: src/safety-calculator.c:191
+#: src/safety-calculator.c:228
 msgid "Full File System Read Access"
 msgstr "სრული ფაილური სისტემის კითხვის შეცდომა"
 
-#: src/safety-calculator.c:192
+#: src/safety-calculator.c:229
 msgid "Can read all data on the file system"
 msgstr "შეუძლია ფაილური სისტემიდან წაკთხვა"
 
-#: src/safety-calculator.c:200
+#: src/safety-calculator.c:237
 msgid "Home Folder Read Access"
 msgstr "საწყისი საქაღალდის წაკითხვის წვდომა"
 
-#: src/safety-calculator.c:201
+#: src/safety-calculator.c:238
 msgid "Can read all data in your home directory"
 msgstr "შეუძლია წაიკითხოს თქვენი საწყისი საქალდიდან"
 
-#: src/safety-calculator.c:209
+#: src/safety-calculator.c:246
 msgid "Download Folder Read/Write Access"
 msgstr "გადმოწერის საქაღალდის ჩაწერა/წაკითხვის წვდომა"
 
-#: src/safety-calculator.c:210
+#: src/safety-calculator.c:247
 msgid "Can read and write all data in your downloads directory"
 msgstr "შეუძლია ჩაწეროს და წაიკითხოს თქვენი გადმოწერის საქაღალდიდან"
 
-#: src/safety-calculator.c:220
+#: src/safety-calculator.c:257
 msgid "Download Folder Read Access"
 msgstr "გადმოწერის საქაღალდის წაკითხვის წვდომა"
 
-#: src/safety-calculator.c:221
+#: src/safety-calculator.c:258
 msgid "Can read all data in your downloads directory"
 msgstr "შეუძლია წაიკითხოს თქვენი გადმოწერის საქაღალდიდან"
 
-#: src/safety-calculator.c:242
+#: src/safety-calculator.c:275
 msgid "Can read and write all data in the directory"
 msgstr "შეუძლია საქაღალდეში მონაცემები ჩაწეროს და წაიკითხოს"
 
-#: src/safety-calculator.c:266
+#: src/safety-calculator.c:295
 msgid "Can read all data in the directory"
 msgstr "შეუძლია წაიკითხოს ყველა მონაცემები საქაღალდიდან"
 
-#: src/safety-calculator.c:281
+#: src/safety-calculator.c:311
 msgid "No File System Access"
 msgstr "ფაილურ სისტემასთან წვდომის გარეშე"
 
-#: src/safety-calculator.c:282
+#: src/safety-calculator.c:312
 msgid "Cannot access the file system at all"
 msgstr "ფაილურ სისტემასთან წვდომა საერთოდ არ მაქვს"
 
-#: src/safety-calculator.c:289
+#: src/safety-calculator.c:319
 msgid "Uses System Services"
 msgstr "იყენებს სისტემურ სერვისებს"
 
-#: src/safety-calculator.c:290
+#: src/safety-calculator.c:320
 msgid "Can request data from non-portal system services"
 msgstr "შეუძლია მონაცემების გამოთხოვა არა-პორტალის სისტემური რესურსებიდან"
 
-#: src/safety-calculator.c:296
+#: src/safety-calculator.c:326
 msgid "Uses Session Services"
 msgstr "იყენებს სესიის სერვისებს"
 
-#: src/safety-calculator.c:297
+#: src/safety-calculator.c:327
 msgid "Can request data from non-portal session services"
 msgstr "შეუძლია მონაცემების გამოთხოვა არა-პორტალის სესიის რესურსებიდან"
 
-#: src/safety-calculator.c:345
+#: src/safety-calculator.c:372
 msgid "No Service Access"
 msgstr "სერვისთან წვდომის გარეშე"
 
-#: src/safety-calculator.c:346
+#: src/safety-calculator.c:373
 msgid "Cannot access non-portal session or system services at all"
 msgstr "საერთოდ არ აქვს წვდომა არა-პორტალის სესიებთან, ან სისტემურ სერვისებთან"
 
-#: src/safety-calculator.c:354
+#: src/safety-calculator.c:412
 msgid "Verified App Developer"
 msgstr "დამოწმებული აპლიკაციის ავტორი"
 
-#: src/safety-calculator.c:355
+#: src/safety-calculator.c:413
 msgid "The developer of this app has been verified to be who they say they are"
 msgstr "ამ პროგრამისტმა დაამტკიცა, რომ ისაა, ვისადაც თავი მოაქვს"
 
-#: src/safety-calculator.c:364
+#: src/safety-calculator.c:422
 msgid "Proprietary Code"
 msgstr "დახურული კოდი"
 
-#: src/safety-calculator.c:365
-msgid ""
-"The source code is not public, so it cannot be independently audited and "
-"might be unsafe"
-msgstr ""
-"პროგრამის კოდი საჯარო არაა, ასე რომ, მას დამოუკიდებლად ვერ გადახედავთ, "
-"ამიტომ ის უსაფრთხო არაა"
+#: src/safety-calculator.c:423
+msgid "The source code is not public, so it cannot be independently audited and might be unsafe"
+msgstr "პროგრამის კოდი საჯარო არაა, ასე რომ, მას დამოუკიდებლად ვერ გადახედავთ, ამიტომ ის უსაფრთხო არაა"
 
-#: src/safety-calculator.c:375
+#: src/safety-calculator.c:433
 msgid "Auditable Code"
 msgstr "აუდიტირებადი კოდი"
 
-#: src/safety-calculator.c:376
-msgid ""
-"The source code is public and can be independently audited, which makes the "
-"app more likely to be safe"
+#: src/safety-calculator.c:434
+msgid "The source code is public and can be independently audited, which makes the app more likely to be safe"
 msgstr ""
-"საწყისი კოდი საჯაროა და შეიძლება, დამოუკიდებელი აუდიტი ჩაუტარდეს, რაც აპს "
-"უფრო დიდ შანსს აძლევს, უსაფრთხო იყოს"
+"საწყისი კოდი საჯაროა და შეიძლება, დამოუკიდებელი აუდიტი ჩაუტარდეს, რაც აპს უფრო დიდ შანსს აძლევს, უსაფრთხო "
+"იყოს"
 
-#: src/safety-calculator.c:516
+#: src/safety-calculator.c:572
 #, c-format
 msgid "Use the %s System Service"
 msgstr "%s სისტემური სერვისების გამოყენება"
 
-#: src/safety-calculator.c:520
+#: src/safety-calculator.c:576
 #, c-format
 msgid "Use the %s Session Service"
 msgstr "%s სესიის სერვისის გამოყენება"
 
-#: src/safety-calculator.c:524
+#: src/safety-calculator.c:580
 #, c-format
 msgid "Use the %s Service"
 msgstr "%s სერვისის გამოყენება"
 
-#: src/safety-calculator.c:534
+#: src/safety-calculator.c:590
 msgid "Can see the non-portal service"
 msgstr "შეუძლია არა-პორტალის სერვისის დანახვა"
 
-#: src/safety-calculator.c:536
+#: src/safety-calculator.c:592
 msgid "Can talk to the non-portal service"
 msgstr "შეუძლია არა-პორტალის სერვისთან ლაპარაკი"
 
-#: src/safety-calculator.c:538
+#: src/safety-calculator.c:594
 msgid "Can own the non-portal service"
 msgstr "შეუძლია არა-პორტალის სერვისის ფლობა"
 
-#: src/safety-calculator.c:553
+#: src/safety-calculator.c:609
 msgid "Global Menu Integration"
 msgstr "გლობალური მენიუს ინტეგრაცია"
 
-#: src/safety-calculator.c:554
+#: src/safety-calculator.c:610
 msgid "Can display its menus in a global menu bar"
-msgstr ""
+msgstr "შეუძლია მისი მენიუების გლობალური მენიუს პანელზე ჩვენება"
 
-#: src/safety-calculator.c:559
+#: src/safety-calculator.c:615
 msgid "KDE Settings Integration"
 msgstr "KDE-ის პარამეტრების ინტეგრაცია"
 
-#: src/safety-calculator.c:560
+#: src/safety-calculator.c:616
 msgid "Can detect when KDE desktop settings change"
-msgstr ""
+msgstr "შეუძლია KDE-ის სამუშაო მაგიდის პარამეტრების ცვლილების დადგენა"
 
-#: src/safety-calculator.c:565
+#: src/safety-calculator.c:621
 msgid "KDE Global Settings"
 msgstr "KDE-ის გლობალური პარამეტრები"
 
-#: src/safety-calculator.c:566
+#: src/safety-calculator.c:622
 msgid "Can read KDE desktop preferences like fonts and colors"
-msgstr ""
+msgstr "შეუძლია KDE-ის სამსაო მაგიდის ისეთი პარამეტრები, როგორიცაა ფონტები და ფერები"
 
-#: src/safety-calculator.c:571
+#: src/safety-calculator.c:627
 msgid "Secret Storage Service"
 msgstr "საიდუმლოებების საცავის სერვისი"
 
-#: src/safety-calculator.c:572
+#: src/safety-calculator.c:628
 msgid "Can store and retrieve its own passwords using the system keyring"
-msgstr ""
+msgstr "შეუძლია მისი საკუთარი პაროლების დამახსოვრება და მიღება სისტემური ბრელოკიდან"
 
-#: src/safety-calculator.c:577
+#: src/safety-calculator.c:633
 msgid "Desktop Notifications Service"
-msgstr ""
+msgstr "სამუშაო მაგიდის გაფრთხილებების სერვისი"
 
-#: src/safety-calculator.c:578
+#: src/safety-calculator.c:634
 msgid "Can send desktop notifications"
-msgstr ""
+msgstr "შეუძლია კომპიუტერზე გაფრთხილების გაგზავნა"
 
-#: src/safety-calculator.c:584
+#: src/safety-calculator.c:640
 msgid "System Tray Integration"
 msgstr "სისტემის კუთხეში ხატულის მორგება"
 
-#: src/safety-calculator.c:585
+#: src/safety-calculator.c:641
 msgid "Can display an icon in the system tray"
-msgstr ""
+msgstr "შეუძლია ხატულას ჩვენება სისტემურ საათთან"
 
-#: src/safety-calculator.c:590
+#: src/safety-calculator.c:646
 msgid "KDE Connect Integration"
 msgstr "KDE Connect-თან ინტეგრაცია"
 
-#: src/safety-calculator.c:591
+#: src/safety-calculator.c:647
 msgid "Can interact with devices paired via KDE Connect"
-msgstr ""
+msgstr "შეუძლია KDE Connect-ით დაწყვილებულ მოწყობილობებთან ურთიერთქმედება"
 
 #: src/shortcuts-dialog.blp:5
 msgctxt "shortcut window"
@@ -3442,6 +3625,12 @@ msgctxt "shortcut window"
 msgid "Quit Bazaar"
 msgstr "გასვლა Bazaar-დან"
 
+#. Translators: The other Linux distributions, in the install statistics
+#: src/stats-types.vala:63
+msgctxt "Distribution"
+msgid "Other"
+msgstr "სხვა"
+
 #: src/transaction-notification.c:133
 #, c-format
 msgid "%s Installed"
@@ -3451,32 +3640,134 @@ msgstr "%s დაყენებულია"
 msgid "The app is ready to be used"
 msgstr "აპლიკაცია მზადაა გამოსაყენებლად"
 
-#: src/update-worker.c:263
+#: src/update-worker.c:278
 msgid "Updates Are Out of Date"
 msgstr "განახლებები მოძველებულია"
 
-#: src/update-worker.c:264
+#: src/update-worker.c:279
 msgid "Please check for available updates"
 msgstr "ხელმისაწვდომი განახლებების შემოწმება"
 
-#: src/update-worker.c:449
+#: src/update-worker.c:542
 #, c-format
 msgid "%u App Updated"
 msgid_plural "%u Apps Updated"
 msgstr[0] "%u აპი განახლდა"
 msgstr[1] "%u აპი განახლდა"
 
-#: src/update-worker.c:452
+#: src/update-worker.c:545
 #, c-format
 msgid "%s has been updated."
 msgstr "%s განახლდა."
 
-#: src/update-worker.c:455
+#: src/update-worker.c:548
 #, c-format
 msgid "%s and %s have been updated."
 msgstr "%s და %s განახლდა."
 
-#: src/update-worker.c:459
+#: src/update-worker.c:552
 #, c-format
 msgid "Includes %s, %s and %s."
 msgstr "შეიცავს %s-ს, %s-ს და %s-ს."
+
+#~ msgid "Set Up System Flathub?"
+#~ msgstr "გნებავთ სისტემური Flathub-ის მორგება?"
+
+#~ msgid ""
+#~ "The system Flathub remote is not set up. Bazaar requires Flathub to be configured on the system Flatpak "
+#~ "installation to browse and install applications.\n"
+#~ "\n"
+#~ "You can still use Bazaar to browse and remove already installed apps."
+#~ msgstr ""
+#~ "სისტემური Flathub-ის დაშორებული მორგებული არაა. Bazaar-ს სჭირდება, რომ Flathub მორგებული იყოს სისტემურ "
+#~ "Flatpak-ზე აპლიკაციების მოსაძებნად და დასაყენებლად.\n"
+#~ "\n"
+#~ "Bazaar-ის გამოყენება ჯერ კიდევ შეგიძლიათ უკვე დაყენებული აპების დასათვალიერებლად და წასაშლელად."
+
+#, c-format
+#~ msgid "%.2fM Total Installs"
+#~ msgstr "%.2fმლნ დაყენება სულ"
+
+#, c-format
+#~ msgid "%.2fK Total Installs"
+#~ msgstr "%.2fათ დაყენება სულ"
+
+#, c-format
+#~ msgid "%'d Total Installs"
+#~ msgstr "%'d დაყენება სულ"
+
+#~ msgid "Notice for Ubuntu Users"
+#~ msgstr "გაფრთხილება Ubuntu-ის მომხმარებლებისთვის"
+
+#~ msgid ""
+#~ "Ubuntu 25.10 and newer have changed default security rules in a way that makes it <b>impossible to "
+#~ "install apps</b> from the Flatpak version of Bazaar. For the time being, please use the apt package "
+#~ "instead. Install it with\n"
+#~ "\n"
+#~ "<tt>sudo apt install bazaar</tt>\n"
+#~ "\n"
+#~ "You can then remove this Flatpak version with\n"
+#~ "\n"
+#~ "<tt>flatpak uninstall io.github.kolunmi.Bazaar</tt>"
+#~ msgstr ""
+#~ "Ubuntu 25.10-ს და უფრო ახალ ვერსიებს ნაგულისხმევი უსაფრთოების წესები გაფუჭებული აქვთ, რის გამოც "
+#~ "<b>შეუძლებელია აპების დაყენება</b> Bazaar-ის Flatpak-ს ვერსიდან. ჯერჯერობით გამოიყენეთ apt-ის პაკეტი. "
+#~ "დააყენეთ ის ბრძანებით\n"
+#~ "\n"
+#~ "<tt>sudo apt install bazaar</tt>\n"
+#~ "\n"
+#~ "ამ Flatpak-ის ვერსიის წაშლა შეგიძლიათ ბრძანებით\n"
+#~ "\n"
+#~ "<tt>flatpak uninstall io.github.kolunmi.Bazaar</tt>"
+
+#~ msgid "Continue Anyway"
+#~ msgstr "მაინც გაგრძელება"
+
+#~ msgid "Inspector Menu"
+#~ msgstr "ინსპექტორის მენიუ"
+
+#~ msgid "Open Screenshot Viewer"
+#~ msgstr "ეკრანის ანაბეჭდის დამთვალიერებლის გახსნა"
+
+#~ msgid "this user"
+#~ msgstr "ეს მომხმარებელი"
+
+#~ msgid "all users"
+#~ msgstr "ყველა მომხმარებელი"
+
+#~ msgid "For This User Only"
+#~ msgstr "მხოლოდ ამ მომხმარებლისთვის"
+
+#, c-format
+#~ msgid "Install %s?"
+#~ msgstr "დავაყენო %s?"
+
+#~ msgid "Select which version to install. May install additional shared components"
+#~ msgstr "აირჩიეთ, რომელი ვერსიის დაყენება გნებავთ. შეიძლება, დააყენოს დამატებითი გაზიარებული კომპონენტები"
+
+#~ msgid "May install additional shared components"
+#~ msgstr "შეუძლია დამატებითი გაზიარებული კომპონენტების დაყენება"
+
+#~ msgid "_Install"
+#~ msgstr "_დაყენება"
+
+#~ msgid "Ubuntu Troubles!"
+#~ msgstr "Ubuntu-ის პრობლემები!"
+
+#~ msgid "Malformed Link"
+#~ msgstr "არასწორი ბმული"
+
+#~ msgid ""
+#~ "The link used to open this app has incorrect capitalization and may stop working in the future.\n"
+#~ "\n"
+#~ "This is most likely caused by KRunner sending incorrect app IDs"
+#~ msgstr ""
+#~ "ამ პროგრამის გასახსნელი ბმული იყენებს არასწორ მთავრულ ასოებს და შეიძლება, მომავალში აღარ იმუშაოს.\n"
+#~ "\n"
+#~ "ეს დიდი შანსით გამოიწვია KRunner-მა არასწორი აპის ID-ების გამოგზავნით"
+
+#~ msgid "No Results"
+#~ msgstr "შედეგების გარეშე"
+
+#~ msgid "Try a different search query"
+#~ msgstr "სცადეთ შეცვალოთ ძებნის მოთხოვნა"

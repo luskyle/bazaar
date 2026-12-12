@@ -21,31 +21,33 @@
 // This file is an utter mess
 #include "config.h"
 
+#include <bzvala.h>
 #include <glib/gi18n.h>
 
 #include "bz-addons-dialog.h"
 #include "bz-application.h"
+#include "bz-bulk-install-dialog.h"
 #include "bz-curated-view.h"
 #include "bz-entry-group-util.h"
 #include "bz-entry-group.h"
-#include "env.h"
-#include "error.h"
 #include "bz-flathub-page.h"
 #include "bz-flatpak-entry.h"
 #include "bz-full-view.h"
-#include "hooks.h"
-#include "io.h"
 #include "bz-library-page.h"
 #include "bz-progress-bar.h"
-#include "bz-screenshot-page.h"
 #include "bz-search-bar.h"
 #include "bz-search-page.h"
-#include "template-callbacks.h"
 #include "bz-transaction-dialog.h"
 #include "bz-transaction-manager.h"
+#include "bz-update-history-dialog.h"
 #include "bz-user-data-page.h"
-#include "util.h"
 #include "bz-window.h"
+#include "env.h"
+#include "error.h"
+#include "hooks.h"
+#include "io.h"
+#include "template-callbacks.h"
+#include "util.h"
 
 struct _BzWindow
 {
@@ -100,6 +102,10 @@ BZ_DEFINE_DATA (
     BZ_RELEASE_DATA (source, g_object_unref))
 
 static DexFuture *
+update_fiber (BzWeakRef  *wr,
+              GListModel *entries);
+
+static DexFuture *
 transact_fiber (TransactData *data);
 
 BZ_DEFINE_DATA (
@@ -143,7 +149,6 @@ set_page (BzWindow *self);
 static BzFullView *
 create_full_view (BzWindow     *self,
                   BzEntryGroup *group);
-
 
 static void
 emit_hook_disown (BzWindow     *self,
@@ -212,85 +217,119 @@ update_cb (BzWindow   *self,
            GListModel *entries,
            GtkWidget  *widget)
 {
-  g_autoptr (BzTransaction) transaction  = NULL;
-  guint                n_updates         = 0;
-  g_autofree BzEntry **updates_buf       = NULL;
-  GListModel          *available_updates = NULL;
+  g_autoptr (BzWeakRef) wr = NULL;
 
-  g_return_if_fail (BZ_IS_WINDOW (self));
-  g_return_if_fail (G_IS_LIST_MODEL (entries));
-
-  n_updates = g_list_model_get_n_items (entries);
-  if (n_updates == 0)
+  if (g_list_model_get_n_items (entries) == 0)
     return;
 
-  updates_buf = g_malloc_n (n_updates, sizeof (*updates_buf));
-  for (guint i = 0; i < n_updates; i++)
-    updates_buf[i] = g_list_model_get_item (entries, i);
+  wr = bz_weak_ref_new (self);
 
-  transaction = bz_transaction_new_full (
-      NULL, 0,
-      updates_buf, n_updates,
-      NULL, 0);
+  dex_future_disown (dex_scheduler_spawnv (
+      dex_scheduler_get_default (), bz_get_dex_stack_size (),
+      G_CALLBACK (update_fiber),
+      2, BZ_TYPE_WEAK_REF, wr, G_TYPE_OBJECT, entries));
+}
+
+static DexFuture *
+update_fiber (BzWeakRef  *wr,
+              GListModel *entries)
+{
+  g_autoptr (BzWindow) self              = NULL;
+  g_autoptr (BzTransaction) transaction  = NULL;
+  g_autoptr (GPtrArray) updates          = NULL;
+  g_autoptr (GHashTable) update_ids      = NULL;
+  GListModel *available_updates          = NULL;
+  g_autoptr (GPtrArray) permission_infos = NULL;
+  guint n_updates                        = 0;
+
+  bz_weak_get_or_return_reject (self, &wr->ref);
+
+  n_updates  = g_list_model_get_n_items (entries);
+  updates    = g_ptr_array_new_full (n_updates, g_object_unref);
+  update_ids = g_hash_table_new (g_str_hash, g_str_equal);
+  for (guint i = 0; i < n_updates; i++)
+    {
+      BzEntry *entry = NULL;
+
+      entry = g_list_model_get_item (entries, i);
+      g_ptr_array_add (updates, entry);
+      g_hash_table_add (update_ids, (gpointer) bz_entry_get_id (entry));
+    }
+
+  available_updates = bz_state_info_get_available_updates (self->state);
+
+  permission_infos = g_ptr_array_new_with_free_func (g_object_unref);
+  if (available_updates != NULL)
+    {
+      guint n_available = 0;
+
+      n_available = g_list_model_get_n_items (available_updates);
+
+      for (guint i = 0; i < n_available; i++)
+        {
+          g_autoptr (BzUpdatePermissionInfo) info = NULL;
+          BzEntry          *info_entry            = NULL;
+          const char       *info_id               = NULL;
+          BzAppPermissions *delta                 = NULL;
+
+          info       = g_list_model_get_item (available_updates, i);
+          info_entry = bz_update_permission_info_get_entry (info);
+          info_id    = bz_entry_get_id (info_entry);
+          delta      = bz_update_permission_info_get_additional_permissions (info);
+
+          if (delta == NULL || bz_app_permissions_is_empty (delta))
+            continue;
+
+          if (g_hash_table_contains (update_ids, info_id))
+            g_ptr_array_add (permission_infos, g_object_ref (info));
+        }
+    }
+
+  if (permission_infos->len > 0)
+    {
+      gboolean confirmed = FALSE;
+
+      confirmed = dex_await_boolean (
+          bz_new_permissions_dialog_present_and_wait (
+              GTK_WIDGET (self),
+              (BzUpdatePermissionInfo **) permission_infos->pdata,
+              permission_infos->len),
+          NULL);
+
+      if (!confirmed)
+        return dex_future_new_false ();
+    }
+
+  transaction = bz_transaction_new_full (NULL, 0, (BzEntry **) updates->pdata,
+                                         updates->len, NULL, 0);
 
   dex_future_disown (bz_transaction_manager_add (
       bz_state_info_get_transaction_manager (self->state),
       transaction));
 
-  available_updates = bz_state_info_get_available_updates (self->state);
   if (G_IS_LIST_STORE (available_updates))
     {
-      GListStore *store       = G_LIST_STORE (available_updates);
-      guint       n_available = g_list_model_get_n_items (available_updates);
+      GListStore *store       = NULL;
+      guint       n_available = 0;
+
+      store       = G_LIST_STORE (available_updates);
+      n_available = g_list_model_get_n_items (available_updates);
 
       for (guint i = n_available; i > 0; i--)
         {
-          guint current_size                  = 0;
-          guint idx                           = 0;
-          g_autoptr (BzEntry) available_entry = NULL;
-          const char *available_id            = NULL;
+          g_autoptr (BzUpdatePermissionInfo) available_info = NULL;
+          const char *available_id                          = NULL;
 
-          idx          = i - 1;
-          current_size = g_list_model_get_n_items (available_updates);
+          available_info = g_list_model_get_item (available_updates, i - 1);
+          available_id   = bz_entry_get_id (bz_update_permission_info_get_entry (available_info));
 
-          if (idx >= current_size)
-            continue;
-
-          available_entry = g_list_model_get_item (available_updates, idx);
-          available_id    = bz_entry_get_id (available_entry);
-
-          for (guint j = 0; j < n_updates; j++)
-            {
-              if (g_strcmp0 (available_id, bz_entry_get_id (updates_buf[j])) == 0)
-                {
-                  g_list_store_remove (store, idx);
-                  break;
-                }
-            }
+          if (g_hash_table_contains (update_ids, available_id))
+            g_list_store_remove (store, i - 1);
         }
     }
 
   g_object_notify (G_OBJECT (self->state), "available-updates");
-
-  for (guint i = 0; i < n_updates; i++)
-    g_object_unref (updates_buf[i]);
-}
-
-void
-bz_window_show_app_id (BzWindow   *self,
-                       const char *app_id)
-{
-  g_autoptr (BzEntryGroup) group = NULL;
-
-  g_return_if_fail (BZ_IS_WINDOW (self));
-  g_return_if_fail (app_id != NULL);
-
-  group = bz_application_map_factory_convert_one (
-      bz_state_info_get_application_factory (self->state),
-      gtk_string_object_new (app_id));
-
-  if (group != NULL)
-    bz_window_show_group (self, group);
+  return dex_future_new_true ();
 }
 
 static void
@@ -361,6 +400,9 @@ action_escape (GtkWidget  *widget,
   GListModel *stack   = NULL;
   guint       n_pages = 0;
 
+  if (adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (self)) != NULL)
+    return;
+
   if (self->screenshot_page != NULL)
     {
       if (!bz_screenshot_page_is_closing (self->screenshot_page))
@@ -389,9 +431,10 @@ static char *
 format_title (gpointer    object,
               const char *title)
 {
+  // Translators: Please treat "Bazaar" as a brand name and avoid translating.
   if (title == NULL || *title == '\0' || g_strcmp0 (title, _ ("Bazaar")) == 0)
     return g_strdup (_ ("Bazaar"));
-  /* Translators: %s is the title of the current page */
+  /* Translators: Please treat "Bazaar" as a brand name and avoid translating. %s is the title of the current page. */
   return g_strdup_printf (_ ("Bazaar — %s"), title);
 }
 
@@ -400,20 +443,21 @@ drop_accept_cb (BzWindow      *self,
                 GdkDrop       *drop,
                 GtkDropTarget *target)
 {
-  return !bz_state_info_get_busy (self->state) &&
+  return gdk_content_formats_contain_gtype (gdk_drop_get_formats (drop), G_TYPE_FILE) &&
+         !bz_state_info_get_busy (self->state) &&
          self->screenshot_page == NULL &&
          adw_application_window_get_visible_dialog (ADW_APPLICATION_WINDOW (self)) == NULL;
 }
 
 static gboolean
 drop_cb (BzWindow      *self,
-        const GValue  *value,
-        double         x,
-        double         y,
-        GtkDropTarget *target)
+         const GValue  *value,
+         double         x,
+         double         y,
+         GtkDropTarget *target)
 {
-  GFile            *file = NULL;
-  g_autofree char  *uri  = NULL;
+  GFile           *file = NULL;
+  g_autofree char *uri  = NULL;
 
   file = G_FILE (g_value_get_object (value));
   uri  = g_file_get_uri (file);
@@ -515,7 +559,7 @@ parent_ui_entry_show_group_cb (BzAddonsDialog *dialog,
                                GParamSpec     *pspec,
                                BzWindow       *self)
 {
-  BzEntry                 *entry = NULL;
+  BzEntry *entry                 = NULL;
   g_autoptr (BzEntryGroup) group = NULL;
 
   entry = bz_addons_dialog_get_parent_entry (dialog);
@@ -538,9 +582,11 @@ action_show_group (GtkWidget  *widget,
 {
   BzWindow   *self               = BZ_WINDOW (widget);
   const char *id                 = NULL;
+  gboolean    animate            = FALSE;
   g_autoptr (BzEntryGroup) group = NULL;
 
-  id    = g_variant_get_string (parameter, NULL);
+  g_variant_get (parameter, "(&sb)", &id, &animate);
+
   group = bz_application_map_factory_convert_one (
       bz_state_info_get_application_factory (self->state),
       gtk_string_object_new (id));
@@ -560,7 +606,11 @@ action_show_group (GtkWidget  *widget,
       adw_dialog_present (dialog, GTK_WIDGET (self));
     }
   else
-    bz_window_show_group (self, group);
+    {
+      adw_navigation_view_set_animate_transitions (self->navigation_view, animate);
+      bz_window_show_group (self, group);
+      adw_navigation_view_set_animate_transitions (self->navigation_view, TRUE);
+    }
 }
 
 static void
@@ -626,6 +676,14 @@ action_user_data (GtkWidget  *widget,
 }
 
 static void
+action_remotes (GtkWidget  *widget,
+                const char *action_name,
+                GVariant   *parameter)
+{
+  adw_dialog_present (ADW_DIALOG (bz_remotes_dialog_new ()), widget);
+}
+
+static void
 action_open_flathub_page (GtkWidget  *widget,
                           const char *action_name,
                           GVariant   *parameter)
@@ -679,6 +737,17 @@ launch_group_fiber (BzEntryGroup *group)
 
       if (!BZ_IS_FLATPAK_ENTRY (entry) || !bz_entry_is_installed (entry))
         continue;
+
+      {
+        const char *remote_repo_name = NULL;
+
+        remote_repo_name = bz_entry_get_remote_repo_name (entry);
+        if (g_strcmp0 (remote_repo_name, COSMIC_APPLET_REMOTE_NAME) == 0)
+          {
+            adw_dialog_present (ADW_DIALOG (bz_cosmic_place_applet_dialog_new ()), window);
+            return dex_future_new_false ();
+          }
+      }
 
       ref = bz_flatpak_entry_get_addon_extension_of_ref (BZ_FLATPAK_ENTRY (entry));
       if (ref != NULL)
@@ -772,6 +841,36 @@ action_open_user_data_folder (GtkWidget  *widget,
 }
 
 static void
+open_uri_finish_cb (GObject      *source,
+                    GAsyncResult *result,
+                    gpointer      user_data)
+{
+  g_autoptr (BzWindow) self      = BZ_WINDOW (user_data);
+  GtkUriLauncher *launcher       = GTK_URI_LAUNCHER (source);
+  g_autoptr (GError) local_error = NULL;
+
+  if (!gtk_uri_launcher_launch_finish (launcher, result, &local_error) &&
+      !g_error_matches (local_error, GTK_DIALOG_ERROR, GTK_DIALOG_ERROR_DISMISSED))
+    bz_show_error_for_widget (GTK_WIDGET (self), _ ("Could not open link"), local_error->message);
+}
+
+static void
+action_open_uri (GtkWidget  *widget,
+                 const char *action_name,
+                 GVariant   *parameter)
+{
+  BzWindow   *self                    = BZ_WINDOW (widget);
+  const char *uri                     = g_variant_get_string (parameter, NULL);
+  g_autoptr (GtkUriLauncher) launcher = NULL;
+
+  if (uri == NULL || *uri == '\0')
+    return;
+
+  launcher = gtk_uri_launcher_new (uri);
+  gtk_uri_launcher_launch (launcher, GTK_WINDOW (self), NULL, open_uri_finish_cb, g_object_ref (self));
+}
+
+static void
 bz_window_class_init (BzWindowClass *klass)
 {
   GObjectClass   *object_class = G_OBJECT_CLASS (klass);
@@ -832,18 +931,20 @@ bz_window_class_init (BzWindowClass *klass)
 
   gtk_widget_class_install_action (widget_class, "escape", NULL, action_escape);
   gtk_widget_class_install_action (widget_class, "window.user-data", NULL, action_user_data);
+  gtk_widget_class_install_action (widget_class, "window.remotes", NULL, action_remotes);
   gtk_widget_class_install_action (widget_class, "window.open-library", NULL, action_open_library);
   gtk_widget_class_install_action (widget_class, "window.open-flathub-page", NULL, action_open_flathub_page);
 
   gtk_widget_class_install_action (widget_class, "window.install-group", "(sb)", action_install_group);
   gtk_widget_class_install_action (widget_class, "window.remove-group", "(sb)", action_remove_group);
   gtk_widget_class_install_action (widget_class, "window.cancel-group", "s", action_cancel_group);
-  gtk_widget_class_install_action (widget_class, "window.show-group", "s", action_show_group);
+  gtk_widget_class_install_action (widget_class, "window.show-group", "(sb)", action_show_group);
   gtk_widget_class_install_action (widget_class, "window.addons-group", "s", action_addons_group);
   gtk_widget_class_install_action (widget_class, "window.bulk-install", NULL, action_bulk_install);
   gtk_widget_class_install_action (widget_class, "window.launch-group", "s", action_launch_group);
   gtk_widget_class_install_action (widget_class, "window.activate-hook-app", "s", action_activate_hook_app);
   gtk_widget_class_install_action (widget_class, "window.open-user-data-folder", "s", action_open_user_data_folder);
+  gtk_widget_class_install_action (widget_class, "window.open-uri", "s", action_open_uri);
 
   gtk_widget_class_add_binding_action (widget_class, GDK_KEY_d, GDK_CONTROL_MASK, "window.open-library", NULL);
   gtk_widget_class_add_binding_action (widget_class, GDK_KEY_w, GDK_CONTROL_MASK, "window.close", NULL);
@@ -875,7 +976,7 @@ key_pressed (BzWindow              *self,
   g_unichar_to_utf8 (unichar, buf);
 
   was_deeper = g_list_model_get_n_items (
-      adw_navigation_view_get_navigation_stack (self->navigation_view)) > 1;
+                   adw_navigation_view_get_navigation_stack (self->navigation_view)) > 1;
 
   adw_navigation_view_pop_to_tag (self->navigation_view, "main");
 
@@ -906,7 +1007,7 @@ bz_window_init (BzWindow *self)
                             G_CALLBACK (key_pressed),
                             self);
   gtk_widget_add_controller (GTK_WIDGET (self), self->key_controller);
-  gtk_drop_target_set_gtypes (self->drop_target, (GType[]) { G_TYPE_FILE }, 1);
+  gtk_drop_target_set_gtypes (self->drop_target, (GType[]){ G_TYPE_FILE }, 1);
 }
 
 static void
@@ -919,11 +1020,22 @@ app_busy_changed (BzWindow    *self,
 }
 
 static void
+repositories_changed (BzWindow    *self,
+                      GParamSpec  *pspec,
+                      BzStateInfo *info)
+{
+  gtk_widget_action_set_enabled (
+      GTK_WIDGET (self), "window.remotes",
+      bz_remotes_dialog_should_show (bz_state_info_get_repositories (info)));
+}
+
+static void
 has_inputs_changed (BzWindow          *self,
                     GParamSpec        *pspec,
                     BzContentProvider *provider)
 {
-  if (!bz_content_provider_get_has_inputs (provider))
+  if (!bz_content_provider_get_has_inputs (provider) &&
+      g_strcmp0 (adw_view_stack_get_visible_child_name (self->main_view_stack), "browse") == 0)
     adw_view_stack_set_visible_child_name (self->main_view_stack, "flathub");
 }
 
@@ -942,7 +1054,6 @@ transact_fiber (TransactData *data)
   GdkDevice       *keyboard             = NULL;
   GdkModifierType  modifiers            = GDK_NO_MODIFIER_MASK;
 
-
   // Get ID early before any async operations
   if (data->group != NULL)
     id_dup = g_strdup (bz_entry_group_get_id (data->group));
@@ -958,7 +1069,8 @@ transact_fiber (TransactData *data)
       if (g_strcmp0 (id_dup, bazaar_id) == 0)
         {
           GtkWidget *window = NULL;
-          window = GTK_WIDGET (gtk_application_get_active_window (GTK_APPLICATION (g_application_get_default ())));
+          window            = GTK_WIDGET (gtk_application_get_active_window (GTK_APPLICATION (g_application_get_default ())));
+          // Translators: Please treat "Bazaar" as a brand name and avoid translating.
           bz_show_error_for_widget (window, _ ("You can't remove Bazaar from Bazaar!"), _ ("You can't remove Bazaar from Bazaar!"));
           return dex_future_new_false ();
         }
@@ -1104,6 +1216,11 @@ bz_window_new (BzStateInfo *state)
                            "notify::busy",
                            G_CALLBACK (app_busy_changed),
                            window, G_CONNECT_SWAPPED);
+  g_signal_connect_object (state,
+                           "notify::repositories",
+                           G_CALLBACK (repositories_changed),
+                           window, G_CONNECT_SWAPPED);
+  repositories_changed (window, NULL, state);
 
   /* these seem unsafe but BzApplication never
    * changes the objects we are connecting to
@@ -1138,6 +1255,16 @@ bz_window_show_entry (BzWindow *self,
 
   group = bz_entry_group_new_for_single_entry (entry);
   bz_window_show_group (self, group);
+}
+
+void
+bz_window_install_entry (BzWindow *self,
+                         BzEntry  *entry)
+{
+  g_return_if_fail (BZ_IS_WINDOW (self));
+  g_return_if_fail (BZ_IS_ENTRY (entry));
+
+  try_transact (self, entry, NULL, FALSE, FALSE, NULL);
 }
 
 static void
@@ -1248,6 +1375,44 @@ bz_window_bulk_install (BzWindow   *self,
       (DexFiberFunc) bulk_install_fiber,
       bulk_install_data_ref (data),
       bulk_install_data_unref));
+}
+
+void
+bz_window_show_update_history (BzWindow *self,
+                               GVariant *history)
+{
+  g_autoptr (GListStore) store = NULL;
+  GVariantIter iter            = { 0 };
+  const char  *id              = NULL;
+  const char  *old_version     = NULL;
+  const char  *new_version     = NULL;
+  AdwDialog   *dialog          = NULL;
+
+  g_return_if_fail (BZ_IS_WINDOW (self));
+  g_return_if_fail (history != NULL);
+
+  store = g_list_store_new (BZ_TYPE_UPDATE_HISTORY_DATA_POINT);
+
+  g_variant_iter_init (&iter, history);
+  while (g_variant_iter_next (&iter, "(&s&s&s)", &id, &old_version, &new_version))
+    {
+      g_autoptr (BzEntryGroup) group             = NULL;
+      g_autoptr (BzUpdateHistoryDataPoint) point = NULL;
+
+      group = bz_application_map_factory_convert_one (
+          bz_state_info_get_application_factory (self->state),
+          gtk_string_object_new (id));
+
+      point = g_object_new (BZ_TYPE_UPDATE_HISTORY_DATA_POINT,
+                            "group", group,
+                            "old-version", old_version,
+                            "new-version", new_version,
+                            NULL);
+      g_list_store_append (store, point);
+    }
+
+  dialog = bz_update_history_dialog_new (G_LIST_MODEL (store));
+  adw_dialog_present (dialog, GTK_WIDGET (self));
 }
 
 BzStateInfo *

@@ -1,4 +1,4 @@
-project('bazaar', 'c',
+project('bazaar', ['c', 'vala'],
           version: run_command('version.sh', 'get-vcs').stdout().strip(),
     meson_version: '>= 1.0.0',
   default_options: [
@@ -99,7 +99,7 @@ else
     config_h.set_quoted('APPLICATION_ID', 'io.github.kolunmi.Bazaar')
     config_h.set_quoted('LOCALEDIR', get_option('prefix') / get_option('localedir'))
     config_h.set_quoted('DONATE_LINK', 'https://ko-fi.com/kolunmi')
-    config_h.set_quoted('RELEASE_PAGE', run_command('version.sh', 'get-gh-release').stdout().strip())
+    config_h.set_quoted('RELEASE_PAGE', run_command('version.sh', 'get-gitlab-release').stdout().strip())
 
     bazaar_bin_name = 'bazaar'
     config_h.set_quoted('BAZAAR_BIN_NAME', bazaar_bin_name)
@@ -116,6 +116,9 @@ else
     config_h.set_quoted('BAZAAR_BIN_NAME', bazaar_bin_name)
     config_h.set_quoted('BAZAAR_BIN_PATH', get_option('prefix') / get_option('bindir') / bazaar_bin_name)
 
+    login_page_module_dir = get_option('libdir') / 'bazaar'
+    config_h.set_quoted('LOGIN_PAGE_MODULE_PATH', get_option('prefix') / login_page_module_dir / 'libbazaar-login-page.so')
+
     if get_option('hardcoded_main_config_path') != ''
       config_h.set_quoted('HARDCODED_MAIN_CONFIG', get_option('hardcoded_main_config_path'))
     endif
@@ -127,7 +130,15 @@ else
     endif
     if get_option('sandboxed_libflatpak')
       config_h.set_quoted('SANDBOXED_LIBFLATPAK', '1')
+      config_h.set_quoted('BWRAP_WRAPPER_PATH', get_option('prefix') / get_option('libexecdir') / 'bazaar-host-bwrap')
+      install_data(
+        'build-aux/flatpak/bwrap-wrapper.sh',
+        install_dir: get_option('libexecdir'),
+        rename: 'bazaar-host-bwrap',
+        install_mode: 'rwxr-xr-x',
+      )
     endif
+    config_h.set_quoted('COSMIC_APPLET_REMOTE_NAME', get_option('cosmic_applet_remote_name'))
 
     if get_option('development')
       config_h.set10('DEVELOPMENT_BUILD', get_option('development'))

@@ -21,6 +21,7 @@
 #include "config.h"
 
 #include <glib/gi18n.h>
+#include <bzvala.h>
 
 #include "bz-addon-tile.h"
 #include "bz-addons-dialog.h"
@@ -28,23 +29,19 @@
 #include "bz-application-map-factory.h"
 #include "bz-application.h"
 #include "bz-appstream-description-render.h"
-#include "context-tile-callbacks.h"
 #include "bz-context-tile.h"
 #include "bz-entry-group.h"
-#include "bz-fading-clamp.h"
 #include "bz-flatpak-entry.h"
-#include "bz-install-controls.h"
 #include "bz-license-dialog.h"
 #include "bz-result.h"
-#include "bz-share-list.h"
-#include "bz-state-info.h"
-#include "bz-stats-dialog.h"
+#include "bz-window.h"
+#include "context-tile-callbacks.h"
 #include "template-callbacks.h"
 #include "util.h"
 
 struct _BzAddonsDialog
 {
-  AdwDialog parent_instance;
+  BzDialog parent_instance;
 
   GListModel   *addon_groups;
   BzEntryGroup *selected_group;
@@ -54,11 +51,6 @@ struct _BzAddonsDialog
   DexFuture    *parent_ui_future;
   BzStateInfo  *state;
 
-  AdwAnimation *width_animation;
-  AdwAnimation *height_animation;
-
-  gboolean has_mapped;
-
   /* Template widgets */
   AdwNavigationView *navigation_view;
   GtkToggleButton   *description_toggle;
@@ -67,7 +59,7 @@ struct _BzAddonsDialog
   GtkCustomSorter   *sorter;
 };
 
-G_DEFINE_FINAL_TYPE (BzAddonsDialog, bz_addons_dialog, ADW_TYPE_DIALOG)
+G_DEFINE_FINAL_TYPE (BzAddonsDialog, bz_addons_dialog, BZ_TYPE_DIALOG)
 
 enum
 {
@@ -89,6 +81,7 @@ static char      *get_description_toggle_text (gpointer object, gboolean active)
 static void       size_cb (BzAddonsDialog *self, GtkButton *button);
 static void       license_cb (BzAddonsDialog *self, GtkButton *button);
 static void       dl_stats_cb (BzAddonsDialog *self, GtkButton *button);
+static void       other_source_download_cb (BzAddonsDialog *self, BzEntry *entry);
 static void       animate_to_size (BzAddonsDialog *self);
 static void       on_visible_page_tag_changed (AdwNavigationView *nav_view, GParamSpec *pspec, BzAddonsDialog *self);
 static DexFuture *on_parent_ui_entry_resolved (DexFuture *future, GWeakRef *wr);
@@ -109,8 +102,6 @@ bz_addons_dialog_dispose (GObject *object)
   g_clear_object (&self->selected_ui_entry);
   g_clear_object (&self->parent_ui_entry);
   g_clear_object (&self->state);
-  g_clear_object (&self->width_animation);
-  g_clear_object (&self->height_animation);
 
   G_OBJECT_CLASS (bz_addons_dialog_parent_class)->dispose (object);
 }
@@ -227,6 +218,7 @@ bz_addons_dialog_class_init (BzAddonsDialogClass *klass)
   g_type_ensure (BZ_TYPE_INSTALL_CONTROLS);
   g_type_ensure (BZ_TYPE_RESULT);
   g_type_ensure (BZ_TYPE_SHARE_LIST);
+  g_type_ensure (BZ_TYPE_OTHER_SOURCES_LIST);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/io/github/kolunmi/Bazaar/bz-addons-dialog.ui");
 
@@ -248,20 +240,13 @@ bz_addons_dialog_class_init (BzAddonsDialogClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, license_cb);
   gtk_widget_class_bind_template_callback (widget_class, size_cb);
   gtk_widget_class_bind_template_callback (widget_class, dl_stats_cb);
+  gtk_widget_class_bind_template_callback (widget_class, other_source_download_cb);
 }
 
 static void
 bz_addons_dialog_init (BzAddonsDialog *self)
 {
-  AdwAnimationTarget *width_target  = NULL;
-  AdwAnimationTarget *height_target = NULL;
-
   gtk_widget_init_template (GTK_WIDGET (self));
-
-  width_target           = adw_property_animation_target_new (G_OBJECT (self), "content-width");
-  self->width_animation  = adw_timed_animation_new (GTK_WIDGET (self), 0, 0, 300, width_target);
-  height_target          = adw_property_animation_target_new (G_OBJECT (self), "content-height");
-  self->height_animation = adw_timed_animation_new (GTK_WIDGET (self), 0, 0, 300, height_target);
 
   g_signal_connect_swapped (self, "map", G_CALLBACK (animate_to_size), self);
 
@@ -272,7 +257,7 @@ AdwDialog *
 bz_addons_dialog_new (BzEntryGroup *group)
 {
   GListModel              *ids     = NULL;
-  GListModel              *groups  = NULL;
+  g_autoptr (GListModel) groups    = NULL;
   BzApplicationMapFactory *factory = NULL;
   BzAddonsDialog          *self    = NULL;
 
@@ -294,7 +279,7 @@ bz_addons_dialog_new (BzEntryGroup *group)
 
   if (groups == NULL || g_list_model_get_n_items (groups) == 0)
     adw_navigation_view_replace (self->navigation_view,
-                                 (AdwNavigationPage *[]) { adw_navigation_view_find_page (self->navigation_view, "empty") },
+                                 (AdwNavigationPage *[]){ adw_navigation_view_find_page (self->navigation_view, "empty") },
                                  1);
   else if (g_list_model_get_n_items (groups) == 1)
     {
@@ -406,15 +391,27 @@ dl_stats_cb (BzAddonsDialog *self,
   if (ui_entry == NULL)
     return;
 
-  bin  = BZ_STATS_DIALOG (bz_stats_dialog_new (NULL, NULL, 0));
+  bin  = bz_stats_dialog_new ();
   page = adw_navigation_page_new (GTK_WIDGET (bin), _ ("Download Stats"));
   adw_navigation_page_set_tag (page, "stats");
 
   g_object_bind_property (ui_entry, "download-stats", bin, "model", G_BINDING_SYNC_CREATE);
+  g_object_bind_property (ui_entry, "download-stats-per-country", bin, "country-model", G_BINDING_SYNC_CREATE);
+  g_object_bind_property (ui_entry, "download-stats-per-distro", bin, "distro-model", G_BINDING_SYNC_CREATE);
   g_object_bind_property (ui_entry, "total-downloads", bin, "total-downloads", G_BINDING_SYNC_CREATE);
 
   adw_navigation_view_push (self->navigation_view, page);
-  bz_stats_dialog_animate_open (bin);
+}
+
+static void
+other_source_download_cb (BzAddonsDialog *self,
+                          BzEntry        *entry)
+{
+  GtkWidget *window = NULL;
+
+  window = GTK_WIDGET (gtk_widget_get_root (GTK_WIDGET (self)));
+  if (BZ_IS_WINDOW (window))
+    bz_window_install_entry (BZ_WINDOW (window), entry);
 }
 
 static void
@@ -423,33 +420,21 @@ animate_to_size (BzAddonsDialog *self)
   const char *tag           = NULL;
   int         target_width  = 0;
   int         target_height = 0;
-  int         nat           = 0;
-  int         cur_width     = 0;
   int         measure_for   = 0;
-  int         cur_w         = 0;
-  int         cur_h         = 0;
-  int         delta_w       = 0;
-  int         delta_h       = 0;
-  int         delta         = 0;
-  guint       duration      = 0;
 
   tag = adw_navigation_view_get_visible_page_tag (self->navigation_view);
 
   if (g_strcmp0 (tag, "list") == 0)
     {
-      cur_width    = gtk_widget_get_width (GTK_WIDGET (self));
-      target_width = 500;
-      measure_for  = MAX (-1, MIN (target_width, cur_width) - 48);
-      gtk_widget_measure (GTK_WIDGET (self->list_clamp), GTK_ORIENTATION_VERTICAL, measure_for, NULL, &nat, NULL, NULL);
-      target_height = CLAMP (nat + 50, 150, 600);
+      target_width  = 500;
+      measure_for   = MAX (-1, MIN (target_width, gtk_widget_get_width (GTK_WIDGET (self))) - 48);
+      target_height = bz_dialog_measure_height (GTK_WIDGET (self->list_clamp), measure_for, 50, 150, 600);
     }
   else if (g_strcmp0 (tag, "full-view") == 0)
     {
-      cur_width    = gtk_widget_get_width (GTK_WIDGET (self));
-      target_width = 500;
-      measure_for  = MAX (-1, MIN (target_width, cur_width) - 48);
-      gtk_widget_measure (GTK_WIDGET (self->full_view_clamp), GTK_ORIENTATION_VERTICAL, measure_for, NULL, &nat, NULL, NULL);
-      target_height = CLAMP (nat + 50, 300, 700);
+      target_width  = 500;
+      measure_for   = MAX (-1, MIN (target_width, gtk_widget_get_width (GTK_WIDGET (self))) - 48);
+      target_height = bz_dialog_measure_height (GTK_WIDGET (self->full_view_clamp), measure_for, 50, 300, 700);
     }
   else if (g_strcmp0 (tag, "app-size") == 0)
     {
@@ -458,11 +443,8 @@ animate_to_size (BzAddonsDialog *self)
     }
   else if (g_strcmp0 (tag, "license") == 0)
     {
-      cur_width    = gtk_widget_get_width (GTK_WIDGET (self));
-      target_width = 400;
-      measure_for  = target_width - 48;
-      gtk_widget_measure (GTK_WIDGET (self->navigation_view), GTK_ORIENTATION_VERTICAL, measure_for, NULL, &nat, NULL, NULL);
-      target_height = CLAMP (nat, 300, 700);
+      target_width  = 400;
+      target_height = bz_dialog_measure_height (GTK_WIDGET (self->navigation_view), target_width - 48, 0, 300, 700);
     }
   else if (g_strcmp0 (tag, "stats") == 0)
     {
@@ -477,31 +459,7 @@ animate_to_size (BzAddonsDialog *self)
   else
     return;
 
-  if (!self->has_mapped)
-  {
-    self->has_mapped = TRUE;
-    adw_dialog_set_content_width (ADW_DIALOG (self), target_width);
-    adw_dialog_set_content_height (ADW_DIALOG (self), target_height);
-    return;
-  }
-
-  cur_w   = adw_dialog_get_content_width (ADW_DIALOG (self));
-  cur_h   = adw_dialog_get_content_height (ADW_DIALOG (self));
-  delta_w = ABS (target_width - cur_w);
-  delta_h = ABS (target_height - cur_h);
-  delta   = MAX (delta_w, delta_h);
-
-  duration = (guint) CLAMP (delta * 0.6, 200, (target_width < cur_w || target_height < cur_h) ? 300 : 600);
-
-  adw_timed_animation_set_duration (ADW_TIMED_ANIMATION (self->width_animation), duration);
-  adw_timed_animation_set_duration (ADW_TIMED_ANIMATION (self->height_animation), duration);
-
-  adw_timed_animation_set_value_from (ADW_TIMED_ANIMATION (self->width_animation), cur_w);
-  adw_timed_animation_set_value_to (ADW_TIMED_ANIMATION (self->width_animation), target_width);
-  adw_timed_animation_set_value_from (ADW_TIMED_ANIMATION (self->height_animation), cur_h);
-  adw_timed_animation_set_value_to (ADW_TIMED_ANIMATION (self->height_animation), target_height);
-  adw_animation_play (self->width_animation);
-  adw_animation_play (self->height_animation);
+  bz_dialog_resize_to (BZ_DIALOG (self), target_width, target_height);
 }
 
 static void
@@ -536,7 +494,7 @@ on_selected_ui_entry_resolved (DexFuture *future,
   g_auto (GStrv) parts                  = NULL;
   BzApplicationMapFactory *factory      = NULL;
   GtkStringObject         *item         = NULL;
-  BzEntryGroup            *parent_group = NULL;
+  g_autoptr (BzEntryGroup) parent_group = NULL;
 
   bz_weak_get_or_return_reject (self, wr);
 

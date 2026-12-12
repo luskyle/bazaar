@@ -21,9 +21,7 @@
 #pragma once
 
 #include <adwaita.h>
-
-#include "bz-state-info.h"
-#include "bz-screenshot-page.h"
+#include <bzvala.h>
 
 G_BEGIN_DECLS
 
@@ -49,8 +47,8 @@ bz_window_show_group (BzWindow     *self,
                       BzEntryGroup *group);
 
 void
-bz_window_show_app_id (BzWindow   *self,
-                       const char *app_id);
+bz_window_install_entry (BzWindow *self,
+                         BzEntry  *entry);
 
 void
 bz_window_push_page (BzWindow          *self,
@@ -67,6 +65,10 @@ bz_window_open_screenshot_page (BzWindow         *self,
 void
 bz_window_bulk_install (BzWindow   *self,
                         GListModel *groups);
+
+void
+bz_window_show_update_history (BzWindow *self,
+                               GVariant *history);
 
 BzStateInfo *
 bz_window_get_state_info (BzWindow *self);

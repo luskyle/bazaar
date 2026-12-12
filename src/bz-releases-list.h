@@ -24,22 +24,19 @@
 
 G_BEGIN_DECLS
 
-#define BZ_TYPE_RELEASES_LIST (bz_releases_list_get_type ())
+#define BZ_TYPE_RELEASES_PREVIEW (bz_releases_preview_get_type ())
 
-G_DECLARE_FINAL_TYPE (BzReleasesList, bz_releases_list, BZ, RELEASES_LIST, AdwBin)
+G_DECLARE_FINAL_TYPE (BzReleasesPreview, bz_releases_preview, BZ, RELEASES_PREVIEW, AdwBin)
 
 GtkWidget *
-bz_releases_list_new (void);
+bz_releases_preview_new (void);
+
+GtkWidget *
+bz_releases_list_new (GListModel *version_history,
+                      GListModel *installed_versions);
 
 GtkWidget *
 bz_releases_dialog_new (GListModel *version_history,
                         GListModel *installed_versions);
-
-void
-bz_releases_list_set_version_history (BzReleasesList *self,
-                                      GListModel     *version_history);
-
-GListModel *
-bz_releases_list_get_version_history (BzReleasesList *self);
 
 G_END_DECLS

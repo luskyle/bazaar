@@ -28,11 +28,9 @@
 #include "bz-appstream-parser.h"
 #include "bz-async-texture.h"
 #include "bz-category-flags.h"
-#include "io.h"
-#include "bz-release.h"
-#include "bz-url.h"
-#include "bz-verification-status.h"
 #include "bz-flatpak-entry.h"
+#include <bzvala.h>
+#include "io.h"
 
 static guint
 parse_control_value (const char *value)
@@ -67,42 +65,6 @@ calculate_is_mobile_friendly (guint required_controls,
   return (required_controls & BZ_CONTROL_TOUCH) != 0 ||
          (recommended_controls & BZ_CONTROL_TOUCH) != 0 ||
          (supported_controls & BZ_CONTROL_TOUCH) != 0;
-}
-
-static char *
-proxy_screenshot_url (const char *url, gboolean high_quality)
-{
-  g_autofree char *src         = NULL;
-  g_autofree char *encoded_url = NULL;
-  const char      *suffix      = NULL;
-
-  if (g_str_has_prefix (url, "https://dl.flathub.org/repo/screenshots/"))
-    {
-      suffix = url + strlen ("https://dl.flathub.org/repo/screenshots/");
-      src    = g_strdup_printf ("https://dl.flathub.org/media/%s", suffix);
-    }
-  else if (g_str_has_prefix (url, "https://dl.flathub.org/"))
-    {
-      src = g_strdup (url);
-    }
-  else
-    {
-      return g_strdup (url);
-    }
-
-  encoded_url = g_base64_encode ((const guchar *) src, strlen (src));
-  g_strdelimit (encoded_url, "=", '\0');
-
-  for (char *p = encoded_url; *p; p++)
-    {
-      if (*p == '+') *p = '-';
-      if (*p == '/') *p = '_';
-    }
-
-  return g_strdup_printf (
-      "https://imgproxy.flathub.org/insecure/%s/%s",
-      high_quality ? "q:90/f:avif" : "dpr:1/f:avif/rs:fill-down",
-      encoded_url);
 }
 
 static GdkPaintable *
@@ -168,10 +130,11 @@ find_screenshot (GPtrArray  *images,
     {
       g_autoptr (GFile) screenshot_file = NULL;
       g_autoptr (GFile) cache_file      = NULL;
-      g_autofree char  *proxied_url     = NULL;
-      BzAsyncTexture *texture           = NULL;
+      g_autofree char *proxied_url      = NULL;
+      BzAsyncTexture  *texture          = NULL;
 
-      proxied_url     = proxy_screenshot_url (best_url, match_highest);
+      proxied_url = bz_async_texture_dup_imgproxy_uri (
+          best_url, match_highest ? "q:90/f:avif" : "dpr:1/f:avif/rs:fill-down");
       screenshot_file = g_file_new_for_uri (proxied_url);
       cache_file      = g_file_new_build_filename (
           module_dir, unique_id_checksum, cache_filename, NULL);
@@ -242,7 +205,7 @@ bz_appstream_parser_populate_entry (BzEntry     *entry,
   g_autoptr (AsContentRating) content_rating           = NULL;
   GPtrArray *as_keywords                               = NULL;
   g_autoptr (GListStore) keywords                      = NULL;
-  GPtrArray *as_categories                             = NULL;
+  GPtrArray      *as_categories                        = NULL;
   BzCategoryFlags categories                           = BZ_CATEGORY_FLAGS_NONE;
   g_autoptr (BzVerificationStatus) verification_status = NULL;
 
@@ -364,8 +327,8 @@ bz_appstream_parser_populate_entry (BzEntry     *entry,
   if (g_strcmp0 (remote_name, "flathub") == 0 &&
       g_list_model_get_n_items (G_LIST_MODEL (share_urls)) % 2 != 0)
     {
-      g_autofree char  *manifest_url = NULL;
-      g_autoptr (BzUrl) url          = NULL;
+      g_autofree char *manifest_url = NULL;
+      g_autoptr (BzUrl) url         = NULL;
 
       manifest_url = g_strdup_printf ("https://github.com/flathub/%s", id);
       url          = g_object_new (BZ_TYPE_URL, "id", "manifest", "url", manifest_url, NULL);
@@ -492,7 +455,7 @@ bz_appstream_parser_populate_entry (BzEntry     *entry,
           icon_paintable = GDK_PAINTABLE (texture);
 
           if (select_is_local)
-            mini_icon = bz_load_mini_icon_sync (unique_id_checksum, select);
+            mini_icon = bz_load_mini_icon (unique_id_checksum, select);
         }
     }
 
@@ -631,7 +594,7 @@ bz_appstream_parser_populate_entry (BzEntry     *entry,
         {
           const char *name = NULL;
 
-          name = g_ptr_array_index (as_categories, i);
+          name       = g_ptr_array_index (as_categories, i);
           categories = bz_category_flags_add (categories, name);
         }
     }
@@ -725,13 +688,13 @@ bz_appstream_parser_entry_from_metainfo (GFile   *metainfo_file,
                                          GError **error)
 {
   g_autoptr (AsMetadata) mdata  = as_metadata_new ();
-  AsComponent *component        = NULL;
+  AsComponent     *component    = NULL;
   g_autofree char *xml_contents = NULL;
   g_autofree char *xml_path     = NULL;
   g_autofree char *xml_dir      = NULL;
   g_autofree char *module_dir   = NULL;
   g_autofree char *checksum     = NULL;
-  gsize xml_length              = 0;
+  gsize            xml_length   = 0;
   g_autoptr (BzEntry) entry     = NULL;
 
   g_return_val_if_fail (G_IS_FILE (metainfo_file), NULL);
@@ -773,14 +736,17 @@ bz_appstream_parser_entry_from_metainfo (GFile   *metainfo_file,
 
   if (icon_file != NULL)
     {
-      g_autoptr (GFile) cache_into = NULL;
+      g_autoptr (GFile) cache_into       = NULL;
+      g_autoptr (BzAsyncTexture) texture = NULL;
 
       cache_into = g_file_new_build_filename (
           module_dir, checksum, "icon-paintable.png", NULL);
 
+      texture = bz_async_texture_new_lazy (icon_file, cache_into);
+
       g_object_set (
           entry,
-          "icon-paintable", GDK_PAINTABLE (bz_async_texture_new_lazy (icon_file, cache_into)),
+          "icon-paintable", texture,
           NULL);
     }
 

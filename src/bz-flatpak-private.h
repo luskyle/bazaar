@@ -25,6 +25,7 @@
 
 #include "bz-flatpak-entry.h"
 #include "bz-flatpak-instance.h"
+#include <bzvala.h>
 
 G_BEGIN_DECLS
 
@@ -36,6 +37,12 @@ bz_flatpak_instance_get_system_installation (BzFlatpakInstance *self);
 FlatpakInstallation *
 bz_flatpak_instance_get_user_installation (BzFlatpakInstance *self);
 
+FlatpakInstallation *
+bz_flatpak_new_user_installation (GError **error);
+
+gboolean
+bz_flatpak_setup_host_environment (void);
+
 /* BzFlatpakEntry */
 
 char *
@@ -46,6 +53,12 @@ bz_flatpak_ref_parts_format_unique (const char *origin,
 char *
 bz_flatpak_ref_format_unique (FlatpakRef *ref,
                               gboolean    user);
+
+BzAppPermissions *
+bz_flatpak_ref_dup_additional_permissions (FlatpakInstallation *installation,
+                                           FlatpakInstalledRef *iref,
+                                           char               **commit_out,
+                                           GCancellable        *cancellable);
 
 BzFlatpakEntry *
 bz_flatpak_entry_new_for_ref (FlatpakRef    *ref,

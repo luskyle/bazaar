@@ -25,12 +25,6 @@ template $BzSearchBar: Widget {
     changed => $text_changed_cb(template);
   }
 
-  Adw.Spinner search_busy {
-    visible: bind template.busy;
-    width-request: 16;
-    height-request: 16;
-  }
-
   Adw.Bin end_widget_bin {
     EventControllerFocus {
       enter => $end_widget_focus_enter_cb(template);
@@ -43,6 +37,8 @@ template $BzSearchBar: Widget {
     valign: center;
     focusable: false;
     visible: bind $has_text_cb(search_text.text);
+    has-tooltip: true;
+    tooltip-text: _("Clear Search");
     clicked => $clear_text_cb(template);
 
     styles [

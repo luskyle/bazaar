@@ -50,6 +50,26 @@ gboolean
 bge_carousel_get_allow_raise (BgeCarousel *self);
 
 BGE_AVAILABLE_IN_ALL
+gboolean
+bge_carousel_get_pass_through_start (BgeCarousel *self);
+
+BGE_AVAILABLE_IN_ALL
+gboolean
+bge_carousel_get_align_start (BgeCarousel *self);
+
+BGE_AVAILABLE_IN_ALL
+int
+bge_carousel_get_max_page_width (BgeCarousel *self);
+
+BGE_AVAILABLE_IN_ALL
+gboolean
+bge_carousel_get_wrap (BgeCarousel *self);
+
+BGE_AVAILABLE_IN_ALL
+guint
+bge_carousel_get_last_stop (BgeCarousel *self);
+
+BGE_AVAILABLE_IN_ALL
 GtkSingleSelection *
 bge_carousel_get_model (BgeCarousel *self);
 
@@ -57,6 +77,11 @@ BGE_AVAILABLE_IN_ALL
 GtkWidget *
 bge_carousel_get_nth_page (BgeCarousel *self,
                            guint        index);
+
+BGE_AVAILABLE_IN_ALL
+void
+bge_carousel_reveal (BgeCarousel *self,
+                     guint        index);
 
 BGE_AVAILABLE_IN_ALL
 void
@@ -77,6 +102,26 @@ BGE_AVAILABLE_IN_ALL
 void
 bge_carousel_set_allow_raise (BgeCarousel *self,
                               gboolean     allow_raise);
+
+BGE_AVAILABLE_IN_ALL
+void
+bge_carousel_set_pass_through_start (BgeCarousel *self,
+                                     gboolean     pass_through_start);
+
+BGE_AVAILABLE_IN_ALL
+void
+bge_carousel_set_align_start (BgeCarousel *self,
+                              gboolean     align_start);
+
+BGE_AVAILABLE_IN_ALL
+void
+bge_carousel_set_max_page_width (BgeCarousel *self,
+                                 int          max_page_width);
+
+BGE_AVAILABLE_IN_ALL
+void
+bge_carousel_set_wrap (BgeCarousel *self,
+                       gboolean     wrap);
 
 BGE_AVAILABLE_IN_ALL
 void

@@ -26,8 +26,8 @@
 #include "bz-entry.h"
 #include "bz-license-dialog.h"
 #include "bz-lozenge.h"
+#include <bzvala.h>
 #include "spdx.h"
-#include "bz-url.h"
 
 struct _BzLicenseDialog
 {
@@ -244,14 +244,14 @@ contribute_cb (BzLicenseDialog *self)
   url       = bz_url_get_url (first_url);
 
   if (url != NULL && *url != '\0')
-    g_app_info_launch_default_for_uri (url, NULL, NULL);
+    gtk_widget_activate_action (GTK_WIDGET (self), "window.open-uri", "s", url);
 }
 
 static char *
 get_eula_url (BzEntry *entry)
 {
   g_autofree char *license = NULL;
-  const char *url = NULL;
+  const char      *url     = NULL;
 
   if (entry == NULL)
     return NULL;
@@ -284,8 +284,9 @@ static void
 eula_cb (BzLicenseDialog *self)
 {
   g_autofree char *url = get_eula_url (self->entry);
-  if (url != NULL)
-    g_app_info_launch_default_for_uri (url, NULL, NULL);
+
+  if (url != NULL && *url != '\0')
+    gtk_widget_activate_action (GTK_WIDGET (self), "window.open-uri", "s", url);
 }
 
 static void
@@ -347,8 +348,8 @@ bz_license_dialog_new (BzEntry *entry)
 
   description = get_label_cb (NULL, entry);
   gtk_accessible_update_property (GTK_ACCESSIBLE (dialog),
-                                   GTK_ACCESSIBLE_PROPERTY_DESCRIPTION, description,
-                                   -1);
+                                  GTK_ACCESSIBLE_PROPERTY_DESCRIPTION, description,
+                                  -1);
 
   return dialog;
 }

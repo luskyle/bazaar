@@ -3,7 +3,7 @@ xmllint = find_program('xmllint', required: true)
 
 gtk_dep              = dependency('gtk4', version: '>= 4.22.1')
 libadwaita_dep       = dependency('libadwaita-1', version: '>= 1.8')
-libdex_dep           = dependency('libdex-1', version: '>= 1.2.beta')
+libdex_dep           = dependency('libdex-1', version: '>= 1.2.0')
 flatpak_dep          = dependency('flatpak', version: '>= 1.9')
 appstream_dep        = dependency('appstream', version: '>= 1.0')
 xmlb_dep             = dependency('xmlb', version: '>= 0.3.4')
@@ -13,12 +13,13 @@ json_glib_dep        = dependency('json-glib-1.0', version: '>= 1.10.0')
 glycin_dep           = dependency('glycin-2', version: '>= 2.0')
 glycin_gtk4_dep      = dependency('glycin-gtk4-2', version: '>= 2.0')
 webkit_dep           = dependency('webkitgtk-6.0', version: '>= 2.50.2')
+gmodule_dep          = dependency('gmodule-2.0')
 libsecret_dep        = dependency('libsecret-1', version: '>= 0.20')
 libproxy_dep         = dependency('libproxy-1.0', version: '>= 0.5')
 malcontent_dep 	     = dependency('malcontent-0', version: '>= 0.12.0')
 gtksourceview_dep    = dependency('gtksourceview-5', version: '>= 5.17')
 libsystemd_dep       = dependency('libsystemd', version: '>= 245')
-
+dbus_dep             = dependency('dbus-1', version: '>= 1.12')
 
 dl_worker_sources = [
   'env.c',
@@ -44,9 +45,8 @@ daemon_sources = [
   'bazaar-daemon.c',
   'search-index.c',
 ]
-
 daemon_exe = executable(daemon_bin_name, daemon_sources,
-  dependencies: [libsystemd_dep],
+  dependencies: [libsystemd_dep, dbus_dep],
        install: true,
 )
 
@@ -61,7 +61,6 @@ bz_sources = files(
   'bz-addons-dialog.c',
   'bz-age-rating-dialog.c',
   'bz-all-apps-page.c',
-  'bz-app-permissions.c',
   'bz-app-size-dialog.c',
   'bz-app-tile.c',
   'bz-application-map-factory.c',
@@ -77,6 +76,7 @@ bz_sources = files(
   'bz-auth-state.c',
   'bz-backend.c',
   'bz-banner-view.c',
+  'bz-bulk-install-dialog.c',
   'bz-bundle-install-dialog.c',
   'bz-category-flags.c',
   'bz-category-tile.c',
@@ -84,8 +84,6 @@ bz_sources = files(
   'bz-context-row.c',
   'bz-context-tile.c',
   'bz-curated-view.c',
-  'bz-data-graph.c',
-  'bz-decorated-screenshot.c',
   'bz-developer-badge.c',
   'bz-donations-dialog.c',
   'bz-download-worker.c',
@@ -94,20 +92,16 @@ bz_sources = files(
   'bz-entry-group-util.c',
   'bz-entry-group.c',
   'bz-entry-inspector.c',
-  'bz-entry-selection-row.c',
   'bz-entry.c',
   'bz-error-dialog.c',
-  'bz-fading-clamp.c',
   'bz-favorite-button.c',
   'bz-favorites-page.c',
   'bz-favorites-tile.c',
   'bz-featured-carousel-view.c',
   'bz-featured-carousel.c',
   'bz-featured-tile.c',
-  'bz-flathub-category-section.c',
   'bz-flathub-category.c',
   'bz-flathub-category.c',
-  'bz-flathub-curated-section.c',
   'bz-flathub-page.c',
   'bz-flathub-state.c',
   'bz-flatpak-entry.c',
@@ -116,13 +110,10 @@ bz_sources = files(
   'bz-group-tile-css-watcher.c',
   'bz-hardware-support-dialog.c',
   'bz-inspector.c',
-  'bz-install-controls.c',
   'bz-installed-tile.c',
-  'bz-lazy-wdgt.c',
   'bz-library-page.c',
   'bz-license-dialog.c',
   'bz-list-tile.c',
-  'bz-login-page.c',
   'bz-lozenge.c',
   'bz-malcontent-service.c',
   'bz-metainfo-preview.c',
@@ -136,7 +127,6 @@ bz_sources = files(
   'bz-rounded-picture.c',
   'bz-row-view.c',
   'bz-safety-dialog.c',
-  'bz-screenshot-page.c',
   'bz-screenshot.c',
   'bz-screenshots-carousel.c',
   'bz-search-bar.c',
@@ -146,25 +136,20 @@ bz_sources = files(
   'bz-search-pill-list.c',
   'bz-section-view.c',
   'bz-serializable.c',
-  'bz-share-list.c',
-  'bz-stats-dialog.c',
   'bz-subcategory-list.c',
-  'bz-themed-entry-group-rect.c',
-  'bz-transact-icon.c',
   'bz-transaction-dialog.c',
   'bz-transaction-list-dialog.c',
   'bz-transaction-manager.c',
   'bz-transaction-tile.c',
   'bz-transaction.c',
-  'bz-updates-card.c',
+  'bz-update-history-dialog.c',
   'bz-user-data-page.c',
   'bz-user-data-tile.c',
   'bz-window.c',
-  'bz-world-map-parser.c',
-  'bz-world-map.c',
   'bz-yaml-parser.c',
   'bz-zoom.c',
   'context-tile-callbacks.c',
+  'dex-gtk-utils.c',
   'dex-utils.c',
   'env.c',
   'error.c',
@@ -198,92 +183,13 @@ bz_deps = [
   libdex_dep,
   glycin_dep,
   glycin_gtk4_dep,
-  webkit_dep,
+  gmodule_dep,
   libsecret_dep,
   libproxy_dep,
   malcontent_dep,
   gtksourceview_dep,
 ]
 
-gen_gobject = find_program('./gen_gobject.sh')
-gen_gobject_header = generator(
-  gen_gobject,
-  output: '@BASENAME@.h',
-  arguments: ['--header', '@INPUT@', '@OUTPUT@'],
-)
-gen_gobject_code = generator(
-  gen_gobject,
-  output: '@BASENAME@.c',
-  arguments: ['--code', '@INPUT@', '@OUTPUT@'],
-)
-
-gobject_specs = files(
-  'bz-age-rating-attribute.txt',
-  'bz-backend-notification.txt',
-  'bz-backend-transaction-op-payload.txt',
-  'bz-backend-transaction-op-progress-payload.txt',
-  'bz-blocklist-condition-match-envvar.txt',
-  'bz-blocklist-condition-match-locale.txt',
-  'bz-blocklist-condition.txt',
-  'bz-blocklist.txt',
-  'bz-bulk-install-dialog-result.txt',
-  'bz-country-data-point.txt',
-  'bz-country.txt',
-  'bz-curated-appids-info.txt',
-  'bz-curated-article.txt',
-  'bz-curated-articles-info.txt',
-  'bz-curated-banner.txt',
-  'bz-curated-featured-carousel.txt',
-  'bz-curated-image-info.txt',
-  'bz-curated-markdown-info.txt',
-  'bz-curated-row.txt',
-  'bz-curated-section.txt',
-  'bz-data-point.txt',
-  'bz-exponential-function.txt',
-  'bz-finished-search-query.txt',
-  'bz-flathub-auth-provider.txt',
-  'bz-flathub-curated-selection.txt',
-  'bz-flathub-sub-category.txt',
-  'bz-flatpak-repo.txt',
-  'bz-flatpak-bundle-result.txt',
-  'bz-hash-table-object.txt',
-  'bz-hook-dialog-option.txt',
-  'bz-hook-dialog.txt',
-  'bz-hook.txt',
-  'bz-internal-config.txt',
-  'bz-linear-function.txt',
-  'bz-main-config.txt',
-  'bz-pride-flag-config.txt',
-  'bz-pride-flag-spec.txt',
-  'bz-pride-flag-stripe-spec.txt',
-  'bz-release.txt',
-  'bz-repository.txt',
-  'bz-root-blocklist.txt',
-  'bz-root-curated-config.txt',
-  'bz-safety-row.txt',
-  'bz-search-bias.txt',
-  'bz-search-result.txt',
-  'bz-size-result.txt',
-  'bz-state-info.txt',
-  'bz-transact-icon-info.txt',
-  'bz-transaction-dialog-result.txt',
-  'bz-transaction-entry-tracker.txt',
-  'bz-transaction-task.txt',
-  'bz-url.txt',
-  'bz-verification-status.txt',
-)
-
-gen_gobject_srcs = []
-foreach f : gobject_specs
-  header = gen_gobject_header.process(f)
-  code = gen_gobject_code.process(f)
-  gen_gobject_srcs += [header, code]
-endforeach
-
-generated_gobjects = declare_dependency(
-  sources: gen_gobject_srcs,
-)
-bz_deps += [ generated_gobjects ]
 
 blueprints = custom_target('blueprints',
   input: files(
@@ -306,7 +212,6 @@ blueprints = custom_target('blueprints',
     'bz-developer-badge.blp',
     'bz-donations-dialog.blp',
     'bz-entry-inspector.blp',
-    'bz-entry-selection-row.blp',
     'bz-error-dialog.blp',
     'bz-favorite-button.blp',
     'bz-favorites-page.blp',
@@ -328,7 +233,9 @@ blueprints = custom_target('blueprints',
     'bz-preferences-dialog.blp',
     'bz-progress-bar.blp',
     'bz-releases-dialog.blp',
-    'bz-releases-list.blp',
+    'bz-releases-preview.blp',
+    'bz-remote-app-tile.blp',
+    'bz-remotes-dialog.blp',
     'bz-rich-app-tile.blp',
     'bz-safety-dialog.blp',
     'bz-screenshot-page.blp',
@@ -341,6 +248,7 @@ blueprints = custom_target('blueprints',
     'bz-transaction-list-dialog.blp',
     'bz-transaction-tile.blp',
     'bz-updates-card.blp',
+    'bz-update-history-dialog.blp',
     'bz-user-data-page.blp',
     'bz-user-data-tile.blp',
     'bz-window.blp',
@@ -372,6 +280,7 @@ countries_gvariant = custom_target(
   'countries-gvariant',
   input: files('../scripts/countries.json.in'),
   output: 'countries.gvariant',
+  depend_files: files('../scripts/countries.py'),
   command: [
     python3,
     meson.project_source_root() / 'scripts' / 'countries.py',
@@ -381,14 +290,102 @@ countries_gvariant = custom_target(
   ],
 )
 
-bz_sources += gnome.compile_resources('bz-resources',
+bz_resources = gnome.compile_resources('bz-resources',
   'bazaar.gresource.xml',
   c_name: 'bz',
   source_dir: meson.current_build_dir(),
   dependencies: [blueprints, release_notes, countries_gvariant],
 )
+bz_sources += bz_resources
+
+vala_deps = [
+  gtk_dep,
+  libadwaita_dep,
+  libdex_dep,
+  appstream_dep,
+  json_glib_dep,
+]
+vala_sources = files(
+  'bz.vapi',
+
+  'bz-app-permissions.vala',
+  'bz-cosmic-place-applet-dialog.vala',
+  'bz-data-graph.vala',
+  'bz-stats-dialog.vala',
+  'bz-world-map.vala',
+  'bz-decorated-screenshot.vala',
+  'bz-dialog.vala',
+  'bz-distro-chart.vala',
+  'bz-fading-clamp.vala',
+  'bz-install-controls.vala',
+  'bz-themed-rect.vala',
+  'bz-transact-icon.vala',
+  'bz-updates-card.vala',
+  'bz-flathub-category-section.vala',
+  'bz-flathub-curated-section.vala',
+  'bz-other-sources-list.vala',
+  'bz-remotes-dialog.vala',
+  'bz-screenshot-page.vala',
+  'bz-share-list.vala',
+  'bz-new-permissions-dialog.vala',
+  'bz-runtime-updates-entry.vala',
+  'bz-state-info.vala',
+  'blocklist-types.vala',
+  'config-types.vala',
+  'curated-types.vala',
+  'hook-types.vala',
+  'misc-types.vala',
+  'pride-types.vala',
+  'stats-types.vala',
+  'transaction-types.vala',
+)
+
+vala_args = [
+  '--gresources=' + meson.current_source_dir() / 'bazaar.gresource.xml',
+  '--gresourcesdir=' + meson.current_build_dir(),
+]
+
+if get_option('sandboxed_libflatpak')
+  vala_args += ['--define=SANDBOXED_LIBFLATPAK']
+endif
+
+bz_vala_static = static_library(
+  'bzvala', vala_sources,
+  sources: [bz_resources],
+  dependencies: vala_deps,
+  vala_header: 'bzvala.h',
+  vala_args: vala_args,
+  c_args: [
+    '-DGETTEXT_PACKAGE="' + meson.project_name() + '"',
+    '-Wno-discarded-qualifiers',
+  ],
+)
+bz_vala_dep = declare_dependency(
+  link_with: bz_vala_static,
+  dependencies: [vala_deps],
+)
+bz_deps += [bz_vala_dep]
 
 executable(bazaar_bin_name, bz_sources + ['main.c'], marshalers,
            dependencies: bz_deps,
+           export_dynamic: true,
            install: true,
+)
+
+bz_vala_header_stamp = custom_target('bzvala-header-stamp',
+  input: bz_vala_static,
+  output: 'bzvala-header-stamp.h',
+  command: ['touch', '@OUTPUT@'],
+)
+
+shared_module('bazaar-login-page', 'bz-login-page.c', bz_vala_header_stamp,
+  dependencies: [
+    bz_vala_dep.partial_dependency(compile_args: true, includes: true),
+    libadwaita_dep,
+    libdex_dep,
+    json_glib_dep,
+    webkit_dep,
+  ],
+  install: true,
+  install_dir: login_page_module_dir,
 )

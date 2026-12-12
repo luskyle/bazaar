@@ -19,10 +19,9 @@ template $BzInstalledTile: $BzListTile {
       valign: center;
       halign: center;
 
-      info: $BzTransactIconInfo {
-        group: bind template.group as <$BzEntryGroup>;
-        paintable: bind template.group as <$BzEntryGroup>.ui-entry as <$BzResult>.object as <$BzEntry>.icon-paintable;
-      };
+      group: bind template.group as <$BzEntryGroup>;
+
+      paintable: bind template.group as <$BzEntryGroup>.ui-entry as <$BzResult>.object as <$BzEntry>.icon-paintable;
     }
 
     Box {
@@ -34,7 +33,6 @@ template $BzInstalledTile: $BzListTile {
         xalign: 0.0;
         ellipsize: end;
         single-line-mode: true;
-        has-tooltip: true;
         tooltip-text: bind template.group as <$BzEntryGroup>.id;
         label: bind template.group as <$BzEntryGroup>.title;
       }
@@ -51,7 +49,7 @@ template $BzInstalledTile: $BzListTile {
         xalign: 0.0;
         ellipsize: end;
         single-line-mode: true;
-        visible: bind $invert_boolean($is_null(template.group as <$BzEntryGroup>.eol) as <bool>) as <bool>;
+        visible: bind template.group as <$BzEntryGroup>.installed-eol;
         label: _("Stopped Receiving Updates");
         styles ["warning", "caption"]
       }
@@ -65,7 +63,6 @@ template $BzInstalledTile: $BzListTile {
         "support"
       ]
 
-      has-tooltip: true;
       tooltip-text: bind template.group as <$BzEntryGroup>.donation-url;
 
       width-request: 32;

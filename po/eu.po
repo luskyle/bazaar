@@ -6,9 +6,9 @@
 #
 msgid ""
 msgstr "Project-Id-Version: bazaar\n"
-"Report-Msgid-Bugs-To: https://github.com/bazaar-org/bazaar/issues\n"
-"POT-Creation-Date: 2026-08-16 10:25+0000\n"
-"PO-Revision-Date: 2026-08-17 22:54+0200\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/bazaar/-/work_items\n"
+"POT-Creation-Date: 2026-11-15 18:16+0000\n"
+"PO-Revision-Date: 2026-11-18 23:10+0100\n"
 "Last-Translator: Asier Saratsua Garmendia <asiersarasua@ni.eus>\n"
 "Language-Team: Basque\n"
 "Language: eu\n"
@@ -16,81 +16,82 @@ msgstr "Project-Id-Version: bazaar\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Gtranslator 50.0\n"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:2
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:7 src/bz-window.blp:54
-#: src/bz-window.blp:210 src/bz-window.c:392 src/bz-window.c:393
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: data/io.github.kolunmi.Bazaar.desktop.in:3
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:8 src/bz-window.blp:55
+#: src/bz-window.blp:192 src/bz-window.c:435 src/bz-window.c:436
 msgid "Bazaar"
 msgstr "Bazaar"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:3
-msgid "App Store"
-msgstr "Aplikazioen denda"
-
 #: data/io.github.kolunmi.Bazaar.desktop.in:4
+msgid "App Store"
+msgstr "Aplikazioen biltegia"
+
+#: data/io.github.kolunmi.Bazaar.desktop.in:5
 msgid "Add, remove or update flatpak software on this computer"
 msgstr "Gehitu, kendu edo eguneratu ordenagailuko flatpak softwarea"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:10
+#: data/io.github.kolunmi.Bazaar.desktop.in:11
 msgid "System;Package;Manager;Discover;Flatpak;Software;App;Store;"
-msgstr "Sistema;Paketea;Kudeatzailea;Deskubritu;Flatpak;Softwarea;Appa;Denda;"
+msgstr "Sistema;Paketea;Kudeatzailea;Deskubritu;Flatpak;Softwarea;Aplikazio;App;Biltegia;Denda;"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:17
+#: data/io.github.kolunmi.Bazaar.desktop.in:18
 msgid "New Window"
 msgstr "Leiho berria"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:8
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:9
 msgid "Discover and install apps"
 msgstr "Deskubritu eta instalatu aplikazioak"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:10
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:11
 msgid ""
 "A fast and modern app store for Linux with a focus on discovering and "
 "installing Flatpak apps and add-ons, particularly from Flathub."
 msgstr "Aplikazio biltegi bizkor eta modernoa Linuxerako, Flatpak aplikazio eta gehigarriak (bereziki Flathub-etik) deskubritu eta instalatzera bideratua."
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:15
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:16
 msgid "Queue multiple installs and keep browsing"
 msgstr "Gehitu hainbat instalazio ilarara eta jarraitu nabigatzen"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:16
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:17
 msgid "Easily view app permissions"
 msgstr "Ikusi aplikazioen baimenak era errazean"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:17
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:18
 msgid "Sign in to Flathub to view and manage your favorites"
 msgstr "Hasi saioa Flathub-en zure gogokoak ikusi eta kudeatzeko"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:18
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:19
 msgid "Search apps directly from GNOME Shell"
 msgstr "Bilatu aplikazioak zuzenean GNOME Shell-etik"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:32 src/bz-application.c:750
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:34 src/bz-application.c:897
 msgid "The Bazaar Contributors"
 msgstr "Bazaarren kolaboratzaileak"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:57
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:59
 msgid "The home page displaying Flathub apps"
 msgstr "Flathub aplikazioak erakusten dituen orri nagusia"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:61
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:63
 msgid "App page for Exhibit"
 msgstr "Erakusketarako aplikazio-orria"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:65
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:67
 msgid "Library page"
 msgstr "'Liburutegia' orria"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:69
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:71
 msgid "Search page"
 msgstr "'Bilaketa' orria"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:73
+#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:75
 msgid "Category page"
 msgstr "'Kategoria' orria"
 
-#: src/bz-addon-tile.blp:64 src/bz-installed-tile.blp:55
+#: src/bz-addon-tile.blp:62 src/bz-installed-tile.blp:53
 #: src/bz-rich-app-tile.blp:142
 msgid "Stopped Receiving Updates"
 msgstr "Eguneratzeak jasotzeari utzi dio"
@@ -102,7 +103,7 @@ msgstr "Desinstalatu"
 
 #: src/bz-addon-tile.c:170 src/bz-bundle-install-dialog.blp:148
 #: src/bz-bundle-install-dialog.blp:162 src/bz-favorites-tile.c:157
-#: src/bz-install-controls.wdgt:29
+#: src/bz-install-controls.blp:49
 msgctxt "Install Controls"
 msgid "Install"
 msgstr "Instalatu"
@@ -112,7 +113,7 @@ msgid "Add-on"
 msgstr "Gehigarria"
 
 #: src/bz-addons-dialog.blp:15 src/bz-addons-dialog.blp:22
-#: src/bz-addons-dialog.blp:71 src/bz-installed-tile.blp:96
+#: src/bz-addons-dialog.blp:71 src/bz-installed-tile.blp:93
 msgid "Manage Add-Ons"
 msgstr "Kudeatu gehigarriak"
 
@@ -130,40 +131,55 @@ msgstr "Uneko iragazki hobespenek gehigarri erabilgarri guztiak ezkutatu dituzte
 msgid "Add-on Page"
 msgstr "Gehigarriaren orria"
 
-#: src/bz-addons-dialog.blp:205 src/bz-full-view.blp:408
+#: src/bz-addons-dialog.blp:172 src/bz-full-view.blp:266
+#: src/context-tile-callbacks.c:142
+msgid "Download"
+msgstr "Deskargatzeko"
+
+#. Translators: As in 'The app is installed'.
+#: src/bz-addons-dialog.blp:187 src/bz-app-tile.c:361 src/bz-full-view.blp:281
+#: src/bz-releases-list.c:203
+msgid "Installed"
+msgstr "Instalatua"
+
+#: src/bz-addons-dialog.blp:221 src/bz-full-view.blp:405
 msgid "Downloads/Month"
 msgstr "Deskarga hileko"
 
-#: src/bz-addons-dialog.blp:232 src/bz-full-view.blp:444
+#: src/bz-addons-dialog.blp:247 src/bz-full-view.blp:438
 msgid "Stopped Receiving Core Updates"
-msgstr "Oinarrizko eguneratzeak jasotzari utzi dio"
+msgstr "Oinarrizko eguneratzeak jasotzeari utzi dio"
 
-#: src/bz-addons-dialog.blp:246
+#: src/bz-addons-dialog.blp:261
 msgid ""
 "This add-on uses a runtime that no longer receives updates or security "
 "fixes. It may become unsafe to use."
 msgstr "Gehigarri honek eguneratzerik edo segurtasun-konponketarik jasotzen ez duen exekuzio-ingurune bat darabil. Baliteke berau erabiltzea ez izatea segurua."
 
-#: src/bz-addons-dialog.c:346
+#: src/bz-addons-dialog.blp:344 src/bz-full-view.blp:599
+msgid "Other Sources"
+msgstr "Beste iturburu batzuk"
+
+#: src/bz-addons-dialog.c:331
 #, c-format
 msgid "Add-on for %s"
 msgstr "%s(r)entzako gehigarria"
 
-#: src/bz-addons-dialog.c:360 src/bz-full-view.c:590
+#: src/bz-addons-dialog.c:345 src/bz-full-view.c:608
 msgid "Show Less"
 msgstr "Gutxiago erakutsi"
 
-#: src/bz-addons-dialog.c:360 src/bz-full-view.c:590 src/bz-section-view.blp:72
+#: src/bz-addons-dialog.c:345 src/bz-full-view.c:608 src/bz-section-view.blp:72
 msgid "Show More"
 msgstr "Gehiago erakutsi"
 
-#: src/bz-addons-dialog.c:410
+#: src/bz-addons-dialog.c:395
 msgid "Download Stats"
 msgstr "Deskargen estatistikak"
 
 #: src/bz-age-rating-dialog.blp:7 src/bz-age-rating-dialog.blp:31
-#: src/bz-age-rating-dialog.c:737 src/context-tile-callbacks.c:187
-#: src/context-tile-callbacks.c:194
+#: src/bz-age-rating-dialog.c:737 src/context-tile-callbacks.c:194
+#: src/context-tile-callbacks.c:201
 msgid "Age Rating"
 msgstr "Adin balorazioa"
 
@@ -485,7 +501,7 @@ msgid "Violence"
 msgstr "Indarkeria"
 
 #. Translators: Age rating format, e.g. "12+" for ages 12 and up
-#: src/bz-age-rating-dialog.c:686 src/context-tile-callbacks.c:177
+#: src/bz-age-rating-dialog.c:686 src/context-tile-callbacks.c:184
 #, c-format
 msgid "%d+"
 msgstr "%d+"
@@ -535,129 +551,129 @@ msgstr "%s egokia da %s urte bitartekoentzako"
 msgid "%s • %s"
 msgstr "%s • %s"
 
-#: src/bz-app-permissions.c:160
+#: src/bz-app-permissions.c:175
 #, c-format
 msgid "System folder %s"
 msgstr "%s sistemako karpeta"
 
-#: src/bz-app-permissions.c:162
+#: src/bz-app-permissions.c:177
 #, c-format
 msgid "Home subfolder %s"
 msgstr "Karpeta nagusiko %s azpikarpeta"
 
-#: src/bz-app-permissions.c:164
+#: src/bz-app-permissions.c:179
 msgid "Host system folders"
 msgstr "Ostalari sistemako karpetak"
 
-#: src/bz-app-permissions.c:166
+#: src/bz-app-permissions.c:181
 msgid "Host system configuration from /etc"
 msgstr "Ostalari sistemako konfigurazioa /etc direktoriotik"
 
-#: src/bz-app-permissions.c:169
+#: src/bz-app-permissions.c:184
 #, c-format
 msgid "Desktop subfolder %s"
 msgstr "Mahaigaineko %s azpikarpeta"
 
-#: src/bz-app-permissions.c:170
+#: src/bz-app-permissions.c:185
 msgid "Desktop folder"
 msgstr "Mahaigaina karpeta"
 
-#: src/bz-app-permissions.c:173
+#: src/bz-app-permissions.c:188
 #, c-format
 msgid "Documents subfolder %s"
 msgstr "Dokumentuetako %s azpikarpeta"
 
-#: src/bz-app-permissions.c:174
+#: src/bz-app-permissions.c:189
 msgid "Documents folder"
 msgstr "Dokumentuak karpeta"
 
-#: src/bz-app-permissions.c:177
+#: src/bz-app-permissions.c:192
 #, c-format
 msgid "Music subfolder %s"
 msgstr "Musikako %s azpikarpeta"
 
-#: src/bz-app-permissions.c:178
+#: src/bz-app-permissions.c:193
 msgid "Music folder"
 msgstr "Musika karpeta"
 
-#: src/bz-app-permissions.c:181
+#: src/bz-app-permissions.c:196
 #, c-format
 msgid "Pictures subfolder %s"
 msgstr "Irudietako %s azpikarpeta"
 
-#: src/bz-app-permissions.c:182
+#: src/bz-app-permissions.c:197
 msgid "Pictures folder"
 msgstr "Irudiak karpeta"
 
-#: src/bz-app-permissions.c:185
+#: src/bz-app-permissions.c:200
 #, c-format
 msgid "Public Share subfolder %s"
 msgstr "Publikoki partekatutako %s azpikarpeta"
 
-#: src/bz-app-permissions.c:186
+#: src/bz-app-permissions.c:201
 msgid "Public Share folder"
 msgstr "Publikoa karpeta"
 
-#: src/bz-app-permissions.c:189
+#: src/bz-app-permissions.c:204
 #, c-format
 msgid "Videos subfolder %s"
 msgstr "Bideoetako %s azpikarpeta"
 
-#: src/bz-app-permissions.c:190
+#: src/bz-app-permissions.c:205
 msgid "Videos folder"
 msgstr "Bideoak karpeta"
 
-#: src/bz-app-permissions.c:193
+#: src/bz-app-permissions.c:208
 #, c-format
 msgid "Templates subfolder %s"
 msgstr "Txantiloietako %s azpikarpeta"
 
-#: src/bz-app-permissions.c:194
+#: src/bz-app-permissions.c:209
 msgid "Templates folder"
 msgstr "Txantiloiak karpeta"
 
-#: src/bz-app-permissions.c:197
+#: src/bz-app-permissions.c:212
 #, c-format
 msgid "User cache subfolder %s"
 msgstr "Erabiltzailearen cacheko %s azpikarpeta"
 
-#: src/bz-app-permissions.c:198
+#: src/bz-app-permissions.c:213
 msgid "User cache folder"
 msgstr "Erabiltzailearen cache karpeta"
 
-#: src/bz-app-permissions.c:201
+#: src/bz-app-permissions.c:216
 #, c-format
 msgid "User configuration subfolder %s"
 msgstr "Erabiltzailearen konfigurazioko %s azpikarpeta"
 
-#: src/bz-app-permissions.c:202
+#: src/bz-app-permissions.c:217
 msgid "User configuration folder"
 msgstr "Erabiltzailearen konfigurazio karpeta"
 
-#: src/bz-app-permissions.c:205
+#: src/bz-app-permissions.c:220
 #, c-format
 msgid "User data subfolder %s"
 msgstr "Erabiltzailearen datuetako %s azpikarpeta"
 
-#: src/bz-app-permissions.c:206
+#: src/bz-app-permissions.c:221
 msgid "User data folder"
 msgstr "Erabiltzailearen datuen karpeta"
 
-#: src/bz-app-permissions.c:209
+#: src/bz-app-permissions.c:224
 #, c-format
 msgid "User runtime subfolder %s"
 msgstr "Erabiltzailearen exekuzio-inguruneko %s azpikarpeta"
 
-#: src/bz-app-permissions.c:210
+#: src/bz-app-permissions.c:225
 msgid "User runtime folder"
 msgstr "Erabiltzailearen exekuzio-ingurune karpeta"
 
-#: src/bz-app-permissions.c:212
+#: src/bz-app-permissions.c:227
 #, c-format
 msgid "Filesystem access to %s"
 msgstr "Fitxategi-sisteman sarbidea %s karpetara"
 
-#: src/bz-app-permissions.c:214
+#: src/bz-app-permissions.c:229
 msgid "Unknown filesystem path"
 msgstr "Fitxategi-sistemako bide ezezaguna"
 
@@ -677,27 +693,27 @@ msgstr "Internetetik deskargatu beharrekoaren tamaina"
 msgid "Size on Disk"
 msgstr "Diskoan hartzen duen tamaina"
 
-#: src/bz-app-size-dialog.blp:203
+#: src/bz-app-size-dialog.blp:202
 msgid "Open user data folder"
 msgstr "Ireki erabiltzaile-datuen karpeta"
 
-#: src/bz-app-size-dialog.blp:213
+#: src/bz-app-size-dialog.blp:212
 msgid "Your User Data"
 msgstr "Zure erabiltzaile-datuak"
 
-#: src/bz-app-size-dialog.blp:214
+#: src/bz-app-size-dialog.blp:213
 msgid "Caches, settings, and other app data"
 msgstr "Cachea, ezarpenak eta aplikazioaren bestelako datuak"
 
-#: src/bz-app-size-dialog.blp:234
+#: src/bz-app-size-dialog.blp:233
 msgid "Cache"
 msgstr "Cachea"
 
-#: src/bz-app-size-dialog.blp:235
+#: src/bz-app-size-dialog.blp:234
 msgid "Temporary cached data"
 msgstr "Aldi baterako cacheratutako datuak"
 
-#: src/bz-app-size-dialog.blp:247
+#: src/bz-app-size-dialog.blp:246
 msgid "Clear Cache"
 msgstr "Garbitu cachea"
 
@@ -709,9 +725,9 @@ msgstr "Instalatutako exekuzio-ingurunearen tamaina"
 msgid "Runtime Download Size"
 msgstr "Exekuzio-ingurunearen deskarga tamaina"
 
-#: src/bz-app-size-dialog.c:111 src/bz-bundle-install-dialog.c:185
-#: src/context-tile-callbacks.c:104 src/context-tile-callbacks.c:394
-#: src/context-tile-callbacks.c:416
+#: src/bz-app-size-dialog.c:111 src/bz-bundle-install-dialog.c:183
+#: src/context-tile-callbacks.c:104 src/context-tile-callbacks.c:401
+#: src/context-tile-callbacks.c:423
 msgid "N/A"
 msgstr "E/E"
 
@@ -719,81 +735,33 @@ msgstr "E/E"
 msgid "Storage"
 msgstr "Biltegia"
 
-#: src/bz-app-tile.blp:56 src/bz-developer-badge.c:98
-#: src/bz-rich-app-tile.blp:106 src/bz-rich-app-tile.c:443
+#: src/bz-app-tile.blp:55 src/bz-developer-badge.c:98
+#: src/bz-rich-app-tile.blp:106 src/bz-rich-app-tile.c:448
 msgid "Verified"
 msgstr "Egiaztatua"
 
-#. Translators: As in 'The app is installed'.
-#: src/bz-app-tile.blp:87 src/bz-releases-list.c:206
-#: src/context-tile-callbacks.c:136
-msgid "Installed"
-msgstr "Instalatua"
-
 #. Translators: Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
-#: src/bz-application.c:753
+#: src/bz-application.c:900
 msgid "translator-credits"
 msgstr "Ibai Oihanguren Sala"
 
-#: src/bz-application.c:763
+#: src/bz-application.c:910
 msgid "Special Thanks"
 msgstr "Eskerrak"
 
-#: src/bz-application.c:821
+#: src/bz-application.c:980
 msgid "Logged Out Successfully!"
 msgstr "Behar bezala amaitu da saioa!"
 
-#: src/bz-application.c:1028
-msgid "Ubuntu Troubles!"
-msgstr "Arazoak Ubuntun!"
-
-#: src/bz-application.c:1031
-msgid ""
-"Ubuntu 25.10 and newer have messed up default security rules, making it "
-"<b>impossible to install apps</b> from the Flatpak version of Bazaar, please "
-"just use the normal package for now by using\n"
-"\n"
-"<tt>sudo apt install bazaar</tt>\n"
-"\n"
-"You can then remove this Flatpak version with\n"
-"\n"
-"<tt>flatpak uninstall io.github.kolunmi.Bazaar</tt>"
-msgstr "Ubunturen 25.10 bertsioak eta berriagoek segurtasun-arau lehenentsiak nahastu dituzte, Bazaarren Flatpak bertsioa erabiliz <b>aplikazioak instalatzea ezinezko</b> bihurtuz. Oraingoz, erabili pakete arrunta honakoa exekutatuz:\n"
-"\n"
-"<tt>sudo apt install bazaar</tt>\n"
-"\n"
-"Flatpak bertsio hau ezaba dezakezu honakoa exekutatuz:\n"
-"\n"
-"<tt>flatpak uninstall io.github.kolunmi.Bazaar</tt>"
-
-#: src/bz-application.c:1037
-msgid "Continue Anyway"
-msgstr "Jarraitu halere"
-
-#: src/bz-application.c:1053
+#: src/bz-application.c:1153
 msgid "Performing setup…"
 msgstr "Konfigurazioa osatzen…"
 
-#: src/bz-application.c:1152
-msgid "Set Up System Flathub?"
-msgstr "Sistemako Flathub konfiguratu?"
-
-#: src/bz-application.c:1155
-msgid ""
-"The system Flathub remote is not set up. Bazaar requires Flathub to be "
-"configured on the system Flatpak installation to browse and install "
-"applications.\n"
-"\n"
-"You can still use Bazaar to browse and remove already installed apps."
-msgstr "Sistemako Flathub urruneko biltegia ez dago konfiguratuta. Bazaar erabilita aplikazioak arakatu eta instalatzeko, Flathub konfiguratuta egon behar da sistemako Flatpak instalazioan.\n"
-"\n"
-"Bestela, Bazaar soilik instalatutako aplikazioak nabigatu eta kentzeko erabili ahalko duzu."
-
-#: src/bz-application.c:1162
+#: src/bz-application.c:1195
 msgid "Set Up Flathub?"
 msgstr "Flathub konfiguratu?"
 
-#: src/bz-application.c:1165
+#: src/bz-application.c:1198
 msgid ""
 "Flathub is not set up on this system. You will not be able to browse and "
 "install applications in Bazaar if its unavailable.\n"
@@ -803,77 +771,71 @@ msgstr "Flathub ez dago sisteman konfiguratuta. Ezin izango dituzu aplikazioak n
 "\n"
 "Bazaar dagoeneko instalatutako aplikazioak nabigatu eta kentzeko erabili ahalko duzu."
 
-#: src/bz-application.c:1171
+#: src/bz-application.c:1203
 msgid "Later"
 msgstr "Geroago"
 
-#: src/bz-application.c:1172
+#: src/bz-application.c:1204
 msgid "Set Up Flathub"
 msgstr "Konfiguratu Flathub"
 
-#: src/bz-application.c:1703
+#: src/bz-application.c:1844
 msgid "A backend error occurred"
 msgstr "Backendeko errorea gertatu da"
 
-#: src/bz-application.c:1911 src/bz-application.c:4185
+#: src/bz-application.c:2051 src/bz-application.c:4506
 msgid "Refreshing…"
 msgstr "Freskatzen…"
 
-#: src/bz-application.c:2070
+#: src/bz-application.c:2217
 #, c-format
 msgid "Loading %d apps…"
 msgstr "%d aplikazioak kargatzen…"
 
-#: src/bz-application.c:2123 src/bz-application.c:2197
+#: src/bz-application.c:2278 src/bz-application.c:2355
 msgid "Failed to open file"
 msgstr "Ezin izan da fitxategia ireki"
 
-#: src/bz-application.c:2211
+#: src/bz-application.c:2369
 msgid "Failed to load metainfo"
 msgstr "Ezin izan da meta informazioa kargatu"
 
-#: src/bz-application.c:2305
+#: src/bz-application.c:2495
 msgid "An initialization error occurred"
 msgstr "Hasieratze-errore bat gertatu da"
 
-#: src/bz-application.c:2701
+#: src/bz-application.c:2936
 msgid "Checking for updates…"
 msgstr "Eguneratzeak bilatzen…"
 
-#: src/bz-application.c:2757
+#: src/bz-application.c:3051
 msgid "Failed to check for updates"
 msgstr "Ezin izan dira eguneratzeak bilatu"
 
-#: src/bz-application.c:3953
-msgid "Malformed Link"
-msgstr "Gaizki eratutako esteka"
-
-#: src/bz-application.c:3954
-msgid ""
-"The link used to open this app has incorrect capitalization and may stop "
-"working in the future.\n"
-"\n"
-"This is most likely caused by KRunner sending incorrect app IDs"
-msgstr "Aplikazio hau irekitzeko erabilitako estekak maiuskulen okerreko erabilera dauka, eta baliteke noizbait funtzionatzeari uztea.\n"
-"\n"
-"Seguruenera hau KRunner-ek okerreko aplikazio IDak bidaltzen dituelako izango da."
-
-#: src/bz-application.c:3962
+#: src/bz-application.c:4275
 msgid "Could not find app"
 msgstr "Ez da aplikazioa aurkitu"
 
-#: src/bz-application.c:4182
+#: src/bz-application.c:4501
 #, c-format
 msgid "Loading %d app…"
 msgid_plural "Loading %d apps…"
 msgstr[0] "Aplikazio %d kargatzen…"
 msgstr[1] "%d aplikazio kargatzen…"
 
-#: src/bz-application.c:4187
+#: src/bz-application.c:4508
 msgid "Writing to cache…"
 msgstr "Cachean idazten…"
 
-#: src/bz-apps-page.blp:97
+#: src/bz-application.c:4542
+msgid "Removing remote…"
+msgstr "Urrunekoak kentzen…"
+
+#: src/bz-application.c:4559
+msgid "Could not remove remote"
+msgstr "Ezin izan da urrunekoa kendu"
+
+#: src/bz-apps-page.blp:97 src/bz-full-view.c:214
 msgid "Show All"
 msgstr "Erakutsi dena"
 
@@ -882,7 +844,7 @@ msgstr "Erakutsi dena"
 msgid "All \"%s\""
 msgstr "\"%s\" aplikazio guztiak"
 
-#: src/bz-apps-page.c:462 src/bz-subcategory-list.c:89
+#: src/bz-apps-page.c:462 src/bz-subcategory-list.c:88
 #, c-format
 msgid "%d Applications"
 msgstr "%d aplikazio"
@@ -891,7 +853,46 @@ msgstr "%d aplikazio"
 msgid "Failed to Load Article"
 msgstr "Ezin izan da artikulua kargatu"
 
-#: src/bz-bundle-install-dialog.blp:21 src/bz-bundle-install-dialog.blp:27
+#: src/bz-bulk-install-dialog.c:88
+msgid "All apps are already installed"
+msgstr "Aplikazio guztiak instalatu dira dagoeneko"
+
+#: src/bz-bulk-install-dialog.c:90
+msgid "_OK"
+msgstr "_Ados"
+
+#: src/bz-bulk-install-dialog.c:106
+#, c-format
+msgid "Install %u App?"
+msgid_plural "Install %u Apps?"
+msgstr[0] "Aplikazioa instalatu?"
+msgstr[1] "%u aplikazioak instalatu?"
+
+#: src/bz-bulk-install-dialog.c:114
+msgid ""
+"The following will be installed. Additional shared components may also be "
+"installed"
+msgstr "Ondorengoa instalatuko da. Baliteke partekatutako osagai gehigarriak ere instalatzea."
+
+#: src/bz-bulk-install-dialog.c:115
+#, c-format
+msgid "%d addons will be installed."
+msgstr "%d gehigarri instalatuko dira."
+
+#: src/bz-bulk-install-dialog.c:116
+msgid "Additionally, addons will be installed."
+msgstr "Gainera, gehigarriak instalatuko dira."
+
+#: src/bz-bulk-install-dialog.c:117 src/bz-remotes-dialog.vala:179
+#: src/bz-transaction-dialog.c:199 src/bz-transaction-dialog.c:244
+msgid "_Cancel"
+msgstr "_Utzi"
+
+#: src/bz-bulk-install-dialog.c:118
+msgid "_Install All"
+msgstr "_Instalatu dena"
+
+#: src/bz-bundle-install-dialog.blp:20 src/bz-bundle-install-dialog.blp:26
 msgid "Bundle Installation"
 msgstr "Bildumaren instalazioa"
 
@@ -909,40 +910,61 @@ msgstr "Baliteke aplikazio hau instalatzeko software-iturri berri bat gehitu beh
 "\n"
 "Ez gehitu iturri hau ez bazaude bere fidagarritasunaz ziur."
 
-#: src/bz-bundle-install-dialog.blp:412
+#: src/bz-bundle-install-dialog.blp:414
 msgid "Successfully Installed!"
 msgstr "Behar bezala instalatu da!"
 
 #. TRANSLATORS: Button to launch an installed app
-#: src/bz-bundle-install-dialog.blp:438 src/bz-bundle-install-dialog.blp:524
-#: src/bz-rich-app-tile.blp:199 src/bz-transaction-tile.blp:300
+#: src/bz-bundle-install-dialog.blp:440 src/bz-bundle-install-dialog.blp:526
+#: src/bz-rich-app-tile.blp:199 src/bz-transaction-tile.blp:328
 msgid "Open"
 msgstr "Ireki"
 
-#: src/bz-bundle-install-dialog.blp:448 src/bz-bundle-install-dialog.blp:534
+#: src/bz-bundle-install-dialog.blp:450 src/bz-bundle-install-dialog.blp:536
 msgid "Show App Details"
 msgstr "Erakutsi aplikazioaren xehetasunak"
 
-#: src/bz-bundle-install-dialog.blp:499
+#: src/bz-bundle-install-dialog.blp:501
 msgid "Already Installed"
 msgstr "Dagoeneko instalatua"
 
-#: src/bz-bundle-install-dialog.blp:546
+#: src/bz-bundle-install-dialog.blp:548
 msgid "Installation Failed"
 msgstr "Instalazioak huts egin du"
 
-#: src/bz-bundle-install-dialog.c:168
+#: src/bz-bundle-install-dialog.c:166
 msgid "Unknown install size"
 msgstr "Instalazio tamaina ezezaguna"
 
-#: src/bz-bundle-install-dialog.c:171
+#: src/bz-bundle-install-dialog.c:169
 #, c-format
 msgid "About %s to install"
 msgstr "%s inguru instalatzeko"
 
-#: src/bz-bundle-install-dialog.c:214
+#: src/bz-bundle-install-dialog.c:212
 msgid "No special permissions"
 msgstr "Baimen berezirik ez"
+
+#: src/bz-cosmic-place-applet-dialog.vala:25
+msgid "Place Applet"
+msgstr "Kokatu miniaplikazioa"
+
+#: src/bz-cosmic-place-applet-dialog.vala:26
+msgid "Choose where to add this applet."
+msgstr "Aukeratu miniaplikazio hau non gehitu."
+
+#: src/bz-cosmic-place-applet-dialog.vala:29 src/bz-entry-group-util.c:80
+#: src/bz-rich-app-tile.blp:231
+msgid "Cancel"
+msgstr "Utzi"
+
+#: src/bz-cosmic-place-applet-dialog.vala:30
+msgid "Panel"
+msgstr "Panela"
+
+#: src/bz-cosmic-place-applet-dialog.vala:31
+msgid "Dock"
+msgstr "Atrakea"
 
 #: src/bz-curated-view.blp:27
 msgid "No Curation"
@@ -961,6 +983,23 @@ msgstr "Arakatu Flathub"
 #: src/bz-curated-view.blp:49
 msgid "Offline"
 msgstr "Lineaz kanpo"
+
+#. TRANSLATORS: accessible description of the installs graph, like "14 May to 31 Oct, highest on 30 Oct with 4,600"
+#: src/bz-data-graph.vala:44
+#, c-format
+msgid "%s to %s, highest on %s with %s"
+msgstr "%s(e)tik %s(e)ra, altuena %s(e)an: %s"
+
+#. Translators: K is the suffix for thousands
+#: src/bz-data-graph.vala:243 src/context-tile-callbacks.c:82
+#, c-format
+msgid "%.*fK"
+msgstr "%.*fK"
+
+#. TRANSLATORS: label prefix shown in graph tooltips, for example: "Installs: 42"
+#: src/bz-data-graph.vala:481
+msgid "Installs:"
+msgstr "Instalazioak:"
 
 #: src/bz-developer-badge.c:94 src/bz-developer-badge.c:98
 msgid "Not Verified"
@@ -1001,7 +1040,25 @@ msgstr "%1$s aplikazio IDaren jabetza %2$s erabiliz egiaztatu da."
 msgid "The ownership of the %s app ID has been verified."
 msgstr "%s aplikazio IDaren jabetza egiaztatua izan da."
 
-#: src/bz-donations-dialog.blp:7
+#. Translators: A row of the install statistics, for example: Fedora, 28%
+#: src/bz-distro-chart.vala:40
+#, c-format
+msgid "%s, %s"
+msgstr "%s, %s"
+
+#. Translators: Shown for values smaller than 1 percent
+#: src/bz-distro-chart.vala:161
+msgid "<1%"
+msgstr "<1%"
+
+#. Translators: A percentage, for example: 42%
+#: src/bz-distro-chart.vala:163
+#, c-format
+msgid "%.0f%%"
+msgstr "%.0f%%"
+
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-donations-dialog.blp:8
 msgid "Bazaar Release"
 msgstr "Bazaar argitalpena"
 
@@ -1013,24 +1070,26 @@ msgstr "Bertsio-ohar osoak"
 msgid "This release was made possible by users like you!"
 msgstr "Bertsio hau zu moduko erabiltzaileei esker sortu da!"
 
-#: src/bz-donations-dialog.blp:121
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-donations-dialog.blp:122
 msgid ""
 "I love making Bazaar, but I cannot do it alone. Help support further "
 "development by donating on Ko-Fi."
 msgstr "Maite dut Bazaar garatzea, baina ezin dut lan hau bakarrik egin. Lagundu aplikazioaren garapena Ko-Fi erabilita dohaintza bat eginez."
 
-#: src/bz-donations-dialog.blp:136
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-donations-dialog.blp:137
 msgid "Donate to Bazaar"
 msgstr "Lagundu Bazaar diruz"
 
 #. Translators: the %s format specifier will be something along the lines of "0.7.6" etc
-#: src/bz-donations-dialog.c:228
+#: src/bz-donations-dialog.c:227
 #, c-format
 msgid "What's New in %s?"
 msgstr "Zer berri %s bertsioan?"
 
 #. Translators: this is a release date label, like "Released February 9, 2026"
-#: src/bz-donations-dialog.c:244
+#: src/bz-donations-dialog.c:243
 msgid "Released %B %-e, %Y"
 msgstr "%Y(e)ko %Bren %-e(e)an argitaratua"
 
@@ -1044,24 +1103,8 @@ msgid ""
 "to proceed with?"
 msgstr "Aplikazio honen hainbat bertsio dituzu instalatuta. Zeinekin egin nahi duzu aurrera?"
 
-#: src/bz-entry-group-util.c:80 src/bz-rich-app-tile.blp:233
-msgid "Cancel"
-msgstr "Utzi"
-
-#: src/bz-entry-selection-row.blp:17
-msgid "For This User Only"
-msgstr "Erabiltzaile honentzat soilik"
-
-#: src/bz-entry-selection-row.c:112
-msgid "this user"
-msgstr "erabiltzaile hau"
-
-#: src/bz-entry-selection-row.c:112
-msgid "all users"
-msgstr "erabiltzaile guztiak"
-
 #: src/bz-error-dialog.blp:36 src/bz-safety-dialog.blp:100 src/error.c:69
-#: src/error.c:88
+#: src/error.c:88 src/update-worker.c:495
 msgid "Details"
 msgstr "Xehetasunak"
 
@@ -1070,48 +1113,48 @@ msgstr "Xehetasunak"
 msgid "Copy"
 msgstr "Kopiatu"
 
-#: src/bz-error-dialog.c:56 src/bz-screenshot-page.c:461
-#: src/bz-share-list.c:364
+#: src/bz-error-dialog.c:56 src/bz-screenshot-page.vala:532
+#: src/bz-share-list.vala:58
 msgid "Copied!"
 msgstr "Kopiatuta!"
 
-#: src/bz-favorite-button.blp:14
+#: src/bz-favorite-button.blp:13
 msgid "Favorite Count"
 msgstr "Gogokoen kopurua"
 
-#: src/bz-favorite-button.c:388
+#: src/bz-favorite-button.c:391
 msgid "Failed to update favorite"
 msgstr "Huts egin du gogokoa eguneratzeak"
 
-#: src/bz-favorite-button.c:434
+#: src/bz-favorite-button.c:438
 msgid "Log in with Flathub to manage favorites"
 msgstr "Hasi saioa Flathub-ekin gogokoak kudeatzeko"
 
-#: src/bz-favorite-button.c:440
+#: src/bz-favorite-button.c:444
 msgid "Log In"
 msgstr "Hasi saioa"
 
-#: src/bz-favorites-page.blp:5 src/bz-window.blp:345
+#: src/bz-favorites-page.blp:5 src/bz-window.blp:327
 msgid "Favorites"
 msgstr "Gogokoak"
 
-#: src/bz-favorites-page.blp:17 src/bz-section-view.blp:87
+#: src/bz-favorites-page.blp:16 src/bz-section-view.blp:87
 msgid "Install All"
 msgstr "Instalatu dena"
 
-#: src/bz-favorites-page.blp:47
+#: src/bz-favorites-page.blp:46
 msgid "No Favorites"
 msgstr "Gogokorik ez"
 
-#: src/bz-favorites-page.blp:48
+#: src/bz-favorites-page.blp:47
 msgid "Applications you mark as favorite will appear here"
 msgstr "Gogoko gisa markatzen dituzun aplikazioak hemen azalduko dira"
 
-#: src/bz-favorites-tile.blp:60
+#: src/bz-favorites-tile.blp:57
 msgid "Support This Application"
 msgstr "Babestu aplikazio hau"
 
-#: src/bz-favorites-tile.blp:109
+#: src/bz-favorites-tile.blp:104
 msgid "Remove From Favorites"
 msgstr "Kendu gogokoetatik"
 
@@ -1119,11 +1162,11 @@ msgstr "Kendu gogokoetatik"
 msgid "Failed to remove favorite"
 msgstr "Huts egin du gogokoa kentzeak"
 
-#: src/bz-featured-carousel.blp:32
+#: src/bz-featured-carousel.blp:33
 msgid "Previous"
 msgstr "Aurrekoa"
 
-#: src/bz-featured-carousel.blp:55
+#: src/bz-featured-carousel.blp:57
 msgid "Next"
 msgstr "Hurrengoa"
 
@@ -1343,7 +1386,7 @@ msgstr "Sistema aplikazio gehiago"
 msgid "Utilities"
 msgstr "Tresnak"
 
-#: src/bz-flathub-category.c:143 src/bz-flathub-page.blp:436
+#: src/bz-flathub-category.c:143 src/bz-flathub-page.blp:434
 msgid "Tools"
 msgstr "Tresnak"
 
@@ -1351,8 +1394,8 @@ msgstr "Tresnak"
 msgid "More Utilities"
 msgstr "Tresna gehiago"
 
-#: src/bz-flathub-category.c:144 src/bz-flathub-page.blp:111
-#: src/bz-flathub-page.blp:143
+#: src/bz-flathub-category.c:144 src/bz-flathub-page.blp:106
+#: src/bz-flathub-page.blp:138
 msgid "Trending"
 msgstr "Pil-pilean"
 
@@ -1360,8 +1403,8 @@ msgstr "Pil-pilean"
 msgid "More Trending"
 msgstr "Pil-pilean dauden aplikazio gehiago"
 
-#: src/bz-flathub-category.c:145 src/bz-flathub-page.blp:117
-#: src/bz-flathub-page.blp:176
+#: src/bz-flathub-category.c:145 src/bz-flathub-page.blp:112
+#: src/bz-flathub-page.blp:173
 msgid "Popular"
 msgstr "Ezagunak"
 
@@ -1369,11 +1412,11 @@ msgstr "Ezagunak"
 msgid "More Popular"
 msgstr "Aplikazio ezagun gehiago"
 
-#: src/bz-flathub-category.c:146 src/bz-flathub-page.blp:165
+#: src/bz-flathub-category.c:146 src/bz-flathub-page.blp:161
 msgid "Recently Added"
 msgstr "Azkena gehituak"
 
-#: src/bz-flathub-category.c:146 src/bz-flathub-page.blp:123
+#: src/bz-flathub-category.c:146 src/bz-flathub-page.blp:118
 msgid "New"
 msgstr "Berriak"
 
@@ -1381,11 +1424,11 @@ msgstr "Berriak"
 msgid "More New"
 msgstr "Aplikazio berri gehiago"
 
-#: src/bz-flathub-category.c:147 src/bz-flathub-page.blp:154
+#: src/bz-flathub-category.c:147 src/bz-flathub-page.blp:149
 msgid "Recently Updated"
 msgstr "Berriki eguneratuak"
 
-#: src/bz-flathub-category.c:147 src/bz-flathub-page.blp:129
+#: src/bz-flathub-category.c:147 src/bz-flathub-page.blp:124
 msgid "Updated"
 msgstr "Eguneratuak"
 
@@ -1417,139 +1460,151 @@ msgstr "KDE aplikazioak"
 msgid "More KDE Apps"
 msgstr "KDE aplikazio gehiago"
 
-#: src/bz-flathub-category.c:151 src/bz-flathub-page.blp:418
+#: src/bz-flathub-category.c:151
+msgid "Made for COSMIC™"
+msgstr "COSMIC™-erako egina"
+
+#: src/bz-flathub-category.c:151
+msgid "For COSMIC™"
+msgstr "COSMIC™-erako"
+
+#: src/bz-flathub-category.c:151
+msgid "More COSMIC Apps"
+msgstr "COSMIC aplikazio gehiago"
+
+#: src/bz-flathub-category.c:152 src/bz-flathub-page.blp:416
 msgid "Games"
 msgstr "Jokoak"
 
-#: src/bz-flathub-category.c:151 src/bz-flathub-page.blp:475
+#: src/bz-flathub-category.c:152 src/bz-flathub-page.blp:461
 msgid "More Games"
 msgstr "Joko gehiago"
 
-#: src/bz-flathub-category.c:152 src/bz-flathub-page.blp:424
+#: src/bz-flathub-category.c:153 src/bz-flathub-page.blp:422
 msgid "Emulators"
 msgstr "Emulatzaileak"
 
-#: src/bz-flathub-category.c:152
+#: src/bz-flathub-category.c:153
 msgid "More Emulators"
 msgstr "Emulatzaile gehiago"
 
-#: src/bz-flathub-category.c:153 src/bz-flathub-page.blp:430
+#: src/bz-flathub-category.c:154 src/bz-flathub-page.blp:428
 msgid "Launchers"
 msgstr "Abiarazleak"
 
-#: src/bz-flathub-category.c:153
+#: src/bz-flathub-category.c:154
 msgid "More Game Launchers"
 msgstr "Joko-abiarazle gehiago"
 
-#: src/bz-flathub-category.c:154
+#: src/bz-flathub-category.c:155
 msgid "Game Tools"
 msgstr "Joko-tresnak"
 
-#: src/bz-flathub-category.c:154
+#: src/bz-flathub-category.c:155
 msgid "More Game Tools"
 msgstr "Joko-tresna gehiago"
 
-#: src/bz-flathub-curated-section.c:65
+#: src/bz-flathub-curated-section.vala:41
 msgid "New Year, New Workflows"
 msgstr "Urte berria, laneko fluxu berriak"
 
-#: src/bz-flathub-curated-section.c:65
+#: src/bz-flathub-curated-section.vala:41
 msgid "Apps to take notes, track tasks, and make plans"
 msgstr "Oharrak hartzeko, zereginen jarraipena egiteko eta planak antolatzeko aplikazioak"
 
-#: src/bz-flathub-curated-section.c:66
+#: src/bz-flathub-curated-section.vala:42
 msgid "Staff Picks"
 msgstr "Hautatuak"
 
-#: src/bz-flathub-curated-section.c:66
+#: src/bz-flathub-curated-section.vala:42
 msgid "Apps we love right now"
 msgstr "Momentu honetan oso gustuko ditugunak"
 
-#: src/bz-flathub-curated-section.c:67
+#: src/bz-flathub-curated-section.vala:43
 msgid "Get Creative"
 msgstr "Izan sortzaile"
 
-#: src/bz-flathub-curated-section.c:67
+#: src/bz-flathub-curated-section.vala:43
 msgid "Essential apps for drawing, editing photos, and digital design"
 msgstr "Marrazteko, argazkiak editatzeko eta disenuak sortzeko funtsezko aplikazioak"
 
-#: src/bz-flathub-curated-section.c:68
+#: src/bz-flathub-curated-section.vala:44
 msgid "Build Native Apps"
 msgstr "Eraiki berariazko aplikazioak"
 
-#: src/bz-flathub-curated-section.c:68
+#: src/bz-flathub-curated-section.vala:44
 msgid "Develop apps that feel at home on your system"
 msgstr "Garatu zure sistemaren baitan etxean bezala sentituko diren aplikazioak"
 
-#: src/bz-flathub-curated-section.c:69
+#: src/bz-flathub-curated-section.vala:45
 msgid "Stay in Touch"
 msgstr "Hitz egin jendearekin"
 
-#: src/bz-flathub-curated-section.c:69
+#: src/bz-flathub-curated-section.vala:45
 msgid "Essential collaboration and communication apps"
 msgstr "Lankidetza eta komunikaziorako funtsezko aplikazioak"
 
-#: src/bz-flathub-curated-section.c:70
+#: src/bz-flathub-curated-section.vala:46
 msgid "Ready for Vacations"
 msgstr "Prest oporretarako"
 
-#: src/bz-flathub-curated-section.c:70
+#: src/bz-flathub-curated-section.vala:46
 msgid "Maps, transit, weather, and trip planning apps"
 msgstr "Mapak, garraioa, eguraldia eta bidaiak planifikatzeko aplikazioak"
 
-#: src/bz-flathub-curated-section.c:71
+#: src/bz-flathub-curated-section.vala:47
 msgid "Smarter Every Day"
 msgstr "Azkarrago (bi zentzuetan) egunero"
 
-#: src/bz-flathub-curated-section.c:71
+#: src/bz-flathub-curated-section.vala:47
 msgid "Apps to help you study, research, and write"
 msgstr "Ikasi, ikertu eta idazten laguntzeko aplikazioak"
 
-#: src/bz-flathub-curated-section.c:72
+#: src/bz-flathub-curated-section.vala:48
 msgid "Get Cozy"
 msgstr "Jarri eroso"
 
-#: src/bz-flathub-curated-section.c:72
+#: src/bz-flathub-curated-section.vala:48
 msgid "Great apps for reading, watching movies, and playing games"
 msgstr "Irakurtzeko, filmak ikusteko eta jokoetan aritzeko aplikazioak"
 
-#: src/bz-flathub-curated-section.c:73
+#: src/bz-flathub-curated-section.vala:49
 msgid "Web Developer Essentials"
 msgstr "Web-garatzaileentzako funtsezkoak"
 
-#: src/bz-flathub-curated-section.c:73
+#: src/bz-flathub-curated-section.vala:49
 msgid "Making websites is more fun with these apps"
 msgstr "Webguneak sortzea dibertigarriagoa da app hauekin"
 
-#: src/bz-flathub-curated-section.c:74
+#: src/bz-flathub-curated-section.vala:50
 msgid "Take Better Notes"
 msgstr "Hartu oharrak hobeto"
 
-#: src/bz-flathub-curated-section.c:74
+#: src/bz-flathub-curated-section.vala:50
 msgid "Find your new favorite note taking tool"
 msgstr "Aurkitu oharrak idazteko zure aplikazko gogokoena izango dena"
 
-#: src/bz-flathub-curated-section.c:75
+#: src/bz-flathub-curated-section.vala:51
 msgid "Get Focused"
 msgstr "Zentratu lanean"
 
-#: src/bz-flathub-curated-section.c:75
+#: src/bz-flathub-curated-section.vala:51
 msgid "Great apps for task management"
 msgstr "Zereginak kudeatzeko aplikazioak"
 
-#: src/bz-flathub-curated-section.c:76
+#: src/bz-flathub-curated-section.vala:52
 msgid "Make Some Noise"
 msgstr "Egin zarata"
 
-#: src/bz-flathub-curated-section.c:76
+#: src/bz-flathub-curated-section.vala:52
 msgid "Apps for creating and producing music"
 msgstr "Musika sortu eta ekoizteko aplikazioak"
 
-#: src/bz-flathub-curated-section.c:77
+#: src/bz-flathub-curated-section.vala:53
 msgid "Get To Work"
 msgstr "Itzuli lanera"
 
-#: src/bz-flathub-curated-section.c:77
+#: src/bz-flathub-curated-section.vala:53
 msgid "Essential office apps"
 msgstr "Bulegorako funtsezko aplikazioak"
 
@@ -1577,74 +1632,66 @@ msgstr "Bilatu aplikazioak"
 msgid "Reconnect"
 msgstr "Birkonektatu"
 
-#: src/bz-flathub-page.blp:204
+#: src/bz-flathub-page.blp:207
 msgid "App of the Day"
 msgstr "Eguneko aplikazioa"
 
-#: src/bz-flathub-page.blp:267
+#: src/bz-flathub-page.blp:272
 msgid "On the Go"
 msgstr "Aldean"
 
-#: src/bz-flathub-page.blp:279
+#: src/bz-flathub-page.blp:284
 msgid "Apps for your Linux phones and tablets"
 msgstr "Linux mugikor eta tabletentzako aplikazioak"
 
-#: src/bz-flathub-page.blp:290 src/bz-flathub-page.blp:322
+#: src/bz-flathub-page.blp:295 src/bz-flathub-page.blp:318
 msgid "More Mobile Apps"
 msgstr "Aplikazio mugikor gehiago"
 
-#: src/bz-flathub-page.blp:380
+#: src/bz-flathub-page.blp:378
 msgid "We​ ♥​ Games"
 msgstr "Guk ere ♥​ ditugu jokoak"
 
-#: src/bz-flathub-page.blp:393
+#: src/bz-flathub-page.blp:391
 msgid "Games and apps to run your favorite titles"
 msgstr "Gogokoen dituzun jokoak eta hauentzako aplikazioak"
 
-#: src/bz-full-view.blp:33
-msgid "No Results"
-msgstr "Emaitzarik ez"
-
-#: src/bz-full-view.blp:34
-msgid "Try a different search query"
-msgstr "Saiatu beste bilaketa batekin"
-
-#: src/bz-full-view.blp:103
+#: src/bz-full-view.blp:94
 msgid ""
 "This is a local preview, some details may differ from the published listing"
 msgstr "Hau tokiko aurrebista da, baliteke xehetasun batzuk argitaratutako zerrendarekin bat ez etortzea"
 
-#: src/bz-full-view.blp:106
+#: src/bz-full-view.blp:97
 msgid "Preview Store Appearance"
 msgstr "Aurreikusi biltegiaren itxura"
 
-#: src/bz-full-view.blp:233
+#: src/bz-full-view.blp:223
 msgid "_Support"
 msgstr "_Babestu"
 
-#: src/bz-full-view.blp:458
+#: src/bz-full-view.blp:452
 msgid ""
 "This app uses a runtime that no longer receives updates or security fixes. "
 "It may become unsafe to use."
 msgstr "Aplikazio honek eguneratzerik edo segurtasun-konponketarik jasotzen ez duen exekuzio-ingurune bat darabil. Baliteke berau erabiltzea ez izatea segurua."
 
-#: src/bz-full-view.blp:536
+#: src/bz-full-view.blp:530
 msgid "Trash Data"
 msgstr "Bota datuak zakarrontzira"
 
-#: src/bz-full-view.blp:599
+#: src/bz-full-view.blp:627
 msgid "Add-ons"
 msgstr "Gehigarriak"
 
-#: src/bz-full-view.blp:634
+#: src/bz-full-view.blp:662
 msgid "More Add-Ons"
 msgstr "Gehigarri gehiago"
 
-#: src/bz-full-view.blp:645
+#: src/bz-full-view.blp:673
 msgid "Links"
 msgstr "Estekak"
 
-#: src/bz-full-view.blp:676
+#: src/bz-full-view.blp:704
 msgid "Similar Apps"
 msgstr "Antzeko aplikazioak"
 
@@ -1665,40 +1712,36 @@ msgid ""
 msgstr "Aplikazio honek lizentzia pribatiboa dauka, eta ondorioz, bere iturburu kodea pribatuki garatzen da eta ezin du hirugarren independente batek auditatu."
 
 #: src/bz-full-view.c:207
-msgid "More Apps"
-msgstr "Aplikazio gehiago"
+msgid "Other Apps From This Developer"
+msgstr "Garatzailearen beste aplikazio batzuk"
 
 #: src/bz-full-view.c:208
 #, c-format
-msgid "More Apps by %s"
-msgstr "%s(r)en aplikazio gehiago"
+msgid "Other Apps From %s"
+msgstr "%s garatzailearen beste aplikazio batzuk"
 
-#: src/bz-full-view.c:215
-msgid "Other Apps by this Developer"
-msgstr "Garatzailearen beste aplikazioak"
-
-#: src/bz-full-view.c:217 src/bz-full-view.c:309
-#, c-format
-msgid "Other Apps by %s"
-msgstr "%s(r)en beste aplikazioak"
-
-#: src/bz-full-view.c:226
+#: src/bz-full-view.c:223
 #, c-format
 msgid "%s is not installed, but it still has <b>%s</b> of data present."
 msgstr "%s ez dago instalatua, baina oraindik <b>%s</b> daude gordeta datuetan."
 
-#: src/bz-full-view.c:311
-msgid "Other Apps"
-msgstr "Bestelako aplikazioak"
+#: src/bz-full-view.c:305
+#, c-format
+msgid "Apps by %s"
+msgstr "%s garatzailearen aplikazioak"
 
-#: src/bz-full-view.c:313
+#: src/bz-full-view.c:307
+msgid "Apps by This Developer"
+msgstr "Garatzailearen aplikazioak"
+
+#: src/bz-full-view.c:309
 #, c-format
 msgid "%d Application"
 msgid_plural "%d Applications"
 msgstr[0] "Aplikazio %d"
 msgstr[1] "%d aplikazio"
 
-#: src/bz-full-view.c:470 src/bz-user-data-tile.c:160
+#: src/bz-full-view.c:463 src/bz-user-data-tile.c:160
 msgid "Failed to Remove User Data"
 msgstr "Huts egin du erabiltzaile-datuak ezabatzeak"
 
@@ -1796,52 +1839,49 @@ msgstr "%s hobeto dabil hardware batzuetan"
 msgid "%s works on most devices"
 msgstr "%s(e)k gailu gehienetan funtzionatzen du"
 
-#: src/bz-inspector.blp:23
-msgid "Inspector Menu"
-msgstr "Ikuskatze-menua"
-
-#: src/bz-install-controls.blp:58
-msgid "_Open"
-msgstr "_Ireki"
-
-#: src/bz-install-controls.blp:73 src/bz-install-controls.blp:128
-msgid "Uninstall Application"
-msgstr "Desinstalatu aplikazioa"
-
-#: src/bz-install-controls.blp:83 src/bz-transaction-dialog.c:230
-msgid "_Remove"
-msgstr "_Kendu"
-
-#: src/bz-install-controls.blp:115 src/bz-updates-card.c:168
-#: src/bz-updates-card.c:187
-msgid "Update"
-msgstr "Eguneratu"
-
-#: src/bz-install-controls.blp:138 src/bz-installed-tile.blp:109
-msgid "Remove"
-msgstr "Kendu"
-
-#: src/bz-install-controls.c:638
-#, c-format
-msgid "Install %s from %s"
-msgstr "Instalatu %s %s(e)tik"
-
-#: src/bz-install-controls.c:640
-#, c-format
-msgid "Install %s"
-msgstr "Instalatu %s"
-
-#: src/bz-install-controls.wdgt:32
+#: src/bz-install-controls.blp:57
 msgctxt "Install Controls"
 msgid "Cancel"
 msgstr "Utzi"
 
-#: src/bz-install-controls.wdgt:35
+#: src/bz-install-controls.blp:65
 msgctxt "Install Controls"
 msgid "Cancelling"
 msgstr "Uzten"
 
-#: src/bz-installed-tile.blp:80
+#: src/bz-install-controls.blp:94
+msgid "_Open"
+msgstr "_Ireki"
+
+#: src/bz-install-controls.blp:107 src/bz-install-controls.blp:160
+msgid "Uninstall Application"
+msgstr "Desinstalatu aplikazioa"
+
+#: src/bz-install-controls.blp:117 src/bz-remotes-dialog.blp:123
+#: src/bz-remotes-dialog.vala:180 src/bz-transaction-dialog.c:200
+msgid "_Remove"
+msgstr "_Kendu"
+
+#: src/bz-install-controls.blp:148 src/bz-updates-card.vala:178
+#: src/bz-updates-card.vala:201
+msgid "Update"
+msgstr "Eguneratu"
+
+#: src/bz-install-controls.blp:170 src/bz-installed-tile.blp:106
+msgid "Remove"
+msgstr "Kendu"
+
+#: src/bz-install-controls.vala:306
+#, c-format
+msgid "Install %s from %s"
+msgstr "Instalatu %s %s(e)tik"
+
+#: src/bz-install-controls.vala:306
+#, c-format
+msgid "Install %s"
+msgstr "Instalatu %s"
+
+#: src/bz-installed-tile.blp:77
 msgid "Donate"
 msgstr "Lagundu diruz"
 
@@ -1877,42 +1917,42 @@ msgstr "Garbitu amaitutako atazak"
 msgid "Sort Options"
 msgstr "Ordenatze-aukerak"
 
-#: src/bz-library-page.blp:293
+#: src/bz-library-page.blp:298
 msgid "Sort By"
 msgstr "Ordenatu honela"
 
-#: src/bz-library-page.blp:307
+#: src/bz-library-page.blp:312
 msgid "Name"
 msgstr "Izena"
 
-#: src/bz-library-page.blp:313
+#: src/bz-library-page.blp:318
 msgid "Size"
 msgstr "Tamaina"
 
-#: src/bz-library-page.c:181
+#: src/bz-library-page.c:184
 #, c-format
 msgid "No matches found for \"%s\" in the list of installed apps"
 msgstr "Ez da \"%s\" bilaketarekin bat datorren emaitzarik aurkitu instalatutako aplikazioen zerrendan"
 
-#: src/bz-library-page.c:194 src/bz-updates-card.c:437
+#: src/bz-library-page.c:197 src/bz-updates-card.vala:51
 #, c-format
 msgid "%u Available Update"
 msgid_plural "%u Available Updates"
 msgstr[0] "Eguneratze %u erabilgarri"
 msgstr[1] "%u eguneratze erabilgarri"
 
-#: src/bz-library-page.c:204
+#: src/bz-library-page.c:207
 #, c-format
 msgid "%u Installed App"
 msgid_plural "%u Installed Apps"
 msgstr[0] "Aplikazio %u instalatuta"
 msgstr[1] "%u aplikazio instalatuta"
 
-#: src/bz-library-page.c:629 src/bz-search-page.c:786
+#: src/bz-library-page.c:664 src/bz-search-page.c:858
 msgid "No applications found"
 msgstr "Ez da aplikaziorik aurkitu"
 
-#: src/bz-library-page.c:629 src/bz-search-page.c:788
+#: src/bz-library-page.c:664 src/bz-search-page.c:861
 #, c-format
 msgid "One application found"
 msgid_plural "%u applications found"
@@ -1935,11 +1975,11 @@ msgstr "Lizentzia ezezaguna"
 msgid "Community Built"
 msgstr "Komunitateak eraikia"
 
-#: src/bz-license-dialog.c:133 src/context-tile-callbacks.c:289
+#: src/bz-license-dialog.c:133 src/context-tile-callbacks.c:296
 msgid "Proprietary"
 msgstr "Pribatiboa"
 
-#: src/bz-license-dialog.c:135 src/context-tile-callbacks.c:291
+#: src/bz-license-dialog.c:135 src/context-tile-callbacks.c:298
 msgid "Special License"
 msgstr "Lizentzia berezia"
 
@@ -1988,7 +2028,7 @@ msgstr "Aplikazio hau %s lizentzia berezipean garatu da.\n"
 "\n"
 "Ezin dugu ziurtatu aplikazio honen garapenean lagun dezakezunik."
 
-#: src/bz-license-dialog.c:345 src/bz-license-dialog.c:364
+#: src/bz-license-dialog.c:346 src/bz-license-dialog.c:365
 #: src/bz-safety-dialog.blp:103
 msgid "License"
 msgstr "Lizentzia"
@@ -2036,6 +2076,46 @@ msgstr "Hautatu ikonoa"
 msgid "Image Files"
 msgstr "Irudi fitxategiak"
 
+#: src/bz-new-permissions-dialog.vala:30
+msgid "New Permissions"
+msgstr "Baimen berriak"
+
+#: src/bz-new-permissions-dialog.vala:51
+msgid "_Accept"
+msgstr "_Onartu"
+
+#: src/bz-new-permissions-dialog.vala:103
+#, c-format
+msgid "New Permission for %s"
+msgid_plural "New Permissions for %s"
+msgstr[0] "Baimen berria %s(e)rako"
+msgstr[1] "Baimen berriak %s(e)rako"
+
+#: src/bz-new-permissions-dialog.vala:108
+msgid "This update requires the following additional permission"
+msgid_plural "This update requires the following additional permissions"
+msgstr[0] "Eguneratze honek ondorengo baimen gehigarria behar du"
+msgstr[1] "Eguneratze honek ondorengo baimen gehigarriak behar ditu"
+
+#: src/bz-other-sources-list.vala:54
+msgid "User"
+msgstr "Erabiltzailea"
+
+#: src/bz-other-sources-list.vala:57
+msgid "Beta"
+msgstr "Beta"
+
+#: src/bz-other-sources-list.vala:60
+msgid "End-Of-Life"
+msgstr "Bizitzaren amaiera"
+
+#. Translators: As in, "1 Install" / "100 Installs"
+#: src/bz-other-sources-list.vala:78 src/bz-world-map.vala:203
+msgid "Install"
+msgid_plural "Installs"
+msgstr[0] "instalazio"
+msgstr[1] "instalazio"
+
 #: src/bz-preferences-dialog.blp:19
 msgid "Preferences"
 msgstr "Hobespenak"
@@ -2044,7 +2124,7 @@ msgstr "Hobespenak"
 msgid "Network connection is metered — automatic store data refresh is paused"
 msgstr "Sareko konexioa neurtua da — biltegiko datuen berritze automatikoa pausatu da"
 
-#: src/bz-preferences-dialog.blp:26 src/bz-window.blp:243 src/bz-window.blp:254
+#: src/bz-preferences-dialog.blp:26 src/bz-window.blp:225 src/bz-window.blp:236
 msgid "Refresh Manually"
 msgstr "Berritu eskuz"
 
@@ -2122,118 +2202,115 @@ msgstr "Ezkutatu garatzaileek mantentzen ez dituzten aplikazioak"
 msgid "Progress Bar Theme"
 msgstr "Aurrerapen barraren gaia"
 
-#: src/bz-preferences-dialog.c:42
+#: src/bz-preferences-dialog.c:43
 msgid "Accent Color"
 msgstr "Kolore orokorra"
 
-#: src/bz-preferences-dialog.c:43
+#: src/bz-preferences-dialog.c:44
 msgid "Pride Colors"
 msgstr "Harrotasunaren koloreak"
 
-#: src/bz-preferences-dialog.c:44
+#: src/bz-preferences-dialog.c:45
 msgid "Lesbian Pride Colors"
 msgstr "Harrotasun lesbianaren koloreak"
 
-#: src/bz-preferences-dialog.c:45
+#: src/bz-preferences-dialog.c:46
 msgid "Male Homosexual Pride Colors"
 msgstr "Gay harrotasunaren koloreak"
 
-#: src/bz-preferences-dialog.c:46
+#: src/bz-preferences-dialog.c:47
 msgid "Transgender Pride Colors"
 msgstr "Trans harrotasunaren koloreak"
 
-#: src/bz-preferences-dialog.c:47
+#: src/bz-preferences-dialog.c:48
 msgid "Nonbinary Pride Colors"
 msgstr "Ez-bitar harrotasunaren koloreak"
 
-#: src/bz-preferences-dialog.c:48
+#: src/bz-preferences-dialog.c:49
 msgid "Bisexual Pride Colors"
 msgstr "Harrotasun bisexualaren koloreak"
 
-#: src/bz-preferences-dialog.c:49
+#: src/bz-preferences-dialog.c:50
 msgid "Asexual Pride Colors"
 msgstr "Harrotasun asexualaren koloreak"
 
-#: src/bz-preferences-dialog.c:50
+#: src/bz-preferences-dialog.c:51
 msgid "Pansexual Pride Colors"
 msgstr "Harrotasun pansexualaren koloreak"
 
-#: src/bz-preferences-dialog.c:51
+#: src/bz-preferences-dialog.c:52
 msgid "Aromantic Pride Colors"
 msgstr "Harrotasun arromantikoaren koloreak"
 
-#: src/bz-preferences-dialog.c:52
+#: src/bz-preferences-dialog.c:53
 msgid "Genderfluid Pride Colors"
 msgstr "Genero fluido harrotasunaren koloreak"
 
-#: src/bz-preferences-dialog.c:53
+#: src/bz-preferences-dialog.c:54
 msgid "Polysexual Pride Colors"
 msgstr "Harrotasun polisexualaren koloreak"
 
-#: src/bz-preferences-dialog.c:54
+#: src/bz-preferences-dialog.c:55
 msgid "Omnisexual Pride Colors"
 msgstr "Harrotasun omnisexualaren koloreak"
 
-#: src/bz-preferences-dialog.c:55
+#: src/bz-preferences-dialog.c:56
 msgid "Aroace Pride Colors"
 msgstr "Harrotasun arromantiko asexualaren koloreak"
 
-#: src/bz-preferences-dialog.c:56
+#: src/bz-preferences-dialog.c:57
 msgid "Agender Pride Colors"
 msgstr "Genero gabeko harrotasunaren koloreak"
 
-#: src/bz-preferences-dialog.c:57
+#: src/bz-preferences-dialog.c:58
 msgid "Genderqueer Pride Colors"
 msgstr "Kuir harrotasunaren koloreak"
 
-#: src/bz-preferences-dialog.c:58
+#: src/bz-preferences-dialog.c:59
 msgid "Intersex Pride Colors"
 msgstr "Intersex harrotasunaren koloreak"
 
-#: src/bz-preferences-dialog.c:59
+#: src/bz-preferences-dialog.c:60
 msgid "Demigender Pride Colors"
 msgstr "Demigenero harrotasunaren koloreak"
 
-#: src/bz-preferences-dialog.c:60
+#: src/bz-preferences-dialog.c:61
 msgid "Biromantic Pride Colors"
 msgstr "Harrotasun birromantikoaren koloreak"
 
-#: src/bz-preferences-dialog.c:61
+#: src/bz-preferences-dialog.c:62
 msgid "Disability Pride Colors"
 msgstr "Ezgaitasun harrotasunaren koloreak"
 
-#: src/bz-preferences-dialog.c:62
+#: src/bz-preferences-dialog.c:63
 msgid "Femboy Pride Colors"
 msgstr "Femboy harrotasunaren koloreak"
 
-#: src/bz-preferences-dialog.c:63
+#: src/bz-preferences-dialog.c:64
 msgid "Neutrois Pride Colors"
 msgstr "Genero neutroko harrotasunaren koloreak"
 
-#: src/bz-preferences-dialog.c:285
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-preferences-dialog.c:287
 msgid "Bazaar needs to run in the background to check for app updates"
 msgstr "Bazaar atzeko planoan exekutatu behar da aplikazio-eguneratzeak dauden ala ez jakiteko"
 
-#: src/bz-releases-dialog.blp:5 src/bz-updates-card.c:159
+#: src/bz-releases-dialog.blp:5 src/bz-updates-card.vala:167
 msgid "Version History"
 msgstr "Bertsioen historia"
 
-#: src/bz-releases-list.blp:27
-msgid "_Version History"
-msgstr "_Bertsioen historia"
-
 #. Translators: something happened less than a day ago
-#: src/bz-releases-list.c:122
+#: src/bz-releases-list.c:119
 msgid "Today"
 msgstr "Gaur"
 
 #. Translators: something happened more than a day ago but less than 2 days ago
-#: src/bz-releases-list.c:125
+#: src/bz-releases-list.c:122
 msgid "Yesterday"
 msgstr "Atzo"
 
 #. Translators: something happened days ago
-#: src/bz-releases-list.c:128
+#: src/bz-releases-list.c:125
 #, c-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -2241,7 +2318,7 @@ msgstr[0] "Duela egun %d"
 msgstr[1] "Duela %d egun"
 
 #. Translators: something happened weeks ago
-#: src/bz-releases-list.c:131
+#: src/bz-releases-list.c:128
 #, c-format
 msgid "%d week ago"
 msgid_plural "%d weeks ago"
@@ -2249,7 +2326,7 @@ msgstr[0] "Duela astebete"
 msgstr[1] "Duela %d aste"
 
 #. Translators: something happened months ago
-#: src/bz-releases-list.c:134
+#: src/bz-releases-list.c:131
 #, c-format
 msgid "%d month ago"
 msgid_plural "%d months ago"
@@ -2257,7 +2334,7 @@ msgstr[0] "Duela hilabete"
 msgstr[1] "Duela %d hilabete"
 
 #. Translators: something happened years ago
-#: src/bz-releases-list.c:137
+#: src/bz-releases-list.c:134
 #, c-format
 msgid "%d year ago"
 msgid_plural "%d years ago"
@@ -2266,38 +2343,122 @@ msgstr[1] "Duela %d urte"
 
 #. TRANSLATORS: This is the date string with: day number, month name, year.
 #. i.e. "22 March 2026"
-#: src/bz-releases-list.c:155
+#: src/bz-releases-list.c:152
 msgid "%e %B %Y"
 msgstr "%Y %b %e"
 
-#: src/bz-releases-list.c:196
+#: src/bz-releases-list.c:193
 #, c-format
 msgid "Version %s"
 msgstr "%s bertsioa"
 
-#: src/bz-releases-list.c:251
+#: src/bz-releases-list.c:248
 msgid "No details for this release"
 msgstr "Xehetasunik ez argitaratze honentzat"
 
-#: src/bz-releases-list.c:264
+#: src/bz-releases-list.c:261
 msgid "Get More Information"
 msgstr "Eskuratu informazio gehiago"
 
-#: src/bz-rich-app-tile.blp:218
+#: src/bz-releases-preview.blp:30
+msgid "_Version History"
+msgstr "_Bertsioen historia"
+
+#: src/bz-remotes-dialog.blp:5 src/bz-remotes-dialog.blp:24
+msgid "Remotes"
+msgstr "Urrunekoak"
+
+#: src/bz-remotes-dialog.blp:49
+msgid "System Installation"
+msgstr "Sistemako instalazioa"
+
+#: src/bz-remotes-dialog.blp:50
+msgid "Available to all users on this computer"
+msgstr "Ordenagailu honetako erabiltzaile guztientzat erabilgarri"
+
+#: src/bz-remotes-dialog.blp:55
+msgid "User Installation"
+msgstr "Erabiltzailearen instalazioa"
+
+#: src/bz-remotes-dialog.blp:56
+msgid "Only available to you"
+msgstr "Zuretzat soilik erabilgarri"
+
+#: src/bz-remotes-dialog.blp:65
+msgid "Remove Remote"
+msgstr "Kendu urrunekoa"
+
+#: src/bz-remotes-dialog.vala:31
+#, c-format
+msgid "Remove %s"
+msgstr "Kendu %s"
+
+#: src/bz-remotes-dialog.vala:42
+msgid "Unused"
+msgstr "Erabili gabe"
+
+#: src/bz-remotes-dialog.vala:42
+#, c-format
+msgid "%u app installed"
+msgid_plural "%u apps installed"
+msgstr[0] "Aplikazio %u instalatu da"
+msgstr[1] "%u aplikazio instalatu dira"
+
+#: src/bz-remotes-dialog.vala:174 src/bz-remotes-dialog.vala:193
+#, c-format
+msgid "Remove “%s”?"
+msgstr "“%s” kendu?"
+
+#: src/bz-remotes-dialog.vala:176
+msgid "You will no longer be able to install apps from this user remote."
+msgstr "Ezingo dituzu erabiltzailearen urruneko jatorri honetatik aplikazioak instalatu hemendik aurrera."
+
+#: src/bz-remotes-dialog.vala:177
+msgid "You will no longer be able to install apps from this system remote."
+msgstr "Ezingo dituzu sistemako urruneko jatorri honetatik aplikazioak instalatu hemendik aurrera."
+
+#: src/bz-remotes-dialog.vala:194
+#, c-format
+msgid "%u App to Remove"
+msgid_plural "%u Apps to Remove"
+msgstr[0] "Aplikazio %u kentzeko"
+msgstr[1] "%u aplikazio kentzeko"
+
+#: src/bz-remotes-dialog.vala:197
+msgid ""
+"The app below was installed from this remote and will be removed from your "
+"account along with it."
+msgid_plural ""
+"These apps were installed from this remote and will be removed from your "
+"account along with it."
+msgstr[0] "Ondorengo aplikazioa urruneko honetatik instalatu zen eta zure kontutik kenduko da urrunekoa kentzean."
+msgstr[1] "Ondorengo aplikazioak urruneko honetatik instalatu ziren eta zure kontutik kenduko dira urrunekoa kentzean."
+
+#: src/bz-remotes-dialog.vala:201
+msgid ""
+"The app below was installed from this remote and will be removed for all "
+"users along with it."
+msgid_plural ""
+"These apps were installed from this remote and will be removed for all users "
+"along with it."
+msgstr[0] "Ondorengo aplikazioa urruneko honetatik instalatu zen eta erabiltzaile guztientzako kenduko da urrunekoa kentzean."
+msgstr[1] "Ondorengo aplikazioak urruneko honetatik instalatu ziren eta erabiltzaile guztientzako kenduko dira urrunekoa kentzean."
+
+#: src/bz-rich-app-tile.blp:217
 msgid "Uninstall"
 msgstr "Desinstalatu"
 
 #. Translators: If you can't find a short enough translation, use "/" to use an icon instead.
-#: src/bz-rich-app-tile.c:383
+#: src/bz-rich-app-tile.c:386
 msgid "Get"
 msgstr "Eskuratu"
 
-#: src/bz-safety-dialog.blp:32 src/bz-safety-dialog.c:307
-#: src/safety-calculator.c:161
+#: src/bz-safety-dialog.blp:30 src/bz-safety-dialog.c:237
+#: src/safety-calculator.c:158
 msgid "Arbitrary Permissions"
 msgstr "Baimen arbitrarioak"
 
-#: src/bz-safety-dialog.blp:49
+#: src/bz-safety-dialog.blp:47
 msgid ""
 "This app has a permission that indirectly allows it to grant itself <b>any "
 "other permission it wants</b>, bypassing the Flatpak sandbox.\n"
@@ -2313,12 +2474,12 @@ msgstr "Aplikazio honek duen baimen batek bere buruari <b>nahi duen beste edozei
 "\n"
 "Beste baimenak ikusteak aplikazioak egin dezakeena hobeto ulertzen lagun zaitzake."
 
-#: src/bz-safety-dialog.blp:53
+#: src/bz-safety-dialog.blp:51
 msgid "View Other Permissions"
 msgstr "Ikusi beste baimenak"
 
 #. TRANSLATORS: short app safety rating label
-#: src/bz-safety-dialog.blp:81 src/context-tile-callbacks.c:402
+#: src/bz-safety-dialog.blp:81 src/context-tile-callbacks.c:409
 msgid "Safe"
 msgstr "Segurua"
 
@@ -2330,37 +2491,37 @@ msgstr "Aplikazioaren IDa"
 msgid "SDK"
 msgstr "SDK"
 
-#: src/bz-safety-dialog.blp:158
+#: src/bz-safety-dialog.blp:157
 msgid ""
 "This app uses an outdated version of the software platform (SDK) and might "
 "contain bugs or security vulnerabilities which will not be fixed."
 msgstr "Aplikazio honek software plataformaren (SDK) bertsio zaharkitua darabil, eta baliteke konpondu gabeko akatsak edo segurtasun-zaurgarritasunak izatea."
 
-#: src/bz-safety-dialog.c:293 src/bz-safety-dialog.c:326
+#: src/bz-safety-dialog.c:228 src/bz-safety-dialog.c:256
 msgid "Safety"
 msgstr "Segurtasuna"
 
-#: src/bz-safety-dialog.c:386
+#: src/bz-safety-dialog.c:316
 #, c-format
 msgid "%s is Safe"
 msgstr "%s segurua da"
 
-#: src/bz-safety-dialog.c:391
+#: src/bz-safety-dialog.c:321
 #, c-format
 msgid "%s has no Unsafe Permissions"
 msgstr "%s(e)k ez dauka baimen ez segururik"
 
-#: src/bz-safety-dialog.c:396
+#: src/bz-safety-dialog.c:326
 #, c-format
 msgid "%s is Probably Safe"
 msgstr "%s segurua da, segur aski"
 
-#: src/bz-safety-dialog.c:401
+#: src/bz-safety-dialog.c:331
 #, c-format
 msgid "%s is Possibly Unsafe"
 msgstr "%s beharbada segurua da"
 
-#: src/bz-safety-dialog.c:406
+#: src/bz-safety-dialog.c:336
 #, c-format
 msgid "%s is Unsafe"
 msgstr "%s ez da segurua"
@@ -2369,11 +2530,11 @@ msgstr "%s ez da segurua"
 msgid "Back"
 msgstr "Atzera"
 
-#: src/bz-screenshot-page.blp:103
+#: src/bz-screenshot-page.blp:101
 msgid "Previous Screenshot"
 msgstr "Aurreko pantaila-argazkia"
 
-#: src/bz-screenshot-page.blp:113
+#: src/bz-screenshot-page.blp:112
 msgid "Next Screenshot"
 msgstr "Hurrengo pantaila-argazkia"
 
@@ -2381,41 +2542,44 @@ msgstr "Hurrengo pantaila-argazkia"
 msgid "Copy Image"
 msgstr "Kopiatu irudia"
 
-#: src/bz-screenshot-page.blp:192
+#: src/bz-screenshot-page.blp:190
 msgid "Reset View"
 msgstr "Berrezarri ikuspegia"
 
-#: src/bz-screenshot-page.blp:203
+#: src/bz-screenshot-page.blp:201
 msgid "Zoom Out"
 msgstr "Urrundu"
 
-#: src/bz-screenshot-page.blp:213
+#: src/bz-screenshot-page.blp:211
 msgid "Zoom In"
 msgstr "Gerturatu"
+
+#: src/bz-runtime-updates-entry.vala:30 src/bz-updates-card.vala:199
+#, c-format
+msgid "%u Runtime Update"
+msgid_plural "%u Runtime Updates"
+msgstr[0] "Exekuzio-ingurunearen eguneratze %u"
+msgstr[1] "Exekuzio-ingurunearen %u eguneratze"
 
 #: src/bz-screenshots-carousel.blp:6
 msgid "Screenshots Carousel"
 msgstr "Pantaila-argazkien aurkezpena"
 
-#: src/bz-screenshots-carousel.blp:104
+#: src/bz-screenshots-carousel.blp:108
 msgid "No Screenshots"
 msgstr "Pantaila-argazkirik ez"
 
-#: src/bz-screenshots-carousel.blp:128
-msgid "Open Screenshot Viewer"
-msgstr "Ireki pantaila-argazki ikustailea"
-
-#: src/bz-screenshots-carousel.c:308
+#: src/bz-screenshots-carousel.c:304
 #, c-format
 msgid "Screenshot %u %s"
 msgstr "%u %s pantaila-argazkia"
 
-#: src/bz-screenshots-carousel.c:310
+#: src/bz-screenshots-carousel.c:306
 #, c-format
 msgid "Screenshot %u"
 msgstr "%u pantaila-argazkiak"
 
-#: src/bz-search-bar.blp:55
+#: src/bz-search-bar.blp:41 src/bz-search-bar.blp:51
 msgid "Clear Search"
 msgstr "Garbitu bilaketa"
 
@@ -2455,23 +2619,23 @@ msgstr "Bilatu aplikazioak, jokoak, softwarea"
 msgid "Search Filters"
 msgstr "Bilaketa iragazkiak"
 
-#: src/bz-search-page.blp:170
+#: src/bz-search-page.blp:171
 msgid "Browse Categories"
 msgstr "Arakatu kategoriak"
 
-#: src/bz-search-page.blp:206
+#: src/bz-search-page.blp:207
 msgid "Categories Unavailable"
 msgstr "Kategoriarik ez erabilgarri"
 
-#: src/bz-search-page.blp:207
+#: src/bz-search-page.blp:208
 msgid "Search for apps using the search bar above."
 msgstr "Bilatu aplikazioak goiko bilaketa-barra erabiliz."
 
-#: src/bz-search-page.blp:325
+#: src/bz-search-page.blp:326
 msgid "No Applications Found"
 msgstr "Ez da aplikaziorik aurkitu"
 
-#: src/bz-search-page.c:249
+#: src/bz-search-page.c:269
 #, c-format
 msgid "No results found for \"%s\" in Flathub"
 msgstr "Ez da emaitzarik aurkitu \"%s\" bilaketarentzat Flathub-en"
@@ -2556,168 +2720,165 @@ msgstr "Torrentak"
 msgid "Emulator"
 msgstr "Emulatzailea"
 
-#: src/bz-share-list.c:58
+#: src/bz-share-list.vala:53
+msgid "Copy Link"
+msgstr "Kopiatu esteka"
+
+#: src/bz-share-list.vala:101
 msgctxt "Project URL Type"
 msgid "Flathub Page"
 msgstr "Flathub-eko orria"
 
-#: src/bz-share-list.c:59
+#: src/bz-share-list.vala:102
 msgctxt "Project URL Type"
 msgid "Project Website"
 msgstr "Proiektuaren webgunea"
 
-#: src/bz-share-list.c:60
+#: src/bz-share-list.vala:103
 msgctxt "Project URL Type"
 msgid "Issue Tracker"
 msgstr "Akatsen aztarnaria"
 
-#: src/bz-share-list.c:61
+#: src/bz-share-list.vala:104
 msgctxt "Project URL Type"
 msgid "FAQ"
 msgstr "Ohiko galderak"
 
-#: src/bz-share-list.c:62
+#: src/bz-share-list.vala:105
 msgctxt "Project URL Type"
 msgid "Help"
 msgstr "Laguntza"
 
-#: src/bz-share-list.c:63
+#: src/bz-share-list.vala:106
 msgctxt "Project URL Type"
 msgid "Donate"
 msgstr "Eman dirua"
 
-#: src/bz-share-list.c:64
+#: src/bz-share-list.vala:107
 msgctxt "Project URL Type"
 msgid "Translate"
 msgstr "Itzuli"
 
-#: src/bz-share-list.c:65
+#: src/bz-share-list.vala:108
 msgctxt "Project URL Type"
 msgid "Contact"
 msgstr "Kontaktua"
 
-#: src/bz-share-list.c:66
+#: src/bz-share-list.vala:109
 msgctxt "Project URL Type"
 msgid "Source Code"
 msgstr "Iturburu kodea"
 
-#: src/bz-share-list.c:67
+#: src/bz-share-list.vala:110
 msgctxt "Project URL Type"
 msgid "Contribute"
 msgstr "Lagundu"
 
-#: src/bz-share-list.c:68
+#: src/bz-share-list.vala:111
 msgctxt "Project URL Type"
 msgid "Manifest"
 msgstr "Manifestua"
 
-#: src/bz-share-list.c:326
-msgid "Copy Link"
-msgstr "Kopiatu esteka"
-
 #. TRANSLATORS: page in the statistics dialog
-#: src/bz-stats-dialog.blp:28
+#: src/bz-stats-dialog.blp:30
 msgid "Timeline"
 msgstr "Denbora-lerroa"
 
-#. TRANSLATORS: label prefix shown in graph tooltips, for example: "Installs: 42"
-#: src/bz-stats-dialog.blp:48
-msgid "Installs:"
-msgstr "Instalazioak:"
+#. TRANSLATORS: total number of installs of an app, shown in the statistics dialog
+#: src/bz-stats-dialog.blp:49
+msgid "Total"
+msgstr "Guztira"
+
+#. TRANSLATORS: installs in the last 7 days, shown in the statistics dialog
+#: src/bz-stats-dialog.blp:80
+msgid "This Week"
+msgstr "Aste honetan"
+
+#: src/bz-stats-dialog.blp:117
+msgid "Installs per day"
+msgstr "Instalazioak eguneko"
 
 #. TRANSLATORS: page in the statistics dialog
-#: src/bz-stats-dialog.blp:58
+#: src/bz-stats-dialog.blp:126
 msgid "World"
 msgstr "Mundua"
 
-#: src/bz-stats-dialog.blp:72
+#: src/bz-stats-dialog.blp:139
+msgid "Installs per country"
+msgstr "Instalazioak herrialdeko"
+
+#: src/bz-stats-dialog.blp:144
 msgid "Since 4/15/2024"
 msgstr "2024/04/15etik"
 
-#. Translators: M is the suffix for millions
-#: src/bz-stats-dialog.c:126
-#, c-format
-msgid "%.2fM Total Installs"
-msgstr "%.2fM instalazio guztira"
+#: src/bz-stats-dialog.blp:157
+msgid "Distros"
+msgstr "Banaketak"
 
-#. Translators: K is the suffix for thousands
-#: src/bz-stats-dialog.c:129
-#, c-format
-msgid "%.2fK Total Installs"
-msgstr "%.2fK instalazio guztira"
+#: src/bz-stats-dialog.blp:183
+msgid "Installs per distro"
+msgstr "Instalazioak banaketako"
 
-#: src/bz-stats-dialog.c:131
-#, c-format
-msgid "%'d Total Installs"
-msgstr "%'d instalazio guztira"
+#: src/bz-stats-dialog.vala:106
+msgid "Last 30 days"
+msgstr "Azken 30 egunak"
 
-#: src/bz-subcategory-list.c:78
+#. Translators: Shown below the install statistics, for example: Last 30 days, 42% of installs don't yet report a distro
+#: src/bz-stats-dialog.vala:108
+#, c-format
+msgid "Last 30 days, %.0f%% of installs don't yet report a distro"
+msgstr "Azken 30 egunak, instalazioen %.0f%%(e)k  ez dute banaketa bat jakinarazten"
+
+#: src/bz-subcategory-list.c:77
 msgid "No Results Found"
 msgstr "Ez da emaitzarik aurkitu"
 
-#: src/bz-subcategory-list.c:100
+#: src/bz-subcategory-list.c:99
 msgid "Search failed"
 msgstr "Huts egin du bilaketak"
 
-#: src/bz-transaction-dialog.c:154
+#: src/bz-transaction-dialog.c:117 src/context-tile-callbacks.c:251
+#: src/context-tile-callbacks.c:256 src/context-tile-callbacks.c:284
+#: src/context-tile-callbacks.c:293
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+#: src/bz-transaction-dialog.c:147
 msgid "Keep User Data"
 msgstr "Mantendu erabiltzaile-datuak"
 
-#: src/bz-transaction-dialog.c:155
+#: src/bz-transaction-dialog.c:148
 msgid "Allow restoring personal settings &amp; content"
 msgstr "Baimendu ezarpen eta eduki pertsonalak berrezartzea"
 
-#: src/bz-transaction-dialog.c:164
+#: src/bz-transaction-dialog.c:157
 msgid "Delete All Data"
 msgstr "Ezabatu datu guztiak"
 
-#: src/bz-transaction-dialog.c:165
+#: src/bz-transaction-dialog.c:158
 msgid "Permanently erase user data to save space"
 msgstr "Ezabatu betiko erabiltzaile-datuak lekua libratzeko"
 
-#: src/bz-transaction-dialog.c:190
-#, c-format
-msgid "Install %s?"
-msgstr "%s instalatu?"
-
-#: src/bz-transaction-dialog.c:195
-msgid ""
-"Select which version to install. May install additional shared components"
-msgstr "Hautatu zein bertsio instalatu nahi duzun. Baliteke partekatutako beste osagai batzuk ere instalatzea."
-
-#: src/bz-transaction-dialog.c:197
-msgid "May install additional shared components"
-msgstr "Baliteke partekatutako osagai gehigarriak instalatzea"
-
-#: src/bz-transaction-dialog.c:200 src/bz-transaction-dialog.c:229
-#: src/bz-transaction-dialog.c:274 src/bz-transaction-dialog.c:576
-msgid "_Cancel"
-msgstr "_Utzi"
-
-#: src/bz-transaction-dialog.c:201
-msgid "_Install"
-msgstr "_Instalatu"
-
-#: src/bz-transaction-dialog.c:218
+#: src/bz-transaction-dialog.c:188
 #, c-format
 msgid "Remove %s?"
 msgstr "%s kendu?"
 
-#: src/bz-transaction-dialog.c:221
+#: src/bz-transaction-dialog.c:191
 msgid "Select which version to remove."
 msgstr "Hautatu kendu beharreko bertsioa."
 
-#: src/bz-transaction-dialog.c:223
+#: src/bz-transaction-dialog.c:193
 #, c-format
 msgid "It will not be possible to use %s after it is uninstalled."
 msgstr "Ezin izango duzu %s erabili desinstalatu ondoren."
 
-#: src/bz-transaction-dialog.c:246
+#: src/bz-transaction-dialog.c:216
 #, c-format
 msgid "“%s” is High Risk"
 msgstr "\"%s\" arrisku handikoa da"
 
-#: src/bz-transaction-dialog.c:250
+#: src/bz-transaction-dialog.c:220
 msgid ""
 "This app has full access to your system, including all <b>your files, "
 "browser history, saved passwords</b>, and more. It also has access to the "
@@ -2729,7 +2890,7 @@ msgstr "Aplikazio honek sistemara sarbide osoa dauka, zure <b>fitxategi guztiak,
 "\n"
 "Aplikazio hau pribatiboa denez, ezin da auditatu baimen hauekin zer egiten duen aztertzeko."
 
-#: src/bz-transaction-dialog.c:259
+#: src/bz-transaction-dialog.c:229
 msgid ""
 "This app uses the legacy X11 windowing system, which allows it to <b>record "
 "all keystrokes, capture screenshots, and monitor other applications</b>. It "
@@ -2742,49 +2903,15 @@ msgstr "Aplikazio honek X11 leiho-sistema legatua darabil, eta honek <b>teklatuk
 "\n"
 "Aplikazio hau pribatiboa denez, ezin da auditatu baimen hauekin zer egiten duen aztertzeko."
 
-#: src/bz-transaction-dialog.c:275
+#: src/bz-transaction-dialog.c:245
 msgid "_Install Anyway"
 msgstr "_Instalatu halere"
 
-#: src/bz-transaction-dialog.c:330
+#: src/bz-transaction-dialog.c:297 src/bz-transaction-dialog.c:325
 msgid "Failed to load transaction dialog"
 msgstr "Huts egin du transakzioaren leihoa kargatzeak"
 
-#: src/bz-transaction-dialog.c:547
-msgid "All apps are already installed"
-msgstr "Aplikazio guztiak instalatu dira dagoeneko"
-
-#: src/bz-transaction-dialog.c:549
-msgid "_OK"
-msgstr "_Ados"
-
-#: src/bz-transaction-dialog.c:565
-#, c-format
-msgid "Install %u App?"
-msgid_plural "Install %u Apps?"
-msgstr[0] "Aplikazioa instalatu?"
-msgstr[1] "%u aplikazioak instalatu?"
-
-#: src/bz-transaction-dialog.c:573
-msgid ""
-"The following will be installed. Additional shared components may also be "
-"installed"
-msgstr "Ondorengoa instalatuko da. Baliteke partekatutako osagai gehigarriak ere instalatzea."
-
-#: src/bz-transaction-dialog.c:574
-#, c-format
-msgid "%d addons will be installed."
-msgstr "%d gehigarri instalatuko dira."
-
-#: src/bz-transaction-dialog.c:575
-msgid "Additionally, addons will be installed."
-msgstr "Gainera, gehigarriak instalatuko dira."
-
-#: src/bz-transaction-dialog.c:577
-msgid "_Install All"
-msgstr "_Instalatu dena"
-
-#: src/bz-transaction-manager.c:796
+#: src/bz-transaction-manager.c:835
 #, c-format
 msgid "Finished in %.02f seconds"
 msgstr "%.02f segundoan amaitua"
@@ -2801,27 +2928,31 @@ msgstr "Exekuzio-ingurunea"
 msgid "In Queue"
 msgstr "Ilaran"
 
-#: src/bz-transaction-tile.blp:207
+#: src/bz-transaction-tile.blp:211
+msgid "Finishing Up"
+msgstr "Amaitzen"
+
+#: src/bz-transaction-tile.blp:235
 msgid "Done"
 msgstr "Egina"
 
-#: src/bz-transaction-tile.blp:231
+#: src/bz-transaction-tile.blp:259
 msgid "Cancelled"
 msgstr "Utzita"
 
-#: src/bz-transaction-tile.blp:255
+#: src/bz-transaction-tile.blp:283
 msgid "Error"
 msgstr "Errorea"
 
-#: src/bz-transaction-tile.blp:314
+#: src/bz-transaction-tile.blp:341
 msgid "Cancel Transaction"
 msgstr "Eten transakzioa"
 
-#: src/bz-transaction-tile.blp:324
+#: src/bz-transaction-tile.blp:351
 msgid "Show Details"
 msgstr "Erakutsi xehetasunak"
 
-#: src/bz-transaction-tile.blp:439
+#: src/bz-transaction-tile.blp:464
 msgid "Show Error Info"
 msgstr "Erakutsi errore-informazioa"
 
@@ -2834,20 +2965,29 @@ msgstr "%s libratuta"
 msgid "Transaction Error"
 msgstr "Transakzio-errorea"
 
-#: src/bz-transaction.c:344
+#: src/bz-transaction.c:345
 msgid "Pending"
 msgstr "Zain"
+
+#: src/bz-update-history-dialog.blp:5 src/bz-update-history-dialog.blp:11
+msgid "Installed Updates"
+msgstr "Instalatutako eguneratzeak"
+
+#: src/bz-update-history-dialog.blp:128 src/bz-update-history-dialog.c:99
+msgid "Release Notes"
+msgstr "Argitalpen-oharrak"
+
+#: src/bz-update-history-dialog.blp:143
+msgid "No Release Info"
+msgstr "Ez dago argitalpen-informaziorik"
 
 #: src/bz-updates-card.blp:23
 msgid "_Update All"
 msgstr "_Eguneratu dena"
 
-#: src/bz-updates-card.c:215
-#, c-format
-msgid "%u Runtime Update"
-msgid_plural "%u Runtime Updates"
-msgstr[0] "Exekuzio-ingurunearen eguneratze %u"
-msgstr[1] "Exekuzio-ingurunearen %u eguneratze"
+#: src/bz-updates-card.vala:159
+msgid "This update requests new permissions"
+msgstr "Eguneratze honek baimen berriak behar ditu"
 
 #: src/bz-user-data-page.blp:5
 msgid "Manage Leftover User Data"
@@ -2861,23 +3001,23 @@ msgstr "Ez da aurkitu soberako erabiltzaile-daturik"
 msgid "Personal data left behind by apps that were removed will show up here"
 msgstr "Kendu diren aplikazioek utzi dituzten datu pertsonalak hemen erakutsiko dira"
 
-#: src/bz-user-data-page.c:229
+#: src/bz-user-data-page.c:230
 #, c-format
 msgid "Trashed User Data for %u App"
 msgid_plural "Trashed User Data for %u Apps"
 msgstr[0] "Aplikazio %uen erabiltzaile-datuak zakarrontzira bota dira"
 msgstr[1] "%u aplikazioren erabiltzaile-datuak zakarrontzira bota dira"
 
-#: src/bz-user-data-page.c:233
+#: src/bz-user-data-page.c:234
 #, c-format
 msgid "Trashed User Data for %s"
 msgstr "%s(r)en erabiltzaile-datuak zakarrontzira bota dira"
 
-#: src/bz-user-data-tile.blp:92
+#: src/bz-user-data-tile.blp:91
 msgid "Open User Data Folder"
 msgstr "Ireki erabiltzaile-datuen karpeta"
 
-#: src/bz-user-data-tile.blp:103
+#: src/bz-user-data-tile.blp:102
 msgid "Trash User Data"
 msgstr "Bota erabiltzaile-datuak zakarrontzira"
 
@@ -2902,87 +3042,106 @@ msgstr "Liburutegia"
 msgid "Search"
 msgstr "Bilaketa"
 
-#: src/bz-window.blp:223
+#: src/bz-window.blp:204
 msgid "Main Menu"
 msgstr "Menu nagusia"
 
-#: src/bz-window.blp:234
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.blp:216
 msgid "You are running a new version of Bazaar!"
 msgstr "Bazaarren bertsio berria ari zara erabiltzen!"
 
-#: src/bz-window.blp:235
+#: src/bz-window.blp:217
 msgid "See What's New"
 msgstr "Ikusi berritasunak"
 
-#: src/bz-window.blp:242
+#: src/bz-window.blp:224
 msgid ""
 "You have a network connection but are viewing a cached version of Flathub"
 msgstr "Sareko konexioa daukazu, baina Flathub-en bertsio cacheratua ari zara ikusten"
 
-#: src/bz-window.blp:253
+#: src/bz-window.blp:235
 msgid "Network connection is metered — automatic refreshes disabled"
 msgstr "Sareko konexioa neurtua da — berritze automatikoa ezgaitu da"
 
-#: src/bz-window.blp:289
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.blp:272
 msgid "_Donate to Bazaar"
 msgstr "_Lagundu Bazaar diruz"
 
-#: src/bz-window.blp:295
+#: src/bz-window.blp:278
 msgid "_Refresh"
 msgstr "_Berritu"
 
-#: src/bz-window.blp:299
+#: src/bz-window.blp:282
 msgid "_Login With Flathub"
 msgstr "Hasi saioa _Flathub-en"
 
-#: src/bz-window.blp:305
+#: src/bz-window.blp:288
 msgid "_Manage Leftover User Data"
 msgstr "_Kudeatu soberako erabiltzaile-datuak"
 
-#: src/bz-window.blp:311
+#: src/bz-window.blp:293
+msgid "Manage R_emotes"
+msgstr "Kudeatu _urrunekoak"
+
+#: src/bz-window.blp:300
 msgid "_Preferences"
 msgstr "_Hobespenak"
 
-#: src/bz-window.blp:316
+#: src/bz-window.blp:305
 msgid "_Keyboard Shortcuts"
 msgstr "_Teklatuko lasterbideak"
 
-#: src/bz-window.blp:321
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.blp:311
 msgid "_About Bazaar"
 msgstr "B_azaarri buruz"
 
-#: src/bz-window.blp:327
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.blp:318
 msgid "_Quit Bazaar"
 msgstr "_Irten"
 
-#: src/bz-window.blp:352
+#: src/bz-window.blp:334
 msgid "Log Out"
 msgstr "Amaitu saioa"
 
-#. Translators: %s is the title of the current page
-#: src/bz-window.c:395
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating. %s is the title of the current page.
+#: src/bz-window.c:438
 #, c-format
 msgid "Bazaar — %s"
 msgstr "Bazaar — %s"
 
-#: src/bz-window.c:668 src/bz-window.c:706
+#: src/bz-window.c:726 src/bz-window.c:775
 msgid "Failed to launch application"
 msgstr "Huts egin du aplikazioa abiarazteak"
 
-#: src/bz-window.c:962
+#: src/bz-window.c:854
+msgid "Could not open link"
+msgstr "Ezin da esteka ireki"
+
+#. Translators: Please treat "Bazaar" as a brand name and avoid translating.
+#: src/bz-window.c:1074
 msgid "You can't remove Bazaar from Bazaar!"
 msgstr "Ezin duzu Bazaar kendu Bazaar erabilita!"
 
-#: src/bz-window.c:1298 src/bz-window.c:1332
+#: src/bz-window.c:1463 src/bz-window.c:1497
 msgid "Can't do that right now!"
 msgstr "Orain ezin duzu hori egin!"
 
-#. Translators: As in, "1 Install" / "100 Installs"
-#: src/bz-world-map.c:604
-msgid "Install"
-msgid_plural "Installs"
-msgstr[0] "instalazio"
-msgstr[1] "instalazio"
+#: src/bz-world-map.vala:51
+#, c-format
+msgid "%s, %'u install"
+msgid_plural "%s, %'u installs"
+msgstr[0] "%s, instalazio %'u"
+msgstr[1] "%s, %'u instalazio"
+
+#. Translators: accessible description of the world map, like. "Most installs from Germany, 1,200 installs, France, 800 installs"
+#: src/bz-world-map.vala:55
+#, c-format
+msgid "Most installs from %s"
+msgstr "Instalazio gehien %s(e)tik"
 
 #: src/context-tile-callbacks.c:68
 msgid "---"
@@ -2994,408 +3153,398 @@ msgstr "---"
 msgid "%.*fM"
 msgstr "%.*fM"
 
-#. Translators: K is the suffix for thousands
-#: src/context-tile-callbacks.c:82
-#, c-format
-msgid "%.*fK"
-msgstr "%.*fK"
-
 #: src/context-tile-callbacks.c:92
 #, c-format
 msgid "%d downloads in the last month"
 msgstr "%d deskarga azken hilean"
 
 #. TRANSLATORS: %s is a formatted file size, for example: "128 MB"
-#: src/context-tile-callbacks.c:133
+#: src/context-tile-callbacks.c:139
 #, c-format
 msgid "+%s Runtime"
 msgstr "+%s exekuzio-ingurunea"
 
-#: src/context-tile-callbacks.c:136
-msgid "Download"
-msgstr "Deskargatzeko"
-
-#: src/context-tile-callbacks.c:156
+#: src/context-tile-callbacks.c:151 src/context-tile-callbacks.c:163
 msgid "Size information unavailable"
 msgstr "Ez dago tamainaren informaziorik"
 
-#: src/context-tile-callbacks.c:159
+#: src/context-tile-callbacks.c:154
 #, c-format
 msgid "Download size of %s"
-msgstr "%s(r)en deskarga-tamaina"
+msgstr "%sko deskarga-tamaina"
 
-#: src/context-tile-callbacks.c:192
+#: src/context-tile-callbacks.c:166
+#, c-format
+msgid "Installed size of %s"
+msgstr "%sko instalazio-tamaina"
+
+#: src/context-tile-callbacks.c:199
 msgid "All Ages"
 msgstr "Adin guztiak"
 
-#: src/context-tile-callbacks.c:204
+#: src/context-tile-callbacks.c:211
 msgid "Age rating information unavailable"
 msgstr "Ez dago adin balorazioaren informaziorik"
 
-#: src/context-tile-callbacks.c:209
+#: src/context-tile-callbacks.c:216
 msgid "Suitable for all ages"
 msgstr "Egokia adin guztietakoentzat"
 
-#: src/context-tile-callbacks.c:211
+#: src/context-tile-callbacks.c:218
 #, c-format
 msgid "Suitable for ages %d and up"
 msgstr "Egokia %d urtetik gorakoentzat"
 
-#: src/context-tile-callbacks.c:244 src/context-tile-callbacks.c:249
-#: src/context-tile-callbacks.c:277 src/context-tile-callbacks.c:286
-msgid "Unknown"
-msgstr "Ezezaguna"
-
-#: src/context-tile-callbacks.c:254
+#: src/context-tile-callbacks.c:261
 #, c-format
 msgid "Free software licensed under %s"
 msgstr "Software librea %s lizentziapean"
 
-#: src/context-tile-callbacks.c:259
+#: src/context-tile-callbacks.c:266
 msgid "Free software"
 msgstr "Software librea"
 
-#: src/context-tile-callbacks.c:262
+#: src/context-tile-callbacks.c:269
 msgid "Proprietary Software"
 msgstr "Software pribatiboa"
 
-#: src/context-tile-callbacks.c:265
+#: src/context-tile-callbacks.c:272
 #, c-format
 msgid "Special License: %s"
 msgstr "Lizentzia berezia: %s"
 
 #. TRANSLATORS: You can omit the "software" part if your translation makes it obvious we're talking about "libre" and not "gratis"
-#: src/context-tile-callbacks.c:283
+#: src/context-tile-callbacks.c:290
 msgid "Free Software"
 msgstr "Software librea"
 
-#: src/context-tile-callbacks.c:311
+#: src/context-tile-callbacks.c:318
 msgid "Adaptive"
 msgstr "Moldakorra"
 
-#: src/context-tile-callbacks.c:311
+#: src/context-tile-callbacks.c:318
 msgid "Desktop Only"
 msgstr "Mahaigainerako soilik"
 
-#: src/context-tile-callbacks.c:317
+#: src/context-tile-callbacks.c:324
 msgid "Works on desktop, tablets, and phones"
 msgstr "Mahaigainean, tabletetan eta mugikorretan dabil"
 
-#: src/context-tile-callbacks.c:318
+#: src/context-tile-callbacks.c:325
 msgid "May not work on mobile devices"
 msgstr "Baliteke gailu mugikorretan ez ibiltzea"
 
 #. TRANSLATORS: short app safety rating label
-#: src/context-tile-callbacks.c:405 src/context-tile-callbacks.c:408
+#: src/context-tile-callbacks.c:412 src/context-tile-callbacks.c:415
 msgid "Low Risk"
 msgstr "Arrisku txikia"
 
 #. TRANSLATORS: short app safety rating label
-#: src/context-tile-callbacks.c:411
+#: src/context-tile-callbacks.c:418
 msgid "Medium Risk"
 msgstr "Arrisku ertaina"
 
 #. TRANSLATORS: short app safety rating label
-#: src/context-tile-callbacks.c:414
+#: src/context-tile-callbacks.c:421
 msgid "High Risk"
 msgstr "Arrisku handia"
 
-#: src/safety-calculator.c:87
+#: src/safety-calculator.c:80
 msgid "Unknown Permissions"
 msgstr "Baimen ezezagunak"
 
-#: src/safety-calculator.c:88
+#: src/safety-calculator.c:81
 msgid "Permissions are missing for this app."
 msgstr "Aplikazio honen baimenak ezezagunak dira."
 
-#: src/safety-calculator.c:101
+#: src/safety-calculator.c:95
 msgid "No Permissions"
 msgstr "Baimenik ez"
 
-#: src/safety-calculator.c:102
+#: src/safety-calculator.c:96
 msgid "App is fully sandboxed"
 msgstr "Aplikazioa guztiz isolatua dago"
 
-#: src/safety-calculator.c:108
+#: src/safety-calculator.c:103
 msgid "Network Access"
 msgstr "Sarera sarbidea"
 
-#: src/safety-calculator.c:109
+#: src/safety-calculator.c:104
 msgid "Can access the internet"
 msgstr "Internetera sarbidea dauka"
 
-#: src/safety-calculator.c:111
+#: src/safety-calculator.c:106
 msgid "No Network Access"
 msgstr "Sarera sarbiderik ez"
 
-#: src/safety-calculator.c:112
+#: src/safety-calculator.c:107
 msgid "Cannot access the internet"
 msgstr "Ez dauka Internetera sarbiderik"
 
-#: src/safety-calculator.c:117
+#: src/safety-calculator.c:114
 msgid "User Device Access"
 msgstr "Erabiltzailearen gailuetara sarbidea"
 
-#: src/safety-calculator.c:118
+#: src/safety-calculator.c:115
 msgid "Can access devices such as webcams or gaming controllers"
 msgstr "Web kamera eta joko-aginteen erako gailuetara sarbidea dauka"
 
-#: src/safety-calculator.c:120
+#: src/safety-calculator.c:117
 msgid "No User Device Access"
 msgstr "Erabiltzailearen gailuetara sarbiderik ez"
 
-#: src/safety-calculator.c:121
+#: src/safety-calculator.c:118
 msgid "Cannot access devices such as webcams or gaming controllers"
 msgstr "Ez dauka web kamera eta joko-aginteen erako gailuetara sarbiderik"
 
-#: src/safety-calculator.c:126
+#: src/safety-calculator.c:123
 msgid "Input Device Access"
 msgstr "Sarrerako gailuetara sarbidea"
 
-#: src/safety-calculator.c:127
+#: src/safety-calculator.c:124
 msgid "Can access input devices"
 msgstr "Sarrerako gailuetara sarbidea dauka"
 
-#: src/safety-calculator.c:133
+#: src/safety-calculator.c:130
 msgid "Microphone Access and Audio Playback"
 msgstr "Mikrofonora eta audio erreprodukziora sarbidea"
 
-#: src/safety-calculator.c:134
+#: src/safety-calculator.c:131
 msgid "Can listen using microphones and play audio without asking permission"
 msgstr "Mikrofonotik entzun eta audioa erreproduzitu dezake baimenik eskatu gabe"
 
-#: src/safety-calculator.c:140
+#: src/safety-calculator.c:137
 msgid "System Device Access"
 msgstr "Sistemako gailuetara sarbidea"
 
-#: src/safety-calculator.c:141
+#: src/safety-calculator.c:138
 msgid "Can access system devices which require elevated permissions"
 msgstr "Goragoko baimenak behar dituzten sistemako gailuetara sarbidea dauka"
 
-#: src/safety-calculator.c:147
+#: src/safety-calculator.c:144
 msgid "Screen Contents Access"
 msgstr "Pantailako edukietara sarbidea"
 
-#: src/safety-calculator.c:148
+#: src/safety-calculator.c:145
 msgid "Can access the contents of the screen or other windows"
 msgstr "Pantailako edo beste leihoetako edukia ikus dezake"
 
-#: src/safety-calculator.c:154
+#: src/safety-calculator.c:151
 msgid "Legacy Windowing System"
 msgstr "Leiho-sistema zaharra"
 
-#: src/safety-calculator.c:155
+#: src/safety-calculator.c:152
 msgid "Always uses a legacy windowing system (X11)"
 msgstr "Leiho-sistema zaharra (X11) darabil beti"
 
-#: src/safety-calculator.c:162
+#: src/safety-calculator.c:159
 msgid "Can acquire arbitrary permissions"
 msgstr "Baimen arbitrarioak eskura ditzake"
 
-#: src/safety-calculator.c:168
+#: src/safety-calculator.c:165
 msgid "User Settings"
 msgstr "Erabiltza ezarpenak"
 
-#: src/safety-calculator.c:169
+#: src/safety-calculator.c:166
 msgid "Can access and change user settings"
 msgstr "Erabiltzaile ezarpenak atzitu eta alda ditzake"
 
-#: src/safety-calculator.c:175
+#: src/safety-calculator.c:172
 msgid "Full File System Read/Write Access"
 msgstr "Fitxategi-sistema osoan irakurri/idazteko sarbidea"
 
-#: src/safety-calculator.c:176
+#: src/safety-calculator.c:173
 msgid "Can read and write all data on the file system"
 msgstr "Fitxategi-sistemako datu guztiak irakurri eta idatz ditzake"
 
-#: src/safety-calculator.c:183
+#: src/safety-calculator.c:180
 msgid "Home Folder Read/Write Access"
 msgstr "Karpeta nagusian irakurri/idazteko sarbidea"
 
-#: src/safety-calculator.c:184
+#: src/safety-calculator.c:181
 msgid "Can read and write all data in your home directory"
 msgstr "Karpeta nagusiko datu guztiak irakurri eta idatz ditzake"
 
-#: src/safety-calculator.c:191
+#: src/safety-calculator.c:188
 msgid "Full File System Read Access"
 msgstr "Fitxategi-sistema osoa irakurtzeko sarbidea"
 
-#: src/safety-calculator.c:192
+#: src/safety-calculator.c:189
 msgid "Can read all data on the file system"
 msgstr "Fitxategi-sistemako datu guztiak irakur ditzake"
 
-#: src/safety-calculator.c:200
+#: src/safety-calculator.c:197
 msgid "Home Folder Read Access"
 msgstr "Karpeta nagusian irakurtzeko sarbidea"
 
-#: src/safety-calculator.c:201
+#: src/safety-calculator.c:198
 msgid "Can read all data in your home directory"
 msgstr "Karpeta nagusiko datu guztiak irakur ditzake"
 
-#: src/safety-calculator.c:209
+#: src/safety-calculator.c:206
 msgid "Download Folder Read/Write Access"
 msgstr "Deskarga karpetan irakurri/idazteko sarbidea"
 
-#: src/safety-calculator.c:210
+#: src/safety-calculator.c:207
 msgid "Can read and write all data in your downloads directory"
 msgstr "Deskarga karpetako datu guztiak irakurri eta idatz ditzake"
 
-#: src/safety-calculator.c:220
+#: src/safety-calculator.c:217
 msgid "Download Folder Read Access"
 msgstr "Deskarga karpeta irakurtzeko sarbidea"
 
-#: src/safety-calculator.c:221
+#: src/safety-calculator.c:218
 msgid "Can read all data in your downloads directory"
 msgstr "Deskarga karpetako datu guztiak irakur ditzake"
 
-#: src/safety-calculator.c:242
+#: src/safety-calculator.c:235
 msgid "Can read and write all data in the directory"
 msgstr "Direktorioko datu guztiak irakurri eta idatz ditzake"
 
-#: src/safety-calculator.c:266
+#: src/safety-calculator.c:255
 msgid "Can read all data in the directory"
 msgstr "Direktorioko datu guztiak irakur ditzake"
 
-#: src/safety-calculator.c:281
+#: src/safety-calculator.c:271
 msgid "No File System Access"
 msgstr "Fitxategi-sistemara sarbiderik ez"
 
-#: src/safety-calculator.c:282
+#: src/safety-calculator.c:272
 msgid "Cannot access the file system at all"
 msgstr "Ezin du fitxategi-sistema inola ere atzitu"
 
-#: src/safety-calculator.c:289
+#: src/safety-calculator.c:279
 msgid "Uses System Services"
 msgstr "Sistemako zerbitzuak darabiltza"
 
-#: src/safety-calculator.c:290
+#: src/safety-calculator.c:280
 msgid "Can request data from non-portal system services"
 msgstr "Sistemako zerbitzu zuzenei datuak eska diezazkieke"
 
-#: src/safety-calculator.c:296
+#: src/safety-calculator.c:286
 msgid "Uses Session Services"
 msgstr "Saioko zerbitzuak darabiltza"
 
-#: src/safety-calculator.c:297
+#: src/safety-calculator.c:287
 msgid "Can request data from non-portal session services"
 msgstr "Saioko zerbitzu zuzenei datuak eska diezazkieke"
 
-#: src/safety-calculator.c:345
+#: src/safety-calculator.c:332
 msgid "No Service Access"
 msgstr "Ez du zerbitzuetara sarbiderik"
 
-#: src/safety-calculator.c:346
+#: src/safety-calculator.c:333
 msgid "Cannot access non-portal session or system services at all"
 msgstr "Ez dauka sistemako edo saioko zerbitzu zuzenetara inolako sarbiderik"
 
-#: src/safety-calculator.c:354
+#: src/safety-calculator.c:372
 msgid "Verified App Developer"
 msgstr "Aplikazio-garatzaile egiaztatua"
 
-#: src/safety-calculator.c:355
+#: src/safety-calculator.c:373
 msgid "The developer of this app has been verified to be who they say they are"
 msgstr "Aplikazio honen garatzailea berak dioen hura dela egiaztatu da"
 
-#: src/safety-calculator.c:364
+#: src/safety-calculator.c:382
 msgid "Proprietary Code"
 msgstr "Kode pribatiboa"
 
-#: src/safety-calculator.c:365
+#: src/safety-calculator.c:383
 msgid ""
 "The source code is not public, so it cannot be independently audited and "
 "might be unsafe"
 msgstr "Iturburu kodea ez da publikoa, ezin da era independentean auditatu, eta baliteke segurua ez izatea"
 
-#: src/safety-calculator.c:375
+#: src/safety-calculator.c:393
 msgid "Auditable Code"
 msgstr "Kode auditagarria"
 
-#: src/safety-calculator.c:376
+#: src/safety-calculator.c:394
 msgid ""
 "The source code is public and can be independently audited, which makes the "
 "app more likely to be safe"
 msgstr "Iturburu kodea publikoa da, independenteki audita daiteke, eta aplikazioa segurua izatea errazten du"
 
-#: src/safety-calculator.c:516
+#: src/safety-calculator.c:532
 #, c-format
 msgid "Use the %s System Service"
 msgstr "%s sistemako zerbitzuaren erabilera"
 
-#: src/safety-calculator.c:520
+#: src/safety-calculator.c:536
 #, c-format
 msgid "Use the %s Session Service"
 msgstr "%s saioko zerbitzuaren erabilera"
 
-#: src/safety-calculator.c:524
+#: src/safety-calculator.c:540
 #, c-format
 msgid "Use the %s Service"
 msgstr "%s zerbitzuaren erabilera"
 
-#: src/safety-calculator.c:534
+#: src/safety-calculator.c:550
 msgid "Can see the non-portal service"
 msgstr "Zuzeneko zerbitzua ikus dezake"
 
-#: src/safety-calculator.c:536
+#: src/safety-calculator.c:552
 msgid "Can talk to the non-portal service"
 msgstr "Zuzeneko zerbitzuarekin hitz egin dezake"
 
-#: src/safety-calculator.c:538
+#: src/safety-calculator.c:554
 msgid "Can own the non-portal service"
 msgstr "Zuzeneko zerbitzua beregana dezake"
 
-#: src/safety-calculator.c:553
+#: src/safety-calculator.c:569
 msgid "Global Menu Integration"
 msgstr "Menu orokorrarekin integrazioa"
 
-#: src/safety-calculator.c:554
+#: src/safety-calculator.c:570
 msgid "Can display its menus in a global menu bar"
 msgstr "Bere menuak menu orokorraren barran erakuts ditzake"
 
-#: src/safety-calculator.c:559
+#: src/safety-calculator.c:575
 msgid "KDE Settings Integration"
 msgstr "KDEren ezarpenen integrazioa"
 
-#: src/safety-calculator.c:560
+#: src/safety-calculator.c:576
 msgid "Can detect when KDE desktop settings change"
 msgstr "KDE mahaigaineko ezarpenen aldaketak detektatu ditzake"
 
-#: src/safety-calculator.c:565
+#: src/safety-calculator.c:581
 msgid "KDE Global Settings"
 msgstr "KDEren ezarpen orokorrak"
 
-#: src/safety-calculator.c:566
+#: src/safety-calculator.c:582
 msgid "Can read KDE desktop preferences like fonts and colors"
 msgstr "KDE mahaigaineko hobespenak irakur ditzake, esaterako letra-tipo eta koloreei buruzkoak"
 
-#: src/safety-calculator.c:571
+#: src/safety-calculator.c:587
 msgid "Secret Storage Service"
 msgstr "Biltegiratze sekretuaren zerbitzua"
 
-#: src/safety-calculator.c:572
+#: src/safety-calculator.c:588
 msgid "Can store and retrieve its own passwords using the system keyring"
 msgstr "Bere pasahitzak sistemako gako-sorta erabiliz gorde eta eskura ditzake"
 
-#: src/safety-calculator.c:577
+#: src/safety-calculator.c:593
 msgid "Desktop Notifications Service"
 msgstr "Mahaigaineko jakinarazpenen zerbitzua"
 
-#: src/safety-calculator.c:578
+#: src/safety-calculator.c:594
 msgid "Can send desktop notifications"
 msgstr "Mahaigaineko jakinarazpenak bidal ditzake"
 
-#: src/safety-calculator.c:584
+#: src/safety-calculator.c:600
 msgid "System Tray Integration"
 msgstr "Sistemako erretiluarekin integrazioa"
 
-#: src/safety-calculator.c:585
+#: src/safety-calculator.c:601
 msgid "Can display an icon in the system tray"
 msgstr "Sistemako erretiluan ikono bat erakuts dezake"
 
-#: src/safety-calculator.c:590
+#: src/safety-calculator.c:606
 msgid "KDE Connect Integration"
 msgstr "KDE Connect-ekin integrazioa"
 
-#: src/safety-calculator.c:591
+#: src/safety-calculator.c:607
 msgid "Can interact with devices paired via KDE Connect"
 msgstr "KDE Connect bidez parekatutako gailuekin interaktua dezake"
 
@@ -3454,6 +3603,12 @@ msgctxt "shortcut window"
 msgid "Quit Bazaar"
 msgstr "Irten"
 
+#. Translators: The other Linux distributions, in the install statistics
+#: src/stats-types.vala:63
+msgctxt "Distribution"
+msgid "Other"
+msgstr "Beste bat"
+
 #: src/transaction-notification.c:133
 #, c-format
 msgid "%s Installed"
@@ -3463,35 +3618,148 @@ msgstr "%s instalatu da"
 msgid "The app is ready to be used"
 msgstr "Aplikazioa erabiltzeko prest dago"
 
-#: src/update-worker.c:263
+#: src/update-worker.c:278
 msgid "Updates Are Out of Date"
 msgstr "Eguneratzeak zaharkituta daude"
 
-#: src/update-worker.c:264
+#: src/update-worker.c:279
 msgid "Please check for available updates"
 msgstr "Begiratu eguneratzerik dagoen"
 
-#: src/update-worker.c:449
+#: src/update-worker.c:535
 #, c-format
 msgid "%u App Updated"
 msgid_plural "%u Apps Updated"
 msgstr[0] "Aplikazio %u eguneratu da"
 msgstr[1] "%u aplikazio eguneratu dira"
 
-#: src/update-worker.c:452
+#: src/update-worker.c:538
 #, c-format
 msgid "%s has been updated."
 msgstr "%s eguneratu da."
 
-#: src/update-worker.c:455
+#: src/update-worker.c:541
 #, c-format
 msgid "%s and %s have been updated."
 msgstr "%s eta %s eguneratu dira."
 
-#: src/update-worker.c:459
+#: src/update-worker.c:545
 #, c-format
 msgid "Includes %s, %s and %s."
 msgstr "%s, %s eta %s barne."
+
+#~ msgid "Set Up System Flathub?"
+#~ msgstr "Sistemako Flathub konfiguratu?"
+
+#~ msgid ""
+#~ "The system Flathub remote is not set up. Bazaar requires Flathub to be "
+#~ "configured on the system Flatpak installation to browse and install "
+#~ "applications.\n"
+#~ "\n"
+#~ "You can still use Bazaar to browse and remove already installed apps."
+#~ msgstr ""
+#~ "Sistemako Flathub urruneko biltegia ez dago konfiguratuta. Bazaar "
+#~ "erabilita aplikazioak arakatu eta instalatzeko, Flathub konfiguratuta "
+#~ "egon behar da sistemako Flatpak instalazioan.\n"
+#~ "\n"
+#~ "Bestela, Bazaar soilik instalatutako aplikazioak nabigatu eta kentzeko "
+#~ "erabili ahalko duzu."
+
+#~ msgid "Open Screenshot Viewer"
+#~ msgstr "Ireki pantaila-argazki ikustailea"
+
+#, c-format
+#~ msgid "%.2fM Total Installs"
+#~ msgstr "%.2fM instalazio guztira"
+
+#, c-format
+#~ msgid "%.2fK Total Installs"
+#~ msgstr "%.2fK instalazio guztira"
+
+#, c-format
+#~ msgid "%'d Total Installs"
+#~ msgstr "%'d instalazio guztira"
+
+#~ msgid "Inspector Menu"
+#~ msgstr "Ikuskatze-menua"
+
+#~ msgid "Notice for Ubuntu Users"
+#~ msgstr "Oharra Ubuntu erabiltzaileentzat"
+
+#~ msgid ""
+#~ "Ubuntu 25.10 and newer have changed default security rules in a way that "
+#~ "makes it <b>impossible to install apps</b> from the Flatpak version of "
+#~ "Bazaar. For the time being, please use the apt package instead. Install "
+#~ "it with\n"
+#~ "\n"
+#~ "<tt>sudo apt install bazaar</tt>\n"
+#~ "\n"
+#~ "You can then remove this Flatpak version with\n"
+#~ "\n"
+#~ "<tt>flatpak uninstall io.github.kolunmi.Bazaar</tt>"
+#~ msgstr ""
+#~ "Ubunturen 25.10 bertsioak eta berriagoek segurtasun-arau lehenentsiak "
+#~ "aldatu dituzte, Bazaarren Flatpak bertsioa erabiliz <b>aplikazioak "
+#~ "instalatzea ezinezko</b> bihurtuz. Oraingoz, erabili apt paketea. "
+#~ "Instalatu pakete hori honela:\n"
+#~ "\n"
+#~ "<tt>sudo apt install bazaar</tt>\n"
+#~ "\n"
+#~ "Flatpak bertsio hau ezaba dezakezu honakoa exekutatuz:\n"
+#~ "\n"
+#~ "<tt>flatpak uninstall io.github.kolunmi.Bazaar</tt>"
+
+#~ msgid "Continue Anyway"
+#~ msgstr "Jarraitu halere"
+
+#~ msgid "For This User Only"
+#~ msgstr "Erabiltzaile honentzat soilik"
+
+#~ msgid "this user"
+#~ msgstr "erabiltzaile hau"
+
+#~ msgid "all users"
+#~ msgstr "erabiltzaile guztiak"
+
+#, c-format
+#~ msgid "Install %s?"
+#~ msgstr "%s instalatu?"
+
+#~ msgid ""
+#~ "Select which version to install. May install additional shared components"
+#~ msgstr ""
+#~ "Hautatu zein bertsio instalatu nahi duzun. Baliteke partekatutako beste "
+#~ "osagai batzuk ere instalatzea."
+
+#~ msgid "May install additional shared components"
+#~ msgstr "Baliteke partekatutako osagai gehigarriak instalatzea"
+
+#~ msgid "_Install"
+#~ msgstr "_Instalatu"
+
+#~ msgid "Ubuntu Troubles!"
+#~ msgstr "Arazoak Ubuntun!"
+
+#~ msgid "Malformed Link"
+#~ msgstr "Gaizki eratutako esteka"
+
+#~ msgid ""
+#~ "The link used to open this app has incorrect capitalization and may stop "
+#~ "working in the future.\n"
+#~ "\n"
+#~ "This is most likely caused by KRunner sending incorrect app IDs"
+#~ msgstr ""
+#~ "Aplikazio hau irekitzeko erabilitako estekak maiuskulen okerreko "
+#~ "erabilera dauka, eta baliteke noizbait funtzionatzeari uztea.\n"
+#~ "\n"
+#~ "Seguruenera hau KRunner-ek okerreko aplikazio IDak bidaltzen dituelako "
+#~ "izango da."
+
+#~ msgid "No Results"
+#~ msgstr "Emaitzarik ez"
+
+#~ msgid "Try a different search query"
+#~ msgstr "Saiatu beste bilaketa batekin"
 
 #~ msgid "Exhibit app page"
 #~ msgstr "Aplikazio baten orria"
@@ -3529,9 +3797,6 @@ msgstr "%s, %s eta %s barne."
 #~ "erabiltzea dakar. Ondorioz, aplikazioen eguneratze automatikorako "
 #~ "eginbideak pausatu egiten dira sareko konexio neurtua erabiltzean edo "
 #~ "energia aurrezpena aktibatuta dagoenean."
-
-#~ msgid "User Data"
-#~ msgstr "Erabiltzaile-datuak"
 
 #~ msgid "Free"
 #~ msgstr "Librea"

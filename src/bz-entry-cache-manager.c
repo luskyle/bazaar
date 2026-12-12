@@ -45,6 +45,7 @@ struct _BzEntryCacheManager
   guint  living_entries;
 
   DexScheduler *scheduler;
+  DexLimiter   *write_limiter;
   guint64       memory_usage;
 
   DexPromise *init;
@@ -136,6 +137,10 @@ read_task_fiber (ReadTaskData *data);
 static DexFuture *
 enumerate_disk_fiber (GWeakRef *wr);
 
+static DexFuture *
+remove_fiber (BzWeakRef         *wr,
+              const char *const *unique_ids);
+
 static void
 bz_entry_cache_manager_dispose (GObject *object)
 {
@@ -144,6 +149,7 @@ bz_entry_cache_manager_dispose (GObject *object)
   g_mutex_clear (&self->mutex);
 
   dex_clear (&self->scheduler);
+  dex_clear (&self->write_limiter);
   dex_clear (&self->watch_task);
 
   g_clear_pointer (&self->init, dex_unref);
@@ -225,7 +231,8 @@ bz_entry_cache_manager_init (BzEntryCacheManager *self)
 {
   g_mutex_init (&self->mutex);
 
-  self->scheduler = dex_thread_pool_scheduler_new ();
+  self->scheduler     = dex_thread_pool_scheduler_new ();
+  self->write_limiter = dex_limiter_new (MAX_CONCURRENT_WRITES);
 
   self->init       = dex_promise_new ();
   self->alive_hash = g_hash_table_new_full (
@@ -281,7 +288,8 @@ bz_entry_cache_manager_add (BzEntryCacheManager *self,
   data->unique_id_checksum = g_strdup (bz_entry_get_unique_id_checksum (entry));
   data->entry              = g_object_ref (entry);
 
-  future = dex_scheduler_spawn (
+  future = dex_limiter_run (
+      self->write_limiter,
       self->scheduler,
       bz_get_dex_stack_size (),
       (DexFiberFunc) write_task_fiber,
@@ -349,6 +357,26 @@ bz_entry_cache_manager_enumerate_disk (BzEntryCacheManager *self)
       (DexFiberFunc) enumerate_disk_fiber,
       bz_track_weak (self), bz_weak_release);
   return g_steal_pointer (&future);
+}
+
+DexFuture *
+bz_entry_cache_manager_remove (BzEntryCacheManager *self,
+                               const char *const   *unique_ids)
+{
+  g_autoptr (BzWeakRef) wr = NULL;
+
+  dex_return_error_if_fail (BZ_IS_ENTRY_CACHE_MANAGER (self));
+  dex_return_error_if_fail (unique_ids != NULL);
+
+  wr = bz_weak_ref_new (self);
+
+  return dex_scheduler_spawnv (
+      self->scheduler,
+      bz_get_dex_stack_size (),
+      G_CALLBACK (remove_fiber),
+      2,
+      BZ_TYPE_WEAK_REF, wr,
+      G_TYPE_STRV, unique_ids);
 }
 
 static DexFuture *
@@ -790,6 +818,41 @@ enumerate_disk_fiber (GWeakRef *wr)
 
 done:
   return dex_future_new_take_boxed (G_TYPE_HASH_TABLE, g_steal_pointer (&set));
+}
+
+static DexFuture *
+remove_fiber (BzWeakRef         *wr,
+              const char *const *unique_ids)
+{
+  g_autoptr (BzEntryCacheManager) self = NULL;
+  g_autoptr (BzGuard) guard            = NULL;
+  g_autofree char *main_cache          = NULL;
+
+  bz_weak_get_or_return_reject (self, &wr->ref);
+
+  BZ_BEGIN_GUARD_WITH_CONTEXT (&guard, &self->alive_mutex, &self->alive_gate);
+  BZ_BEGIN_GUARD_WITH_CONTEXT (&guard, &self->reading_mutex, &self->reading_gate);
+  BZ_BEGIN_GUARD_WITH_CONTEXT (&guard, &self->writing_mutex, &self->writing_gate);
+
+  main_cache = bz_dup_module_dir ();
+  for (guint i = 0; unique_ids[i] != NULL; i++)
+    {
+      g_autoptr (GError) local_error = NULL;
+      g_autoptr (GFile) file         = NULL;
+      g_autofree char *checksum      = NULL;
+      g_autofree char *path          = NULL;
+
+      checksum = g_compute_checksum_for_string (G_CHECKSUM_MD5, unique_ids[i], -1);
+      path     = g_build_filename (main_cache, checksum, NULL);
+      file     = g_file_new_for_path (path);
+
+      if (!g_file_delete (file, NULL, &local_error) &&
+          !g_error_matches (local_error, G_IO_ERROR, G_IO_ERROR_NOT_FOUND))
+        g_warning ("Failed to remove cached entry %s at %s: %s",
+                   unique_ids[i], path, local_error->message);
+    }
+
+  return dex_future_new_true ();
 }
 
 static DexFuture *

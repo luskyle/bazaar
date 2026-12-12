@@ -22,9 +22,9 @@
 #define BAZAAR_MODULE "entry-group"
 
 #include "bz-entry-group.h"
+#include <bzvala.h>
 #include "env.h"
 #include "io.h"
-#include "bz-size-result.h"
 #include "util.h"
 
 typedef enum
@@ -35,6 +35,7 @@ typedef enum
   ENTRY_UPDATABLE_AVAILABLE   = 1 << 3,
   ENTRY_REMOVABLE             = 1 << 4,
   ENTRY_REMOVABLE_AVAILABLE   = 1 << 5,
+  ENTRY_EOL                   = 1 << 6,
 } EntryStateFlags;
 
 struct _BzEntryGroup
@@ -112,6 +113,7 @@ enum
   PROP_SEARCH_TOKENS,
   PROP_UI_ENTRY,
   PROP_EOL,
+  PROP_INSTALLED_EOL,
   PROP_INSTALLED_SIZE,
   PROP_N_ADDONS,
   PROP_DONATION_URL,
@@ -161,6 +163,7 @@ bz_entry_group_dispose (GObject *object)
 
   g_clear_object (&self->unique_ids);
   g_clear_object (&self->installed_versions);
+  g_clear_object (&self->addon_group_ids);
   g_clear_pointer (&self->state_flags, g_array_unref);
 
   g_clear_pointer (&self->id, g_free);
@@ -236,6 +239,9 @@ bz_entry_group_get_property (GObject    *object,
     case PROP_EOL:
       g_value_set_string (value, bz_entry_group_get_eol (self));
       break;
+    case PROP_INSTALLED_EOL:
+      g_value_set_boolean (value, bz_entry_group_get_installed_is_eol (self));
+      break;
     case PROP_INSTALLED_SIZE:
       g_value_set_uint64 (value, bz_entry_group_get_installed_size (self));
       break;
@@ -304,6 +310,7 @@ bz_entry_group_set_property (GObject      *object,
     case PROP_IS_VERIFIED:
     case PROP_SEARCH_TOKENS:
     case PROP_EOL:
+    case PROP_INSTALLED_EOL:
     case PROP_UI_ENTRY:
     case PROP_INSTALLABLE:
     case PROP_UPDATABLE:
@@ -420,6 +427,12 @@ bz_entry_group_class_init (BzEntryGroupClass *klass)
       g_param_spec_string (
           "eol",
           NULL, NULL, NULL,
+          G_PARAM_READABLE);
+
+  props[PROP_INSTALLED_EOL] =
+      g_param_spec_boolean (
+          "installed-eol",
+          NULL, NULL, FALSE,
           G_PARAM_READABLE);
 
   props[PROP_INSTALLED_SIZE] =
@@ -837,6 +850,13 @@ bz_entry_group_get_cache_size (BzEntryGroup *self)
   return self->cache_size;
 }
 
+DexFuture *
+bz_entry_group_has_user_data (BzEntryGroup *self)
+{
+  g_return_val_if_fail (BZ_IS_ENTRY_GROUP (self), NULL);
+  return bz_user_data_exists (self->id);
+}
+
 BzResult *
 bz_entry_group_dup_ui_entry (BzEntryGroup *self)
 {
@@ -1003,12 +1023,6 @@ bz_entry_group_add (BzEntryGroup *self,
       eol = bz_entry_get_eol (entry);
       if (eol == NULL && runtime != NULL)
         eol = bz_entry_get_eol (runtime);
-      if (eol != NULL)
-        {
-          g_clear_pointer (&self->eol, g_free);
-          self->eol = g_strdup (eol);
-          g_object_notify_by_pspec (G_OBJECT (self), props[PROP_EOL]);
-        }
     }
 
   title          = bz_entry_get_title (entry);
@@ -1047,8 +1061,8 @@ bz_entry_group_add (BzEntryGroup *self,
           gtk_string_list_remove (self->unique_ids, existing);
           gtk_string_list_remove (self->installed_versions, existing);
         }
-      gtk_string_list_splice (self->unique_ids, 0, 0, (const char *const[]) { unique_id, NULL });
-      gtk_string_list_splice (self->installed_versions, 0, 0, (const char *const[]) { installed_version != NULL ? installed_version : "", NULL });
+      gtk_string_list_splice (self->unique_ids, 0, 0, (const char *const[]){ unique_id, NULL });
+      gtk_string_list_splice (self->installed_versions, 0, 0, (const char *const[]){ installed_version != NULL ? installed_version : "", NULL });
 
       if (title != NULL)
         {
@@ -1244,6 +1258,10 @@ bz_entry_group_add (BzEntryGroup *self,
           g_object_notify_by_pspec (G_OBJECT (self), props[PROP_INSTALLABLE]);
         }
     }
+
+  if (eol != NULL)
+    state_flags |= ENTRY_EOL;
+
   if (existing != G_MAXUINT)
     g_array_index (self->state_flags, gint32, existing) = state_flags;
   else
@@ -1251,6 +1269,72 @@ bz_entry_group_add (BzEntryGroup *self,
 
   if (!is_addon && is_searchable)
     self->searchable = TRUE;
+
+  {
+    guint    n_ids   = 0;
+    gboolean all_eol = FALSE;
+
+    n_ids   = g_list_model_get_n_items (G_LIST_MODEL (self->unique_ids));
+    all_eol = n_ids > 0;
+
+    for (guint i = 0; i < n_ids; i++)
+      {
+        if (!(g_array_index (self->state_flags, gint32, i) & ENTRY_EOL))
+          {
+            all_eol = FALSE;
+            break;
+          }
+      }
+
+    if (all_eol && eol != NULL)
+      {
+        if (g_strcmp0 (self->eol, eol) != 0)
+          {
+            g_clear_pointer (&self->eol, g_free);
+            self->eol = g_strdup (eol);
+            g_object_notify_by_pspec (G_OBJECT (self), props[PROP_EOL]);
+          }
+      }
+    else if (self->eol != NULL)
+      {
+        g_clear_pointer (&self->eol, g_free);
+        g_object_notify_by_pspec (G_OBJECT (self), props[PROP_EOL]);
+      }
+  }
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_INSTALLED_EOL]);
+}
+
+gboolean
+bz_entry_group_get_installed_is_eol (BzEntryGroup *self)
+{
+  guint n_ids = 0;
+
+  n_ids = g_list_model_get_n_items (G_LIST_MODEL (self->unique_ids));
+  for (guint i = 0; i < n_ids; i++)
+    {
+      gint32 flags = 0;
+
+      flags = g_array_index (self->state_flags, gint32, i);
+      if ((flags & ENTRY_REMOVABLE) && (flags & ENTRY_EOL))
+        return TRUE;
+    }
+
+  return FALSE;
+}
+
+gboolean
+bz_entry_group_get_unique_id_is_eol (BzEntryGroup *self,
+                                     const char   *unique_id)
+{
+  g_autoptr (GMutexLocker) locker = NULL;
+  guint index                     = 0;
+
+  locker = g_mutex_locker_new (&self->mutex);
+  index  = gtk_string_list_find (self->unique_ids, unique_id);
+
+  return index != G_MAXUINT &&
+         (g_array_index (self->state_flags, gint32, index) & ENTRY_EOL) != 0;
 }
 
 void
@@ -1309,7 +1393,7 @@ installed_changed (BzEntryGroup *self,
   state_flags = g_array_index (self->state_flags, gint32, index);
 
   gtk_string_list_splice (self->installed_versions, index, 1,
-                          (const char *const[]) {
+                          (const char *const[]){
                               version != NULL ? version : "",
                               NULL });
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_INSTALLED_VERSIONS]);
@@ -1399,6 +1483,7 @@ installed_changed (BzEntryGroup *self,
   self->cache_size     = 0;
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_USER_DATA_SIZE]);
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CACHE_SIZE]);
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_INSTALLED_EOL]);
 }
 
 static void
@@ -1827,19 +1912,19 @@ bz_entry_group_deserialize (BzEntryGroup *self,
       else if (g_strcmp0 (key, "unique-ids") == 0)
         {
           g_autoptr (GVariantIter) ids_iter = NULL;
-          g_autofree char *uid              = NULL;
+          const char *uid                   = NULL;
 
           ids_iter = g_variant_iter_new (value);
-          while (g_variant_iter_next (ids_iter, "s", &uid))
+          while (g_variant_iter_next (ids_iter, "&s", &uid))
             gtk_string_list_append (self->unique_ids, uid);
         }
       else if (g_strcmp0 (key, "installed-versions") == 0)
         {
           g_autoptr (GVariantIter) iv_iter = NULL;
-          g_autofree char *iv              = NULL;
+          const char *iv                   = NULL;
 
           iv_iter = g_variant_iter_new (value);
-          while (g_variant_iter_next (iv_iter, "s", &iv))
+          while (g_variant_iter_next (iv_iter, "&s", &iv))
             gtk_string_list_append (self->installed_versions, iv);
         }
       else if (g_strcmp0 (key, "state-flags") == 0)
@@ -1854,10 +1939,10 @@ bz_entry_group_deserialize (BzEntryGroup *self,
       else if (g_strcmp0 (key, "addon-group-ids") == 0)
         {
           g_autoptr (GVariantIter) addon_iter = NULL;
-          g_autofree char *addon_id           = NULL;
+          const char *addon_id                = NULL;
 
           addon_iter = g_variant_iter_new (value);
-          while (g_variant_iter_next (addon_iter, "s", &addon_id))
+          while (g_variant_iter_next (addon_iter, "&s", &addon_id))
             bz_entry_group_append_addon_group_id (self, addon_id);
         }
       else if (g_strcmp0 (key, "mini-icon") == 0)
@@ -1877,7 +1962,7 @@ bz_entry_group_reconcile_with_installed_set (BzEntryGroup *self,
                                              GHashTable   *installed_set)
 {
   g_autoptr (GMutexLocker) locker = NULL;
-  guint n_ids                     = 0;
+  guint    n_ids                  = 0;
   gboolean any_installed          = FALSE;
 
   g_return_val_if_fail (BZ_IS_ENTRY_GROUP (self), FALSE);
@@ -1896,9 +1981,13 @@ bz_entry_group_reconcile_with_installed_set (BzEntryGroup *self,
       g_autoptr (GtkStringObject) uid_obj = NULL;
       const char *uid                     = NULL;
       gint32      flags                   = 0;
+      gint32      previous_flags          = 0;
 
       uid_obj = g_list_model_get_item (G_LIST_MODEL (self->unique_ids), i);
       uid     = gtk_string_object_get_string (uid_obj);
+
+      previous_flags = g_array_index (self->state_flags, gint32, i);
+      flags          = previous_flags & ENTRY_EOL;
 
       if (g_hash_table_contains (installed_set, uid))
         {
@@ -1921,6 +2010,7 @@ bz_entry_group_reconcile_with_installed_set (BzEntryGroup *self,
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_REMOVABLE_AND_AVAILABLE]);
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_INSTALLABLE]);
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_INSTALLABLE_AND_AVAILABLE]);
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_INSTALLED_EOL]);
 
   return any_installed;
 }

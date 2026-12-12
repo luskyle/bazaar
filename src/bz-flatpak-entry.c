@@ -26,15 +26,14 @@
 #include <glib/gi18n.h>
 #include <xmlb.h>
 
-#include "bz-app-permissions.h"
 #include "bz-application-map-factory.h"
 #include "bz-application.h"
 #include "bz-appstream-parser.h"
 #include "bz-flatpak-private.h"
-#include "io.h"
 #include "bz-result.h"
 #include "bz-serializable.h"
-#include "bz-state-info.h"
+#include <bzvala.h>
+#include "io.h"
 
 #define VERSION_SUFFIX_REGEX "\\s+[0-9][0-9.]*\\s*$"
 
@@ -351,10 +350,14 @@ bz_flatpak_entry_real_deserialize (BzSerializable *serializable,
         self->addon_extension_of_ref = g_variant_dup_string (value, NULL);
     }
 
-  if (self->is_installed_ref)
+  if (!bz_entry_deserialize (BZ_ENTRY (self), import, error))
+    return FALSE;
+
+  if (self->is_installed_ref &&
+      bz_entry_get_icon_paintable (BZ_ENTRY (self)) == NULL)
     apply_icon_theme (self);
 
-  return bz_entry_deserialize (BZ_ENTRY (self), import, error);
+  return TRUE;
 }
 
 static void
@@ -414,7 +417,7 @@ bz_flatpak_entry_new_for_ref (FlatpakRef    *ref,
   g_autofree char *unique_id_checksum      = NULL;
   guint64          download_size           = 0;
   guint64          installed_size          = 0;
-  const char      *title                   = NULL;
+  g_autofree char *title                   = NULL;
   const char      *eol                     = NULL;
   const char      *remote_name             = NULL;
   g_autoptr (GdkPaintable) icon_paintable  = NULL;
@@ -608,11 +611,11 @@ bz_flatpak_entry_new_for_ref (FlatpakRef    *ref,
   if (title == NULL)
     {
       if (self->application_name != NULL)
-        title = self->application_name;
+        title = g_strdup (self->application_name);
       else if (self->runtime_name != NULL)
-        title = self->runtime_name;
+        title = g_strdup (self->runtime_name);
       else
-        title = self->flatpak_id;
+        title = g_strdup (self->flatpak_id);
     }
 
   if ((kinds & BZ_ENTRY_KIND_RUNTIME) && !(kinds & BZ_ENTRY_KIND_ADDON) && self->flatpak_version != NULL)
@@ -630,6 +633,7 @@ bz_flatpak_entry_new_for_ref (FlatpakRef    *ref,
         }
       stripped_title = g_regex_replace (version_regex, title, -1, 0, "", 0, NULL);
 
+      g_free (title);
       title = g_strdup_printf ("%s %s", stripped_title, self->flatpak_version);
     }
 
@@ -670,11 +674,37 @@ bz_flatpak_ref_parts_format_unique (const char *origin,
                                     const char *fmt,
                                     gboolean    user)
 {
-  return g_strdup_printf (
-      "FLATPAK-%s::%s::%s",
-      user ? "USER" : "SYSTEM",
-      origin != NULL ? origin : "bundle",
-      fmt);
+  g_autofree char *key = NULL;
+
+  key = bz_flatpak_remote_key (origin != NULL ? origin : "bundle", user);
+  return g_strconcat (key, fmt, NULL);
+}
+
+char *
+bz_flatpak_remote_key (const char *remote,
+                       gboolean    user)
+{
+  return g_strdup_printf ("FLATPAK-%s::%s::", user ? "USER" : "SYSTEM", remote);
+}
+
+char *
+bz_flatpak_unique_id_dup_remote_key (const char *unique_id)
+{
+  const char *scope_end = NULL;
+  const char *name_end  = NULL;
+
+  if (unique_id == NULL || !g_str_has_prefix (unique_id, "FLATPAK-"))
+    return NULL;
+
+  scope_end = strstr (unique_id, "::");
+  if (scope_end == NULL)
+    return NULL;
+
+  name_end = strstr (scope_end + 2, "::");
+  if (name_end == NULL)
+    return NULL;
+
+  return g_strndup (unique_id, name_end + 2 - unique_id);
 }
 
 char *

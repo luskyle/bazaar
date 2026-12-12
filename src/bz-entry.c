@@ -25,21 +25,15 @@
 
 #include <json-glib/json-glib.h>
 
-#include "bz-app-permissions.h"
 #include "bz-async-texture.h"
 #include "bz-category-flags.h"
-#include "bz-country-data-point.h"
-#include "bz-data-point.h"
+#include <bzvala.h>
 #include "bz-entry.h"
+#include "bz-serializable.h"
 #include "env.h"
 #include "global-net.h"
 #include "io.h"
-#include "bz-release.h"
-#include "bz-repository.h"
-#include "bz-serializable.h"
-#include "bz-url.h"
 #include "util.h"
-#include "bz-verification-status.h"
 
 G_DEFINE_FLAGS_TYPE (
     BzEntryKind,
@@ -126,6 +120,7 @@ typedef struct
   BzVerificationStatus *verification_status;
   GListModel           *download_stats;
   GListModel           *download_stats_per_country;
+  GListModel           *download_stats_per_distro;
   int                   recent_downloads;
   int                   total_downloads;
   int                   favorites_count;
@@ -153,6 +148,7 @@ enum
   PROP_EOL,
   PROP_DESCRIPTION,
   PROP_DOWNLOAD_STATS_PER_COUNTRY,
+  PROP_DOWNLOAD_STATS_PER_DISTRO,
   PROP_LONG_DESCRIPTION,
   PROP_REMOTE_REPO_NAME,
   PROP_URL,
@@ -207,11 +203,9 @@ BZ_DEFINE_DATA (
       GWeakRef self;
       int      prop;
       char    *id;
-      char    *developer;
     },
     g_weak_ref_clear (&self->self);
-    BZ_RELEASE_DATA (id, g_free);
-    BZ_RELEASE_DATA (developer, g_free));
+    BZ_RELEASE_DATA (id, g_free));
 static DexFuture *
 query_flathub_fiber (QueryFlathubData *data);
 static DexFuture *
@@ -351,7 +345,6 @@ bz_entry_get_property (GObject    *object,
       g_value_set_string (value, priv->developer_id);
       break;
     case PROP_DEVELOPER_APPS:
-      query_flathub (self, PROP_DEVELOPER_APPS);
       g_value_set_object (value, priv->developer_apps);
       break;
     case PROP_SIMILAR_APPS:
@@ -428,6 +421,10 @@ bz_entry_get_property (GObject    *object,
     case PROP_DOWNLOAD_STATS_PER_COUNTRY:
       query_flathub (self, PROP_DOWNLOAD_STATS_PER_COUNTRY);
       g_value_set_object (value, priv->download_stats_per_country);
+      break;
+    case PROP_DOWNLOAD_STATS_PER_DISTRO:
+      query_flathub (self, PROP_DOWNLOAD_STATS_PER_DISTRO);
+      g_value_set_object (value, priv->download_stats_per_distro);
       break;
     case PROP_RECENT_DOWNLOADS:
       query_flathub (self, PROP_RECENT_DOWNLOADS);
@@ -659,6 +656,10 @@ bz_entry_set_property (GObject      *object,
             priv->download_stats_per_country = g_value_dup_object (value);
           }
       }
+      break;
+    case PROP_DOWNLOAD_STATS_PER_DISTRO:
+      g_clear_object (&priv->download_stats_per_distro);
+      priv->download_stats_per_distro = g_value_dup_object (value);
       break;
     case PROP_RECENT_DOWNLOADS:
       priv->recent_downloads = g_value_get_int (value);
@@ -1032,6 +1033,13 @@ bz_entry_class_init (BzEntryClass *klass)
   props[PROP_DOWNLOAD_STATS_PER_COUNTRY] =
       g_param_spec_object (
           "download-stats-per-country",
+          NULL, NULL,
+          G_TYPE_LIST_MODEL,
+          G_PARAM_READWRITE);
+
+  props[PROP_DOWNLOAD_STATS_PER_DISTRO] =
+      g_param_spec_object (
+          "download-stats-per-distro",
           NULL, NULL,
           G_TYPE_LIST_MODEL,
           G_PARAM_READWRITE);
@@ -1716,10 +1724,7 @@ bz_entry_real_deserialize (BzSerializable *serializable,
   if (priv->permissions == NULL)
     priv->permissions = bz_app_permissions_new ();
 
-  if (!bz_app_permissions_deserialize (priv->permissions, import, error))
-    {
-      g_warning ("Failed to deserialize app permissions");
-    }
+  bz_app_permissions_deserialize (priv->permissions, import);
 
   return TRUE;
 }
@@ -2327,6 +2332,8 @@ bz_entry_calc_usefulness (BzEntry *self)
 
   score -= priv->eol != NULL ? 500 : 0;
 
+  score += priv->unique_id != NULL && g_str_has_prefix (priv->unique_id, "FLATPAK-SYSTEM::") ? 1 : 0;
+
   return score;
 }
 
@@ -2351,33 +2358,23 @@ bz_entry_deserialize (BzEntry  *self,
   return bz_entry_real_deserialize (BZ_SERIALIZABLE (self), import, error);
 }
 
-GIcon *
-bz_load_mini_icon_sync (const char *unique_id_checksum,
-                        const char *path)
+static GMutex     pending_mini_icons_mutex;
+static GPtrArray *pending_mini_icons = NULL;
+
+static DexFuture *
+load_mini_icon_fiber (const char *path,
+                      const char *mini_icon_path)
 {
-  guint            icon_size          = 0;
-  g_autofree char *main_cache         = NULL;
-  g_autofree char *mini_icon_basename = NULL;
-  g_autofree char *mini_icon_path     = NULL;
-  g_autoptr (GBytes) bytes            = NULL;
-  cairo_surface_t *surface_in         = NULL;
-  int              width              = 0;
-  int              height             = 0;
-  cairo_surface_t *surface_out        = NULL;
-  cairo_t         *cairo              = NULL;
-  g_autoptr (GFile) parent_file       = NULL;
-  g_autoptr (GFile) mini_icon_file    = NULL;
-  g_autoptr (GIcon) mini_icon         = NULL;
+  guint            icon_size    = 0;
+  g_autofree char *main_cache   = NULL;
+  cairo_surface_t *surface_in   = NULL;
+  int              width        = 0;
+  int              height       = 0;
+  cairo_surface_t *surface_out  = NULL;
+  cairo_t         *cairo        = NULL;
+  g_autoptr (GFile) parent_file = NULL;
 
   icon_size = bz_get_desktop_search_provider_icon_size ();
-
-  main_cache         = bz_dup_module_dir ();
-  mini_icon_basename = g_strdup_printf ("%s-%ux%u", unique_id_checksum, icon_size, icon_size);
-  mini_icon_path     = g_build_filename (main_cache, mini_icon_basename, NULL);
-
-  if (g_file_test (mini_icon_path, G_FILE_TEST_EXISTS))
-    /* Assume the icon left behind by last writer */
-    goto done;
 
   surface_in = cairo_image_surface_create_from_png (path);
   width      = cairo_image_surface_get_width (surface_in);
@@ -2393,6 +2390,7 @@ bz_load_mini_icon_sync (const char *unique_id_checksum,
   cairo_paint (cairo);
   cairo_restore (cairo);
 
+  main_cache  = bz_dup_module_dir ();
   parent_file = g_file_new_for_path (main_cache);
   g_file_make_directory_with_parents (parent_file, NULL, NULL);
 
@@ -2402,10 +2400,70 @@ bz_load_mini_icon_sync (const char *unique_id_checksum,
   cairo_surface_destroy (surface_in);
   cairo_surface_destroy (surface_out);
 
-done:
+  return dex_future_new_true ();
+}
+
+GIcon *
+bz_load_mini_icon (const char *unique_id_checksum,
+                   const char *path)
+{
+  guint            icon_size          = 0;
+  g_autofree char *main_cache         = NULL;
+  g_autofree char *mini_icon_basename = NULL;
+  g_autofree char *mini_icon_path     = NULL;
+  g_autoptr (GFile) mini_icon_file    = NULL;
+
+  icon_size = bz_get_desktop_search_provider_icon_size ();
+
+  main_cache         = bz_dup_module_dir ();
+  mini_icon_basename = g_strdup_printf ("%s-%ux%u", unique_id_checksum, icon_size, icon_size);
+  mini_icon_path     = g_build_filename (main_cache, mini_icon_basename, NULL);
+
+  if (!g_file_test (mini_icon_path, G_FILE_TEST_EXISTS))
+    {
+      DexFuture *future = NULL;
+
+      future = dex_scheduler_spawnv (
+          dex_thread_pool_scheduler_get_default (),
+          bz_get_dex_stack_size (),
+          G_CALLBACK (load_mini_icon_fiber),
+          2,
+          G_TYPE_STRING, path,
+          G_TYPE_STRING, mini_icon_path);
+
+      g_mutex_lock (&pending_mini_icons_mutex);
+      if (pending_mini_icons != NULL)
+        g_ptr_array_add (pending_mini_icons, dex_ref (future));
+      g_mutex_unlock (&pending_mini_icons_mutex);
+
+      dex_future_disown (future);
+    }
+
   mini_icon_file = g_file_new_for_path (mini_icon_path);
-  mini_icon      = g_file_icon_new (mini_icon_file);
-  return g_steal_pointer (&mini_icon);
+  return g_file_icon_new (mini_icon_file);
+}
+
+void
+bz_track_pending_mini_icons (void)
+{
+  g_mutex_lock (&pending_mini_icons_mutex);
+  if (pending_mini_icons == NULL)
+    pending_mini_icons = g_ptr_array_new_with_free_func (dex_unref);
+  g_mutex_unlock (&pending_mini_icons_mutex);
+}
+
+DexFuture *
+bz_wait_pending_mini_icons (void)
+{
+  g_autoptr (GPtrArray) pending = NULL;
+
+  g_mutex_lock (&pending_mini_icons_mutex);
+  pending = g_steal_pointer (&pending_mini_icons);
+  g_mutex_unlock (&pending_mini_icons_mutex);
+
+  if (pending == NULL || pending->len == 0)
+    return dex_future_new_true ();
+  return dex_future_allv ((DexFuture *const *) pending->pdata, pending->len);
 }
 
 static void
@@ -2422,9 +2480,10 @@ query_flathub (BzEntry *self,
 
   is_download_stat = (prop == PROP_DOWNLOAD_STATS ||
                       prop == PROP_DOWNLOAD_STATS_PER_COUNTRY ||
+                      prop == PROP_DOWNLOAD_STATS_PER_DISTRO ||
                       prop == PROP_RECENT_DOWNLOADS ||
                       prop == PROP_TOTAL_DOWNLOADS);
-  is_similar_apps = (prop == PROP_SIMILAR_APPS);
+  is_similar_apps  = (prop == PROP_SIMILAR_APPS);
 
   if (!is_download_stat && !is_similar_apps && !priv->is_flathub)
     return;
@@ -2438,9 +2497,8 @@ query_flathub (BzEntry *self,
 
   data = query_flathub_data_new ();
   g_weak_ref_init (&data->self, self);
-  data->prop      = prop;
-  data->id        = g_strdup (priv->id);
-  data->developer = g_strdup (priv->developer);
+  data->prop = prop;
+  data->id   = g_strdup (priv->id);
 
   future = dex_scheduler_spawn (
       bz_get_io_scheduler (),
@@ -2471,7 +2529,6 @@ query_flathub_fiber (QueryFlathubData *data)
 {
   int   prop                     = data->prop;
   char *id                       = data->id;
-  char *developer                = data->developer;
   g_autoptr (GError) local_error = NULL;
   g_autofree char *request       = NULL;
   g_autoptr (JsonNode) node      = NULL;
@@ -2480,12 +2537,10 @@ query_flathub_fiber (QueryFlathubData *data)
     {
     case PROP_DOWNLOAD_STATS:
     case PROP_DOWNLOAD_STATS_PER_COUNTRY:
+    case PROP_DOWNLOAD_STATS_PER_DISTRO:
     case PROP_RECENT_DOWNLOADS:
     case PROP_TOTAL_DOWNLOADS:
       request = g_strdup_printf ("/stats/%s?all=false&days=175", id);
-      break;
-    case PROP_DEVELOPER_APPS:
-      request = g_strdup_printf ("/collection/developer/%s", developer);
       break;
     case PROP_FAVORITES_COUNT:
       request = g_strdup_printf ("/favorites/%s/count", id);
@@ -2564,6 +2619,18 @@ query_flathub_fiber (QueryFlathubData *data)
       }
       break;
 
+    case PROP_DOWNLOAD_STATS_PER_DISTRO:
+      {
+        if (!JSON_NODE_HOLDS_OBJECT (node))
+          return dex_future_new_for_error (
+              g_error_new (G_IO_ERROR, G_IO_ERROR_INVALID_DATA,
+                           "Unexpected JSON response format"));
+
+        return dex_future_new_take_object (
+            bz_distro_data_point_list_from_json (json_node_get_object (node)));
+      }
+      break;
+
     case PROP_RECENT_DOWNLOADS:
       {
         int recent_downloads = 0;
@@ -2591,28 +2658,6 @@ query_flathub_fiber (QueryFlathubData *data)
       }
       break;
 
-    case PROP_DEVELOPER_APPS:
-      {
-        JsonObject *response_obj          = NULL;
-        JsonArray  *apps_array            = NULL;
-        g_autoptr (GtkStringList) app_ids = NULL;
-
-        response_obj = json_node_get_object (node);
-        apps_array   = json_object_get_array_member (response_obj, "hits");
-
-        app_ids = gtk_string_list_new (NULL);
-        for (guint i = 0; i < json_array_get_length (apps_array); i++)
-          {
-            JsonObject *app_obj = json_array_get_object_element (apps_array, i);
-            const char *app_id  = json_object_get_string_member (app_obj, "app_id");
-
-            if (app_id != NULL)
-              gtk_string_list_append (app_ids, app_id);
-          }
-
-        return dex_future_new_for_object (app_ids);
-      }
-      break;
     case PROP_FAVORITES_COUNT:
       {
         int favorites_count = 0;
@@ -2884,6 +2929,7 @@ clear_entry (BzEntry *self)
   g_clear_object (&priv->verification_status);
   g_clear_object (&priv->download_stats);
   g_clear_object (&priv->download_stats_per_country);
+  g_clear_object (&priv->download_stats_per_distro);
   g_clear_object (&priv->content_rating);
   g_clear_object (&priv->keywords);
   g_clear_object (&priv->permissions);

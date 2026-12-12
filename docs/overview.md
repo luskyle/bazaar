@@ -25,8 +25,9 @@ managing software through the GUI:
 
 * Run in the background and respond to desktop search queries with application
   info, using the same search routine as in-application
-  - GNOME will work out of the box, as Bazaar implements the
-    `org.gnome.Shell.SearchProvider2` dbus interface
+  - GNOME is supported, as Bazaar implements the
+    `org.gnome.Shell.SearchProvider2` dbus interface. Flatpak installs must
+    enable it in GNOME Settings under Search
   - KDE Plasma will require a [krunner
     plugin](https://github.com/ublue-os/krunner-bazaar)
 
@@ -56,6 +57,16 @@ To avoid spawning an initial window, use:
 bazaar-daemon --no-window
 ```
 
+To refresh remotes in the background without ever opening a window, and quit
+automatically once the refresh finishes, use:
+
+```
+bazaar-daemon --no-window-refresh
+```
+Running this automatically in the background after the first boot of the OS
+makes it so the user doesn't have to wait for the initial cache/remote sync
+ when they open Bazaar for the first time, saving around 10s of waiting.
+
 ## Comptime Configuration
 
 The only compile time meson option you should concern yourself with for
@@ -73,13 +84,6 @@ from 1 to 256 to specify the square pixel size of icons sent to the desktop
 search provider. This should be configured to be a higher value than its default
 value of 24x24 when on KDE, as krunner paints result icons as much larger than
 gnome-shell does. This way, the images will not appear blurry.
-
-* `BAZAAR_N_DOWNLOAD_WORKERS`: may be read as an unsigned integer greater than 0
-to specify the number of image download worker subprocesses that should be
-spawned and managed by Bazaar to fetch screenshots, icons, and other images. By
-default, Bazaar spawns 8 download workers. Download workers are always killed
-when Bazaar has no active windows and ensured when Bazaar returns to having 1 or
-more windows.
 
 ## Main Configuration
 

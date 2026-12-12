@@ -28,14 +28,16 @@ template $BzFlathubCategorySection : Box {
     noscroll-kind: flow-box;
     child-type: "BzAppTile";
     child-prop: "group";
-    row-spacing: bind $get_spacing(template.compact) as <int>;
-    column-spacing: bind $get_spacing(template.compact) as <int>;
+    max-children-per-line: bind template.max-children-per-line;
+    row-spacing: bind $calculate_spacing(template.compact) as <int>;
+    column-spacing: bind $calculate_spacing(template.compact) as <int>;
   }
 
   Button more_button {
     styles [
       "pill",
     ]
+    visible: bind template.show-more;
     can-shrink: true;
     halign: center;
     valign: center;

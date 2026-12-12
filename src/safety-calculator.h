@@ -22,7 +22,7 @@
 
 #include "bz-context-row.h"
 #include "bz-entry.h"
-#include "bz-safety-row.h"
+#include <bzvala.h>
 #include <gio/gio.h>
 
 G_BEGIN_DECLS
@@ -36,7 +36,11 @@ typedef enum
 
 #define BZ_TYPE_HIGH_RISK_GROUP (bz_high_risk_group_get_type ())
 
-GListModel  *
+GListModel *
+bz_safety_calculator_analyze_permissions (BzAppPermissions *permissions,
+                                          gboolean          include_no_access_rows);
+
+GListModel *
 bz_safety_calculator_analyze_entry (BzEntry *entry);
 
 BzImportance

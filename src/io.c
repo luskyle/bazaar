@@ -19,7 +19,7 @@
  */
 
 #include "io.h"
-#include "bz-size-result.h"
+#include <bzvala.h>
 #include "env.h"
 
 static DexFuture *
@@ -74,7 +74,7 @@ bz_get_io_limiter (void)
          processors divided by 2
 
         See:
-          https://github.com/bazaar-org/bazaar/issues/497
+          https://gitlab.gnome.org/World/bazaar/-/work_items/497
           https://docs.gtk.org/glib/func.get_num_processors.html */
       concurrent_io = MIN (32, MAX (1, g_get_num_processors () / 2));
 
@@ -261,6 +261,17 @@ bz_reap_path_dex (const char *path)
       bz_get_dex_stack_size (),
       (DexFiberFunc) reap_path_fiber,
       g_strdup (path), g_free);
+}
+
+DexFuture *
+bz_user_data_exists (const char *app_id)
+{
+  g_autofree char *user_data_path = NULL;
+
+  g_return_val_if_fail (app_id != NULL, NULL);
+
+  user_data_path = bz_dup_user_data_path (app_id);
+  return dex_file_query_exists (g_file_new_for_path (user_data_path));
 }
 
 DexFuture *

@@ -57,6 +57,13 @@ struct _BgeCarousel
   gboolean            allow_overshoot;
   gboolean            allow_scroll_wheel;
   gboolean            allow_raise;
+  gboolean            pass_through_start;
+  gboolean            align_start;
+  int                 align_offset;
+  gboolean            revealed;
+  int                 max_page_width;
+  gboolean            wrap;
+  guint               last_stop;
   GtkSingleSelection *model;
 
   GPtrArray *mirror;
@@ -73,6 +80,11 @@ enum
   PROP_ALLOW_OVERSHOOT,
   PROP_ALLOW_SCROLL_WHEEL,
   PROP_ALLOW_RAISE,
+  PROP_PASS_THROUGH_START,
+  PROP_ALIGN_START,
+  PROP_MAX_PAGE_WIDTH,
+  PROP_WRAP,
+  PROP_LAST_STOP,
   PROP_MODEL,
 
   LAST_PROP
@@ -192,6 +204,15 @@ finish_horizontal_gesture (BgeCarousel *self,
                            int          offset_x,
                            int          offset_y);
 
+static guint
+get_last_index (BgeCarousel *self);
+
+static gboolean
+should_wrap (BgeCarousel *self);
+
+static gboolean
+is_rtl (BgeCarousel *self);
+
 static void
 bge_carousel_dispose (GObject *object)
 {
@@ -234,6 +255,21 @@ bge_carousel_get_property (GObject    *object,
     case PROP_ALLOW_RAISE:
       g_value_set_boolean (value, bge_carousel_get_allow_raise (self));
       break;
+    case PROP_PASS_THROUGH_START:
+      g_value_set_boolean (value, bge_carousel_get_pass_through_start (self));
+      break;
+    case PROP_ALIGN_START:
+      g_value_set_boolean (value, bge_carousel_get_align_start (self));
+      break;
+    case PROP_MAX_PAGE_WIDTH:
+      g_value_set_int (value, bge_carousel_get_max_page_width (self));
+      break;
+    case PROP_WRAP:
+      g_value_set_boolean (value, bge_carousel_get_wrap (self));
+      break;
+    case PROP_LAST_STOP:
+      g_value_set_uint (value, bge_carousel_get_last_stop (self));
+      break;
     case PROP_MODEL:
       g_value_set_object (value, bge_carousel_get_model (self));
       break;
@@ -263,6 +299,18 @@ bge_carousel_set_property (GObject      *object,
       break;
     case PROP_ALLOW_RAISE:
       bge_carousel_set_allow_raise (self, g_value_get_boolean (value));
+      break;
+    case PROP_PASS_THROUGH_START:
+      bge_carousel_set_pass_through_start (self, g_value_get_boolean (value));
+      break;
+    case PROP_ALIGN_START:
+      bge_carousel_set_align_start (self, g_value_get_boolean (value));
+      break;
+    case PROP_MAX_PAGE_WIDTH:
+      bge_carousel_set_max_page_width (self, g_value_get_int (value));
+      break;
+    case PROP_WRAP:
+      bge_carousel_set_wrap (self, g_value_get_boolean (value));
       break;
     case PROP_MODEL:
       bge_carousel_set_model (self, g_value_get_object (value));
@@ -326,12 +374,17 @@ bge_carousel_size_allocate (GtkWidget *widget,
   for (guint i = 0; i < self->widgets->len; i++)
     {
       CarouselWidgetData *child          = NULL;
+      graphene_point_t    origin         = { 0 };
       g_autoptr (GskTransform) transform = NULL;
 
-      child     = g_ptr_array_index (self->widgets, i);
+      child  = g_ptr_array_index (self->widgets, i);
+      origin = child->rect.origin;
+      if (is_rtl (self))
+        origin.x = width - origin.x - child->rect.size.width;
+
       transform = gsk_transform_translate (
           gsk_transform_new (),
-          &child->rect.origin);
+          &origin);
 
       gtk_widget_allocate (
           child->widget,
@@ -400,6 +453,70 @@ bge_carousel_class_init (BgeCarouselClass *klass)
           "allow-raise",
           NULL, NULL, FALSE,
           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  /**
+   * BgeCarousel:pass-through-start:
+   *
+   * Whether drag/touchpad swipes that start by moving back from the first
+   * widget are passed on to ancestors, such as the swipe back gesture of a
+   * navigation view, instead of overshooting.
+   */
+  props[PROP_PASS_THROUGH_START] =
+      g_param_spec_boolean (
+          "pass-through-start",
+          NULL, NULL, FALSE,
+          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  /**
+   * BgeCarousel:align-start:
+   *
+   * Whether to align the selected widget to the start of the carousel instead
+   * of centering it. If all widgets fit within the carousel, they are centered
+   * as a group.
+   */
+  props[PROP_ALIGN_START] =
+      g_param_spec_boolean (
+          "align-start",
+          NULL, NULL, FALSE,
+          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  /**
+   * BgeCarousel:max-page-width:
+   *
+   * The maximum width of each carousel widget, or -1 for no limit.
+   */
+  props[PROP_MAX_PAGE_WIDTH] =
+      g_param_spec_int (
+          "max-page-width",
+          NULL, NULL,
+          -1, G_MAXINT, -1,
+          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  /**
+   * BgeCarousel:wrap:
+   *
+   * Whether to wrap around from the last widget to the first and vice versa.
+   * Only applies when [property@Bge.Carousel:align-start] is not set.
+   */
+  props[PROP_WRAP] =
+      g_param_spec_boolean (
+          "wrap",
+          NULL, NULL, FALSE,
+          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  /**
+   * BgeCarousel:last-stop:
+   *
+   * The index of the last widget the carousel can move to. When
+   * [property@Bge.Carousel:align-start] is set, this is the first widget that
+   * brings the end of the carousel into view.
+   */
+  props[PROP_LAST_STOP] =
+      g_param_spec_uint (
+          "last-stop",
+          NULL, NULL,
+          0, G_MAXUINT, 0,
+          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
 
   /**
    * BgeCarousel:model:
@@ -472,6 +589,8 @@ static void
 bge_carousel_init (BgeCarousel *self)
 {
   self->animation = bge_animation_new (GTK_WIDGET (self));
+
+  self->max_page_width = -1;
 
   self->mirror = g_ptr_array_new_with_free_func (
       (GDestroyNotify) g_object_unref);
@@ -576,6 +695,81 @@ bge_carousel_get_allow_raise (BgeCarousel *self)
 }
 
 /**
+ * bge_carousel_get_pass_through_start:
+ * @self: a `BgeCarousel`
+ *
+ * Gets [property@Bge.Carousel:pass-through-start].
+ *
+ * Returns: the value of the property
+ */
+gboolean
+bge_carousel_get_pass_through_start (BgeCarousel *self)
+{
+  g_return_val_if_fail (BGE_IS_CAROUSEL (self), FALSE);
+  return self->pass_through_start;
+}
+
+/**
+ * bge_carousel_get_align_start:
+ * @self: a `BgeCarousel`
+ *
+ * Gets [property@Bge.Carousel:align-start].
+ *
+ * Returns: the value of the property
+ */
+gboolean
+bge_carousel_get_align_start (BgeCarousel *self)
+{
+  g_return_val_if_fail (BGE_IS_CAROUSEL (self), FALSE);
+  return self->align_start;
+}
+
+/**
+ * bge_carousel_get_max_page_width:
+ * @self: a `BgeCarousel`
+ *
+ * Gets [property@Bge.Carousel:max-page-width].
+ *
+ * Returns: the value of the property
+ */
+int
+bge_carousel_get_max_page_width (BgeCarousel *self)
+{
+  g_return_val_if_fail (BGE_IS_CAROUSEL (self), -1);
+  return self->max_page_width;
+}
+
+/**
+ * bge_carousel_get_wrap:
+ * @self: a `BgeCarousel`
+ *
+ * Gets [property@Bge.Carousel:wrap].
+ *
+ * Returns: the value of the property
+ */
+gboolean
+bge_carousel_get_wrap (BgeCarousel *self)
+{
+  g_return_val_if_fail (BGE_IS_CAROUSEL (self), FALSE);
+  return self->wrap;
+}
+
+/**
+ * bge_carousel_get_last_stop:
+ * @self: a `BgeCarousel`
+ *
+ * Gets [property@Bge.Carousel:last-stop].
+ *
+ * Returns: the value of the property
+ */
+guint
+bge_carousel_get_last_stop (BgeCarousel *self)
+{
+  g_return_val_if_fail (BGE_IS_CAROUSEL (self), 0);
+  return self->last_stop;
+}
+
+/**
  * bge_carousel_get_model:
  * @self: a `BgeCarousel`
  *
@@ -595,6 +789,8 @@ bge_carousel_get_model (BgeCarousel *self)
  * @self: a `BgeCarousel`
  * @index: Index of the page.
  *
+ * Gets the carousel widget at @index.
+ *
  * Returns: (nullable) (transfer none): the page at @index, or NULL if out of bounds
  */
 GtkWidget *
@@ -610,6 +806,68 @@ bge_carousel_get_nth_page (BgeCarousel *self,
 
   data = g_ptr_array_index (self->widgets, index);
   return data->widget;
+}
+
+/**
+ * bge_carousel_reveal:
+ * @self: a `BgeCarousel`
+ * @index: the index of the widget to reveal
+ *
+ * Scrolls just far enough for the widget at @index to be fully visible when
+ * [property@Bge.Carousel:align-start] is set, otherwise selects @index.
+ */
+void
+bge_carousel_reveal (BgeCarousel *self,
+                     guint        index)
+{
+  int   width       = 0;
+  int   total_width = 0;
+  int   start       = 0;
+  int   end         = 0;
+  int   offset      = 0;
+  guint first       = 0;
+
+  g_return_if_fail (BGE_IS_CAROUSEL (self));
+
+  if (index >= self->widgets->len)
+    return;
+
+  width = gtk_widget_get_width (GTK_WIDGET (self));
+  for (guint i = 0; i < self->widgets->len; i++)
+    {
+      CarouselWidgetData *child = NULL;
+
+      child = g_ptr_array_index (self->widgets, i);
+      if (i < index)
+        start += child->width;
+      else if (i == index)
+        end = start + child->width;
+      total_width += child->width;
+    }
+
+  if (!self->align_start || total_width <= width)
+    {
+      gtk_single_selection_set_selected (self->model, index);
+      return;
+    }
+
+  offset = CLAMP (self->align_offset, -start, width - end);
+  offset = CLAMP (offset, width - total_width, 0);
+
+  for (start = 0; first < self->widgets->len - 1 && start + offset < 0; first++)
+    {
+      CarouselWidgetData *child = NULL;
+
+      child = g_ptr_array_index (self->widgets, first);
+      start += child->width;
+    }
+  if (offset > width - total_width && start >= total_width - width)
+    first--;
+
+  gtk_single_selection_set_selected (self->model, first);
+  self->align_offset = offset;
+  self->revealed     = TRUE;
+  ensure_viewport (self, self->model, TRUE);
 }
 
 /**
@@ -706,6 +964,95 @@ bge_carousel_set_allow_raise (BgeCarousel *self,
 }
 
 /**
+ * bge_carousel_set_pass_through_start:
+ * @self: a `BgeCarousel`
+ * @pass_through_start: a boolean
+ *
+ * Sets [property@Bge.Carousel:pass-through-start].
+ */
+void
+bge_carousel_set_pass_through_start (BgeCarousel *self,
+                                     gboolean     pass_through_start)
+{
+  g_return_if_fail (BGE_IS_CAROUSEL (self));
+
+  if (!!pass_through_start == !!self->pass_through_start)
+    return;
+
+  self->pass_through_start = pass_through_start;
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_PASS_THROUGH_START]);
+}
+
+/**
+ * bge_carousel_set_align_start:
+ * @self: a `BgeCarousel`
+ * @align_start: a boolean
+ *
+ * Sets [property@Bge.Carousel:align-start].
+ */
+void
+bge_carousel_set_align_start (BgeCarousel *self,
+                              gboolean     align_start)
+{
+  g_return_if_fail (BGE_IS_CAROUSEL (self));
+
+  if (!!align_start == !!self->align_start)
+    return;
+
+  self->align_start = align_start;
+  if (self->model != NULL)
+    ensure_viewport (self, self->model, TRUE);
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ALIGN_START]);
+}
+
+/**
+ * bge_carousel_set_max_page_width:
+ * @self: a `BgeCarousel`
+ * @max_page_width: an integer
+ *
+ * Sets [property@Bge.Carousel:max-page-width].
+ */
+void
+bge_carousel_set_max_page_width (BgeCarousel *self,
+                                 int          max_page_width)
+{
+  g_return_if_fail (BGE_IS_CAROUSEL (self));
+
+  if (max_page_width == self->max_page_width)
+    return;
+
+  self->max_page_width = max_page_width;
+  if (self->model != NULL)
+    ensure_viewport (self, self->model, TRUE);
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_MAX_PAGE_WIDTH]);
+}
+
+/**
+ * bge_carousel_set_wrap:
+ * @self: a `BgeCarousel`
+ * @wrap: a boolean
+ *
+ * Sets [property@Bge.Carousel:wrap].
+ */
+void
+bge_carousel_set_wrap (BgeCarousel *self,
+                       gboolean     wrap)
+{
+  g_return_if_fail (BGE_IS_CAROUSEL (self));
+
+  if (!!wrap == !!self->wrap)
+    return;
+
+  self->wrap = wrap;
+  if (self->model != NULL)
+    ensure_viewport (self, self->model, TRUE);
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_WRAP]);
+}
+
+/**
  * bge_carousel_set_model:
  * @self: a `BgeCarousel`
  * @model: a `GtkSingleSelection` object
@@ -767,6 +1114,7 @@ items_changed (BgeCarousel *self,
                guint        added,
                GListModel  *model)
 {
+  self->revealed = FALSE;
   for (guint i = 0; i < removed; i++)
     {
       GObject            *object = NULL;
@@ -827,6 +1175,7 @@ model_selected_changed (BgeCarousel        *self,
 {
   guint idx = 0;
 
+  self->revealed = FALSE;
   idx = gtk_single_selection_get_selected (selection);
   if (idx != G_MAXUINT)
     move_to_idx (self, idx, ANIMATION_DAMPING_RATIO);
@@ -840,9 +1189,15 @@ move_to_idx (BgeCarousel *self,
              /* damping_ratio <= 0.0 means no animation */
              double damping_ratio)
 {
-  int width  = 0;
-  int height = 0;
-  int offset = 0;
+  int             width        = 0;
+  int             height       = 0;
+  int             offset       = 0;
+  int             shift        = 0;
+  g_autofree int *widths       = NULL;
+  g_autofree int *xs           = NULL;
+  int             total_width  = 0;
+  int             before_width = 0;
+  guint           last_stop    = 0;
 
   width  = gtk_widget_get_width (GTK_WIDGET (self));
   height = gtk_widget_get_height (GTK_WIDGET (self));
@@ -853,19 +1208,13 @@ move_to_idx (BgeCarousel *self,
       return;
     }
 
-  offset = width / 2;
-  if (self->scrolling)
-    offset += self->hscroll_start - self->hscroll_current;
-  if (self->dragging)
-    offset += self->drag_x;
-
-  for (guint i = 0; i <= idx; i++)
+  widths = g_new0 (int, self->widgets->len);
+  for (guint i = 0; i < self->widgets->len; i++)
     {
-      CarouselWidgetData *child       = NULL;
-      int                 hminimum    = 0;
-      int                 hnatural    = 0;
-      int                 unused      = 0;
-      int                 child_width = 0;
+      CarouselWidgetData *child    = NULL;
+      int                 hminimum = 0;
+      int                 hnatural = 0;
+      int                 unused   = 0;
 
       child = g_ptr_array_index (self->widgets, i);
 
@@ -878,14 +1227,81 @@ move_to_idx (BgeCarousel *self,
           &unused,
           &unused);
       if (gtk_widget_get_hexpand (child->widget))
-        child_width = MAX (hminimum, width);
+        widths[i] = MAX (hminimum, width);
       else
-        child_width = CLAMP (hnatural, hminimum, width);
+        widths[i] = CLAMP (hnatural, hminimum, width);
+      if (self->max_page_width >= 0)
+        widths[i] = MIN (widths[i], self->max_page_width);
 
-      if (i == idx)
-        offset -= child_width / 2;
+      total_width += widths[i];
+      if (i < idx)
+        before_width += widths[i];
+    }
+
+  if (self->align_start)
+    {
+      if (total_width <= width)
+        {
+          offset    = (width - total_width) / 2;
+          last_stop = 0;
+        }
       else
-        offset -= child_width;
+        {
+          int start = 0;
+
+          if (self->revealed)
+            offset = CLAMP (self->align_offset, width - total_width, 0);
+          else
+            offset = MAX (-before_width, width - total_width);
+
+          while (last_stop < self->widgets->len - 1 &&
+                 start < total_width - width)
+            start += widths[last_stop++];
+        }
+    }
+  else
+    {
+      offset    = width / 2 - before_width - widths[idx] / 2;
+      last_stop = self->widgets->len - 1;
+    }
+  self->align_offset = offset;
+
+  if (self->scrolling)
+    shift += self->hscroll_start - self->hscroll_current;
+  if (self->dragging)
+    shift += self->drag_x;
+  offset += shift;
+
+  xs = g_new0 (int, self->widgets->len);
+  if (should_wrap (self))
+    {
+      guint n     = self->widgets->len;
+      int   x     = offset + before_width;
+      guint left  = shift > 0 ? n / 2 : (n - 1) / 2;
+
+      for (guint d = 0; d < n - left; d++)
+        {
+          xs[(idx + d) % n] = x;
+          x += widths[(idx + d) % n];
+        }
+      x = offset + before_width;
+      for (guint d = 1; d <= left; d++)
+        {
+          x -= widths[(idx + n - d) % n];
+          xs[(idx + n - d) % n] = x;
+        }
+    }
+  else
+    for (guint i = 0; i < self->widgets->len; i++)
+      {
+        xs[i] = offset;
+        offset += widths[i];
+      }
+
+  if (last_stop != self->last_stop)
+    {
+      self->last_stop = last_stop;
+      g_object_notify_by_pspec (G_OBJECT (self), props[PROP_LAST_STOP]);
     }
 
   for (guint i = 0; i < self->widgets->len; i++)
@@ -901,27 +1317,16 @@ move_to_idx (BgeCarousel *self,
       int                 child_y         = 0;
       graphene_rect_t     target          = { 0 };
       gboolean            avoid_animation = FALSE;
+      gboolean            offscreen       = FALSE;
 
-      child = g_ptr_array_index (self->widgets, i);
-
-      gtk_widget_measure (
-          child->widget,
-          GTK_ORIENTATION_HORIZONTAL,
-          height,
-          &hminimum,
-          &hnatural,
-          &unused,
-          &unused);
-      if (gtk_widget_get_hexpand (child->widget))
-        rect_width = MAX (hminimum, width);
-      else
-        rect_width = CLAMP (hnatural, hminimum, width);
+      child      = g_ptr_array_index (self->widgets, i);
+      rect_width = widths[i];
 
       if (child->raised || !self->allow_raise)
         {
           child_width  = rect_width;
           child_height = height;
-          child_x      = offset;
+          child_x      = xs[i];
           child_y      = 0;
         }
       else
@@ -937,15 +1342,20 @@ move_to_idx (BgeCarousel *self,
               &unused,
               &unused);
           child_width = CLAMP (hnatural, hminimum, width);
+          if (child_width > rect_width)
+            child_width = round ((double) rect_width * (1.0 - RAISE_FACTOR));
 
-          child_x = offset + round ((double) (rect_width - child_width) * 0.5);
+          child_x = xs[i] + round ((double) (rect_width - child_width) * 0.5);
           child_y = round ((double) height * (0.5 * RAISE_FACTOR));
         }
 
       target          = GRAPHENE_RECT_INIT (child_x, child_y, child_width, child_height);
       avoid_animation = graphene_rect_equal (&target, &child->target);
+      offscreen = (child->rect.origin.x + child->rect.size.width <= 0 || child->rect.origin.x >= width) &&
+                  (target.origin.x + target.size.width <= 0 || target.origin.x >= width);
       if (child->width != rect_width ||
-          (damping_ratio < 0.0 && !avoid_animation))
+          (damping_ratio < 0.0 && !avoid_animation) ||
+          (should_wrap (self) && offscreen))
         {
           if (child->cancellable != NULL)
             g_cancellable_cancel (child->cancellable);
@@ -1013,8 +1423,6 @@ move_to_idx (BgeCarousel *self,
 
           child->target = target;
         }
-
-      offset += rect_width;
     }
 
   gtk_widget_queue_allocate (GTK_WIDGET (self));
@@ -1113,6 +1521,8 @@ update_motion (BgeCarousel *self,
   graphene_point_t point  = { 0 };
   gboolean         ensure = FALSE;
 
+  if (is_rtl (self) && x >= 0.0)
+    x = gtk_widget_get_width (GTK_WIDGET (self)) - x;
   point = GRAPHENE_POINT_INIT (x, y);
 
   if (self->scrolling)
@@ -1178,6 +1588,9 @@ scroll (BgeCarousel              *self,
       return FALSE;
     }
 
+  if (is_rtl (self))
+    dx = -dx;
+
   n_items = g_list_model_get_n_items (G_LIST_MODEL (self->model));
   if (n_items == 0)
     {
@@ -1194,14 +1607,25 @@ scroll (BgeCarousel              *self,
     case GDK_SOURCE_TOUCHPAD:
     case GDK_SOURCE_TRACKPOINT:
       {
+        if (self->pass_through_start &&
+            self->hscroll_current == self->hscroll_start &&
+            dx < 0 &&
+            gtk_single_selection_get_selected (self->model) == 0 &&
+            !should_wrap (self))
+          {
+            self->scrolling = FALSE;
+            return FALSE;
+          }
+
         if (self->widgets->len > 0 &&
-            !self->allow_overshoot)
+            !self->allow_overshoot &&
+            !should_wrap (self))
           {
             guint selection = 0;
 
             selection = gtk_single_selection_get_selected (self->model);
             if ((selection == 0 && self->hscroll_current + dx < 0) ||
-                (selection == self->widgets->len - 1 && self->hscroll_current + dx > 0))
+                (selection >= get_last_index (self) && self->hscroll_current + dx > 0))
               {
                 self->scrolling = FALSE;
                 return FALSE;
@@ -1225,13 +1649,19 @@ scroll (BgeCarousel              *self,
         if (!self->allow_scroll_wheel)
           break;
 
-        selected = gtk_single_selection_get_selected (self->model);
+        selected = MIN (gtk_single_selection_get_selected (self->model),
+                        get_last_index (self));
         if (dx > 0)
-          new_selected = MIN (selected + 1, n_items - 1);
+          {
+            if (selected == get_last_index (self) && should_wrap (self))
+              new_selected = 0;
+            else
+              new_selected = MIN (selected + 1, get_last_index (self));
+          }
         else
           {
             if (selected == 0)
-              new_selected = 0;
+              new_selected = should_wrap (self) ? get_last_index (self) : 0;
             else
               new_selected = selected - 1;
           }
@@ -1291,6 +1721,30 @@ drag_update (BgeCarousel    *self,
   if (!self->dragging)
     return;
 
+  if (is_rtl (self))
+    offset_x = -offset_x;
+
+  if (self->pass_through_start &&
+      gtk_gesture_get_sequence_state (GTK_GESTURE (gesture),
+                                      gtk_gesture_single_get_current_sequence (GTK_GESTURE_SINGLE (gesture))) !=
+          GTK_EVENT_SEQUENCE_CLAIMED)
+    {
+      if (!gtk_drag_check_threshold (GTK_WIDGET (self), 0, 0, offset_x, offset_y))
+        return;
+
+      if (offset_x > ABS (offset_y) &&
+          self->model != NULL &&
+          gtk_single_selection_get_selected (self->model) == 0 &&
+          !should_wrap (self))
+        {
+          self->dragging = FALSE;
+          gtk_gesture_set_state (GTK_GESTURE (gesture), GTK_EVENT_SEQUENCE_DENIED);
+          return;
+        }
+
+      gtk_gesture_set_state (GTK_GESTURE (gesture), GTK_EVENT_SEQUENCE_CLAIMED);
+    }
+
   self->drag_x = offset_x;
   self->drag_y = offset_y;
 
@@ -1298,14 +1752,15 @@ drag_update (BgeCarousel    *self,
     return;
 
   if (self->widgets->len > 0 &&
-      !self->allow_overshoot)
+      !self->allow_overshoot &&
+      !should_wrap (self))
     {
       guint selected = 0;
 
       selected = gtk_single_selection_get_selected (self->model);
       if (selected == 0)
         self->drag_x = MIN (self->drag_x, 0.0);
-      if (selected == self->widgets->len - 1)
+      if (selected >= get_last_index (self))
         self->drag_x = MAX (self->drag_x, 0.0);
     }
 
@@ -1319,6 +1774,8 @@ finish_horizontal_gesture (BgeCarousel *self,
 {
   guint  selected     = 0;
   double width        = 0.0;
+  double anchor       = 0.0;
+  guint  last         = 0;
   guint  new_selected = G_MAXUINT;
   int    min_distance = G_MAXINT;
 
@@ -1329,10 +1786,12 @@ finish_horizontal_gesture (BgeCarousel *self,
   if (offset_x == 0)
     return;
 
-  selected = gtk_single_selection_get_selected (self->model);
+  last     = get_last_index (self);
+  selected = MIN (gtk_single_selection_get_selected (self->model), last);
 
-  width = gtk_widget_get_width (GTK_WIDGET (self));
-  for (guint i = 0; i < self->widgets->len; i++)
+  width  = gtk_widget_get_width (GTK_WIDGET (self));
+  anchor = self->align_start ? 0.0 : width / 2.0;
+  for (guint i = 0; i <= last; i++)
     {
       CarouselWidgetData *child                = NULL;
       int                 left_distance        = 0;
@@ -1341,17 +1800,20 @@ finish_horizontal_gesture (BgeCarousel *self,
 
       child = g_ptr_array_index (self->widgets, i);
 
-      if (child->rect.origin.x > width / 2.0)
-        left_distance = child->rect.origin.x - width / 2.0;
+      if (child->rect.origin.x > anchor)
+        left_distance = child->rect.origin.x - anchor;
       else
-        left_distance = width / 2.0 - child->rect.origin.x;
+        left_distance = anchor - child->rect.origin.x;
 
-      if ((child->rect.origin.x + child->rect.size.width) > width / 2.0)
-        right_distance = (child->rect.origin.x + child->rect.size.width) - width / 2.0;
+      if ((child->rect.origin.x + child->rect.size.width) > anchor)
+        right_distance = (child->rect.origin.x + child->rect.size.width) - anchor;
       else
-        right_distance = width / 2.0 - (child->rect.origin.x + child->rect.size.width);
+        right_distance = anchor - (child->rect.origin.x + child->rect.size.width);
 
-      distance_from_center = MIN (left_distance, right_distance);
+      if (self->align_start)
+        distance_from_center = left_distance;
+      else
+        distance_from_center = MIN (left_distance, right_distance);
       if (distance_from_center < min_distance)
         {
           new_selected = i;
@@ -1366,15 +1828,43 @@ finish_horizontal_gesture (BgeCarousel *self,
          next widget */
       if (offset_x > 15 && selected > 0)
         new_selected--;
-      else if (offset_x < -15 && selected < self->widgets->len - 1)
+      else if (offset_x > 15 && should_wrap (self))
+        new_selected = last;
+      else if (offset_x < -15 && selected < last)
         new_selected++;
+      else if (offset_x < -15 && should_wrap (self))
+        new_selected = 0;
     }
 
   if (new_selected == G_MAXUINT ||
-      new_selected == selected)
+      new_selected == gtk_single_selection_get_selected (self->model))
     ensure_viewport (self, self->model, TRUE);
   else
     gtk_single_selection_set_selected (self->model, new_selected);
+}
+
+static guint
+get_last_index (BgeCarousel *self)
+{
+  if (self->widgets->len == 0)
+    return 0;
+  if (self->align_start)
+    return MIN (self->last_stop, self->widgets->len - 1);
+  return self->widgets->len - 1;
+}
+
+static gboolean
+should_wrap (BgeCarousel *self)
+{
+  return self->wrap &&
+         !self->align_start &&
+         self->widgets->len > 1;
+}
+
+static gboolean
+is_rtl (BgeCarousel *self)
+{
+  return gtk_widget_get_direction (GTK_WIDGET (self)) == GTK_TEXT_DIR_RTL;
 }
 
 /* End of bge-carousel.c */

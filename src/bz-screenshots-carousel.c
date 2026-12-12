@@ -28,16 +28,13 @@
 
 #include <adwaita.h>
 #include <bge.h>
+#include <bzvala.h>
 #include <glib/gi18n.h>
 
-#include "bz-decorated-screenshot.h"
 #include "bz-screenshots-carousel.h"
-#include "bz-screenshot-page.h"
-#include "template-callbacks.h"
 #include "bz-window.h"
+#include "template-callbacks.h"
 
-#define LIGHT_CLASS          "screenshot-carousel-light"
-#define DARK_CLASS           "screenshot-carousel-dark"
 #define LIGHT_MIX_PERCENTAGE 15
 #define DARK_MIX_PERCENTAGE  4
 
@@ -58,8 +55,9 @@ struct _BzScreenshotsCarousel
   gboolean        compact;
   char           *light_accent_color;
   char           *dark_accent_color;
-  char           *widget_css_class;
-  GtkCssProvider *css;
+  GdkRGBA         light_bg;
+  GdkRGBA         dark_bg;
+  gboolean        has_bg;
   gulong          items_changed_id;
 };
 
@@ -78,44 +76,45 @@ enum
 
 static GParamSpec *properties[N_PROPS];
 
-static void refresh_css (BzScreenshotsCarousel *self);
-static void clear_css (BzScreenshotsCarousel *self);
+static void refresh_bg (BzScreenshotsCarousel *self);
 
 static void
 update_button_visibility (BzScreenshotsCarousel *self)
 {
   gdouble position;
   guint   n_pages;
+  guint   last_stop;
 
   if (!self->carousel)
     return;
 
-  position = gtk_single_selection_get_selected (self->selection);
-  n_pages  = g_list_model_get_n_items (G_LIST_MODEL (self->selection));
+  position  = gtk_single_selection_get_selected (self->selection);
+  n_pages   = g_list_model_get_n_items (G_LIST_MODEL (self->selection));
+  last_stop = bge_carousel_get_last_stop (self->carousel);
 
   if (n_pages == 0)
-  {
-    gtk_revealer_set_reveal_child (GTK_REVEALER (self->prev_button_revealer), FALSE);
-    gtk_revealer_set_reveal_child (GTK_REVEALER (self->next_button_revealer), FALSE);
-    return;
-  }
+    {
+      gtk_revealer_set_reveal_child (GTK_REVEALER (self->prev_button_revealer), FALSE);
+      gtk_revealer_set_reveal_child (GTK_REVEALER (self->next_button_revealer), FALSE);
+      return;
+    }
 
   gtk_revealer_set_reveal_child (GTK_REVEALER (self->prev_button_revealer), position >= 0.5);
-  gtk_revealer_set_reveal_child (GTK_REVEALER (self->next_button_revealer), position < n_pages - 1.5);
+  gtk_revealer_set_reveal_child (GTK_REVEALER (self->next_button_revealer), position < last_stop - 0.5);
 }
 
 static void
 carousel_navigate (BzScreenshotsCarousel *self,
                    AdwNavigationDirection direction)
 {
-  guint   n_children = 0;
-  gdouble position   = 0.0;
+  guint   last_stop = 0;
+  gdouble position  = 0.0;
 
-  n_children = g_list_model_get_n_items (G_LIST_MODEL (self->selection));
-  position   = gtk_single_selection_get_selected (self->selection);
+  last_stop = bge_carousel_get_last_stop (self->carousel);
+  position  = MIN (gtk_single_selection_get_selected (self->selection), last_stop);
   position += (direction == ADW_NAVIGATION_DIRECTION_BACK) ? -1 : 1;
   position = round (position);
-  position = MIN (position, n_children - 1);
+  position = MIN (position, last_stop);
   position = MAX (0, position);
 
   gtk_single_selection_set_selected (self->selection, position);
@@ -148,21 +147,38 @@ on_notify_selected (BzScreenshotsCarousel *self)
 static void
 on_notify_model (BzScreenshotsCarousel *self)
 {
-  guint n_items = g_list_model_get_n_items (G_LIST_MODEL (self->selection));
-
-  if (!self->compact && n_items >= 3)
-    gtk_single_selection_set_selected (self->selection, 1);
-
   update_button_visibility (self);
+}
+
+static GtkWidget *
+get_picture_at_index (BzScreenshotsCarousel *self, guint index)
+{
+  GtkWidget *child = NULL;
+
+  child = bge_carousel_get_nth_page (self->carousel, index);
+  if (child == NULL)
+    return NULL;
+
+  return gtk_widget_get_first_child (child);
+}
+
+static void
+on_page_current_index_changed (BzScreenshotPage      *page,
+                               GParamSpec            *pspec,
+                               BzScreenshotsCarousel *self)
+{
+  guint index = 0;
+
+  index = bz_screenshot_page_get_current_index (page);
+  gtk_single_selection_set_selected (self->selection, index);
+  bz_screenshot_page_set_source_widget (page, get_picture_at_index (self, index));
 }
 
 static void
 open_screenshot_at_index (BzScreenshotsCarousel *self, guint index)
 {
-  BzScreenshotPage *page    = NULL;
-  GtkWidget        *picture = NULL;
-  GtkWidget        *child   = NULL;
-  GtkWidget        *root    = NULL;
+  BzScreenshotPage *page = NULL;
+  GtkWidget        *root = NULL;
   guint             n_items;
 
   if (!self->model)
@@ -172,20 +188,20 @@ open_screenshot_at_index (BzScreenshotsCarousel *self, guint index)
   if (index >= n_items)
     return;
 
-  child = bge_carousel_get_nth_page (self->carousel, index);
-  if (child != NULL)
-    picture = gtk_widget_get_first_child (child);
-
   root = GTK_WIDGET (gtk_widget_get_root (GTK_WIDGET (self)));
   if (!BZ_IS_WINDOW (root))
     return;
 
-  page = BZ_SCREENSHOT_PAGE (bz_screenshot_page_new (self->model, self->captions, index, picture));
+  page = BZ_SCREENSHOT_PAGE (bz_screenshot_page_new (self->model, self->captions, index,
+                                                     get_picture_at_index (self, index)));
+  g_signal_connect_object (page, "notify::current-index",
+                           G_CALLBACK (on_page_current_index_changed), self, 0);
   bz_window_open_screenshot_page (BZ_WINDOW (root), page);
 }
 
 static void
-on_screenshot_clicked (BzDecoratedScreenshot *screenshot, BzScreenshotsCarousel *self)
+on_screenshot_clicked (BzDecoratedScreenshot *screenshot,
+                       BzScreenshotsCarousel *self)
 {
   BzAsyncTexture *async_texture = NULL;
   guint           index         = 0;
@@ -210,27 +226,6 @@ on_screenshot_clicked (BzDecoratedScreenshot *screenshot, BzScreenshotsCarousel 
           break;
         }
     }
-
-  open_screenshot_at_index (self, index);
-}
-
-static void
-on_expand_clicked (BzScreenshotsCarousel *self)
-{
-  gdouble position;
-  guint   index;
-  guint   n_pages;
-
-  if (!self->carousel || !self->model)
-    return;
-
-  n_pages = g_list_model_get_n_items (G_LIST_MODEL (self->selection));
-  if (n_pages == 0)
-    return;
-
-  position = gtk_single_selection_get_selected (self->selection);
-  index    = (guint) round (position);
-  index    = MIN (index, n_pages - 1);
 
   open_screenshot_at_index (self, index);
 }
@@ -264,7 +259,7 @@ on_screenshot_focus_changed (BzDecoratedScreenshot *screenshot,
           item = g_list_model_get_item (self->model, i);
           if (item == texture)
             {
-              gtk_single_selection_set_selected (self->selection, i);
+              bge_carousel_reveal (self->carousel, i);
               break;
             }
         }
@@ -299,7 +294,8 @@ on_create_widget (BzScreenshotsCarousel *self,
   if (self->captions != NULL && index < g_list_model_get_n_items (self->captions))
     {
       g_autoptr (GtkStringObject) caption_obj = NULL;
-      caption_obj =  g_list_model_get_item (self->captions, index);
+
+      caption_obj = g_list_model_get_item (self->captions, index);
       if (caption_obj != NULL)
         shot_caption = gtk_string_object_get_string (caption_obj);
     }
@@ -334,17 +330,23 @@ dark_changed (BzScreenshotsCarousel *self,
               GParamSpec            *pspec,
               AdwStyleManager       *mgr)
 {
-  gboolean is_dark;
+  if (self->has_bg)
+    gtk_widget_queue_draw (GTK_WIDGET (self));
+}
 
-  if (self->css == NULL)
-    return;
+static void
+bz_screenshots_carousel_snapshot (GtkWidget   *widget,
+                                  GtkSnapshot *snapshot)
+{
+  BzScreenshotsCarousel *self = BZ_SCREENSHOTS_CAROUSEL (widget);
 
-  is_dark = adw_style_manager_get_dark (adw_style_manager_get_default ());
+  if (self->has_bg)
+    gtk_snapshot_append_color (
+        snapshot,
+        adw_style_manager_get_dark (adw_style_manager_get_default ()) ? &self->dark_bg : &self->light_bg,
+        &GRAPHENE_RECT_INIT (0, 0, gtk_widget_get_width (widget), gtk_widget_get_height (widget)));
 
-  gtk_widget_remove_css_class (GTK_WIDGET (self), LIGHT_CLASS);
-  gtk_widget_remove_css_class (GTK_WIDGET (self), DARK_CLASS);
-
-  gtk_widget_add_css_class (GTK_WIDGET (self), is_dark ? DARK_CLASS : LIGHT_CLASS);
+  GTK_WIDGET_CLASS (bz_screenshots_carousel_parent_class)->snapshot (widget, snapshot);
 }
 
 static void
@@ -362,11 +364,8 @@ bz_screenshots_carousel_dispose (GObject *object)
   g_clear_object (&self->model);
   g_clear_object (&self->captions);
 
-  clear_css (self);
-
   g_clear_pointer (&self->light_accent_color, g_free);
   g_clear_pointer (&self->dark_accent_color, g_free);
-  g_clear_pointer (&self->widget_css_class, g_free);
 
   if (root_child != NULL)
     gtk_widget_unparent (root_child);
@@ -445,6 +444,7 @@ bz_screenshots_carousel_class_init (BzScreenshotsCarouselClass *klass)
   object_class->dispose      = bz_screenshots_carousel_dispose;
   object_class->get_property = bz_screenshots_carousel_get_property;
   object_class->set_property = bz_screenshots_carousel_set_property;
+  widget_class->snapshot     = bz_screenshots_carousel_snapshot;
 
   properties[PROP_MODEL] =
       g_param_spec_object ("model",
@@ -498,7 +498,6 @@ bz_screenshots_carousel_class_init (BzScreenshotsCarouselClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, on_notify_model);
   gtk_widget_class_bind_template_callback (widget_class, on_create_widget);
   gtk_widget_class_bind_template_callback (widget_class, on_remove_widget);
-  gtk_widget_class_bind_template_callback (widget_class, on_expand_clicked);
   gtk_widget_class_bind_template_callback (widget_class, get_carousel_height);
 
   gtk_widget_class_set_layout_manager_type (widget_class, GTK_TYPE_BIN_LAYOUT);
@@ -598,7 +597,7 @@ bz_screenshots_carousel_set_light_accent_color (BzScreenshotsCarousel *self,
   if (color != NULL)
     self->light_accent_color = g_strdup (color);
 
-  refresh_css (self);
+  refresh_bg (self);
 
   g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_LIGHT_ACCENT_COLOR]);
 }
@@ -625,7 +624,7 @@ bz_screenshots_carousel_set_dark_accent_color (BzScreenshotsCarousel *self,
   if (color != NULL)
     self->dark_accent_color = g_strdup (color);
 
-  refresh_css (self);
+  refresh_bg (self);
 
   g_object_notify_by_pspec (G_OBJECT (self), properties[PROP_DARK_ACCENT_COLOR]);
 }
@@ -637,74 +636,39 @@ bz_screenshots_carousel_get_dark_accent_color (BzScreenshotsCarousel *self)
   return self->dark_accent_color;
 }
 
-static void
-refresh_css (BzScreenshotsCarousel *self)
+static gboolean
+mix_color (GdkRGBA       *out,
+           const char    *color,
+           int            percentage,
+           const GdkRGBA *base)
 {
-  g_autofree char *css_string = NULL;
-  g_autofree char *light_bg   = NULL;
-  g_autofree char *dark_bg    = NULL;
-  gboolean         is_dark;
+  GdkRGBA rgba = { 0 };
+  float   t    = percentage / 100.0f;
 
-  clear_css (self);
+  if (!gdk_rgba_parse (&rgba, color))
+    return FALSE;
 
-  if (self->light_accent_color == NULL &&
-      self->dark_accent_color == NULL)
-    return;
+  out->red   = rgba.red * t + base->red * (1 - t);
+  out->green = rgba.green * t + base->green * (1 - t);
+  out->blue  = rgba.blue * t + base->blue * (1 - t);
+  out->alpha = rgba.alpha * t + base->alpha * (1 - t);
 
-  self->widget_css_class = g_strdup_printf ("screenshot-carousel-%p", (void *) self);
-  gtk_widget_add_css_class (GTK_WIDGET (self), self->widget_css_class);
-
-  if (self->light_accent_color != NULL && self->dark_accent_color != NULL)
-    light_bg = g_strdup_printf ("color-mix(in srgb, %s %d%%, rgb(255,255,255))",
-                                self->light_accent_color, LIGHT_MIX_PERCENTAGE);
-  else if (self->light_accent_color != NULL)
-    light_bg = g_strdup (self->light_accent_color);
-  else if (self->dark_accent_color != NULL)
-    light_bg = g_strdup_printf ("color-mix(in srgb, %s %d%%, rgb(255,255,255))",
-                                self->dark_accent_color, LIGHT_MIX_PERCENTAGE);
-
-  if (self->light_accent_color != NULL && self->dark_accent_color != NULL)
-    dark_bg = g_strdup_printf ("color-mix(in srgb, %s %d%%, rgb(29,29,32))",
-                               self->dark_accent_color, DARK_MIX_PERCENTAGE);
-  else if (self->dark_accent_color != NULL)
-    dark_bg = g_strdup (self->dark_accent_color);
-  else if (self->light_accent_color != NULL)
-    dark_bg = g_strdup_printf ("color-mix(in srgb, %s %d%%, rgb(29,29,32))",
-                               self->light_accent_color, DARK_MIX_PERCENTAGE);
-
-  css_string = g_strdup_printf (
-      ".%s.%s{background-color:%s;}\n"
-      ".%s.%s{background-color:%s;}",
-      self->widget_css_class, LIGHT_CLASS, light_bg,
-      self->widget_css_class, DARK_CLASS, dark_bg);
-
-  self->css = gtk_css_provider_new ();
-  gtk_css_provider_load_from_string (self->css, css_string);
-  gtk_style_context_add_provider_for_display (
-      gdk_display_get_default (),
-      GTK_STYLE_PROVIDER (self->css),
-      GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-
-  is_dark = adw_style_manager_get_dark (adw_style_manager_get_default ());
-
-  gtk_widget_add_css_class (GTK_WIDGET (self), is_dark ? DARK_CLASS : LIGHT_CLASS);
+  return TRUE;
 }
 
 static void
-clear_css (BzScreenshotsCarousel *self)
+refresh_bg (BzScreenshotsCarousel *self)
 {
-  gtk_widget_remove_css_class (GTK_WIDGET (self), LIGHT_CLASS);
-  gtk_widget_remove_css_class (GTK_WIDGET (self), DARK_CLASS);
+  const GdkRGBA light_base = { 1.0f, 1.0f, 1.0f, 1.0f };
+  const GdkRGBA dark_base  = { 29 / 255.0f, 29 / 255.0f, 32 / 255.0f, 1.0f };
+  const char   *light      = self->light_accent_color;
+  const char   *dark       = self->dark_accent_color;
 
-  if (self->widget_css_class != NULL)
-    {
-      gtk_widget_remove_css_class (GTK_WIDGET (self), self->widget_css_class);
-      g_clear_pointer (&self->widget_css_class, g_free);
-    }
+  self->has_bg = (light != NULL || dark != NULL) &&
+                 mix_color (&self->light_bg, light != NULL ? light : dark,
+                            dark == NULL ? 100 : LIGHT_MIX_PERCENTAGE, &light_base) &&
+                 mix_color (&self->dark_bg, dark != NULL ? dark : light,
+                            light == NULL ? 100 : DARK_MIX_PERCENTAGE, &dark_base);
 
-  if (self->css != NULL)
-    gtk_style_context_remove_provider_for_display (
-        gdk_display_get_default (),
-        GTK_STYLE_PROVIDER (self->css));
-  g_clear_pointer (&self->css, g_object_unref);
+  gtk_widget_queue_draw (GTK_WIDGET (self));
 }

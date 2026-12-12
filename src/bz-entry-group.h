@@ -153,6 +153,9 @@ guint64
 bz_entry_group_get_cache_size (BzEntryGroup *self);
 
 DexFuture *
+bz_entry_group_has_user_data (BzEntryGroup *self);
+
+DexFuture *
 bz_entry_group_reap_user_data (BzEntryGroup *self);
 
 DexFuture *
@@ -163,6 +166,13 @@ bz_entry_group_add (BzEntryGroup *self,
                     BzEntry      *entry,
                     BzEntry      *runtime,
                     gboolean      ignore_eol);
+
+gboolean
+bz_entry_group_get_installed_is_eol (BzEntryGroup *self);
+
+gboolean
+bz_entry_group_get_unique_id_is_eol (BzEntryGroup *self,
+                                     const char   *unique_id);
 
 void
 bz_entry_group_connect_living (BzEntryGroup *self,
