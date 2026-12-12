@@ -1,0 +1,46 @@
+Source: bazaar
+Section: gnome
+Priority: optional
+Maintainer: Bazaar contributors <noreply@github.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ appstream,
+ blueprint-compiler,
+ desktop-file-utils,
+ gettext,
+ libadwaita-1-dev (>= 1.8),
+ libappstream-dev (>= 1.0),
+ libdbus-1-dev,
+ libdex-dev (>= 1.2.0),
+ libflatpak-dev,
+ libglycin-2-dev,
+ libglycin-gtk4-2-dev,
+ libgtk-4-dev (>= 4.22.1),
+ libgtksourceview-5-dev (>= 5.17),
+ libjson-glib-dev (>= 1.10.0),
+ libmalcontent-0-dev (>= 0.12.0),
+ libmd4c-dev (>= 0.5.1),
+ libproxy-dev (>= 0.5),
+ libsecret-1-dev,
+ libsoup-3.0-dev (>= 3.6.0),
+ libsystemd-dev,
+ libwebkitgtk-6.0-dev (>= 2.50.2),
+ libxml2-utils,
+ libxmlb-dev,
+ libyaml-dev,
+ meson (>= 1.0.0),
+ ninja-build,
+ patchelf,
+ pkgconf,
+ python3-babel,
+ valac
+Standards-Version: 4.7.0
+Homepage: https://github.com/luskyle/bazaar
+Rules-Requires-Root: no
+
+Package: bazaar
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, appstream, flatpak, gsettings-backend
+Description: Browse and install Flatpak applications
+ Bazaar is an application store for discovering and managing Flatpak
+ applications, with support for viewing and editing remote addresses.

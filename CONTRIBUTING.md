@@ -29,10 +29,16 @@ sudo ninja -C build install
 bazaar
 ```
 
-GitHub Actions builds and tests Flatpak bundles for x86_64 and aarch64 and checks
-translations on pushes and pull requests. Pushing a `v*` tag also publishes
-both bundles to a GitHub Release after the checks succeed. The bundles use
-the development Flatpak manifest and retain its application ID and branch.
+GitHub Actions checks translations and builds and tests Flatpak and Debian sid
+packages for x86_64/amd64 and aarch64/arm64. Pushing a `v*` tag publishes
+all four packages to a GitHub Release after the checks succeed. The Flatpak
+bundles use the development manifest and retain its application ID and branch.
+The Debian packages require the dependency versions available in sid; they are
+not intended for older Debian or Ubuntu releases.
+
+To build the Debian package in a Debian sid environment, install the build
+dependencies listed in `debian/control` and run `dpkg-buildpackage -us -uc -b`.
+Update both `version.sh` and `debian/changelog` when preparing a release.
 
 You will need the following dependencies installed, along with a C compiler, meson, and ninja:
 | Dep Name                                                          | `pkg-config` Name | Min Version | Justification                                       |

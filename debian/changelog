@@ -1,0 +1,5 @@
+bazaar (0.10.2-1) unstable; urgency=medium
+
+  * Build the fork for Debian and publish packages with GitHub Actions.
+
+ -- Bazaar contributors <noreply@github.com>  Sun, 13 Dec 2026 00:00:00 +0800
